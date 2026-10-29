@@ -1,0 +1,2179 @@
+{
+  "milestone": "V9.1",
+  "title": "50-Image Landmark Feasibility Pilot Evaluation Report",
+  "cohort_summary": {
+    "total_images": 50,
+    "od_identifiable": 50,
+    "od_unidentifiable": 0,
+    "fov_identifiable": 45,
+    "fov_unidentifiable": 5
+  },
+  "quantitative_results": {
+    "full_denominator_N50": {
+      "od_success": "29/50 (58.0%)",
+      "fov_success": "33/50 (66.0%)"
+    },
+    "identifiable_denominator": {
+      "od_success": "29/50 (58.0%)",
+      "fov_success": "33/45 (73.3%)"
+    },
+    "bypass_activation_rate": "34/50 (68.0%)"
+  },
+  "decision_gate": {
+    "order_of_rules": [
+      "1. NO-GO: OD < 38/50 OR Fovea < 35/50",
+      "2. GO: OD >= 45/50 AND Fovea >= 43/50",
+      "3. INCONCLUSIVE: All remaining combinations"
+    ],
+    "result": "NO-GO / REDESIGN",
+    "recommendation": "Halt explicit coordinate gating. Unsupervised heuristic localization fails to meet minimum feasibility thresholds (<76% OD or <70% Fovea). Pivot to end-to-end deformable attention or unconditioned multi-scale spatial attention."
+  },
+  "per_image_evaluations": [
+    {
+      "pilot_id": "PILOT_01",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR843.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          95.64,
+          142.89
+        ],
+        "ref_diameter": 58.86,
+        "pred_center": [
+          92.0,
+          146.0
+        ],
+        "pred_diameter": 59.616207122802734,
+        "error_px": 4.79,
+        "error_norm": 0.081,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          208.0,
+          178.0
+        ],
+        "pred_center": [
+          209.0,
+          180.0
+        ],
+        "error_px": 2.24,
+        "error_norm": 0.038,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9955,
+        "g_dist": 0.4444,
+        "q": 0.4424,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_02",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR1341.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          78.33,
+          255.35
+        ],
+        "ref_diameter": 69.55,
+        "pred_center": [
+          130.0,
+          173.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 97.22,
+        "error_norm": 1.398,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          189.0,
+          293.0
+        ],
+        "pred_center": [
+          221.0,
+          191.0
+        ],
+        "error_px": 106.9,
+        "error_norm": 1.537,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.8918,
+        "g_dist": 0.9939,
+        "q": 0.8864,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.40 > 0.50)",
+        "Fovea error exceeds threshold (1.54 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_03",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR388.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          140.27,
+          101.71
+        ],
+        "ref_diameter": 66.94,
+        "pred_center": [
+          205.0,
+          151.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 81.36,
+        "error_norm": 1.215,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          274.0,
+          145.0
+        ],
+        "pred_center": [
+          75.0,
+          190.0
+        ],
+        "error_px": 204.02,
+        "error_norm": 3.048,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.6913,
+        "g_dist": 0.1878,
+        "q": 0.1298,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.22 > 0.50)",
+        "Fovea error exceeds threshold (3.05 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_04",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR305.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          146.44,
+          207.54
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          143.0,
+          202.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 6.52,
+        "error_norm": 0.087,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          237.0,
+          208.0
+        ],
+        "pred_center": [
+          237.0,
+          208.0
+        ],
+        "error_px": 0.0,
+        "error_norm": 0.0,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9802,
+        "g_dist": 0.986,
+        "q": 0.9665,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_05",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR482.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          209.33,
+          152.36
+        ],
+        "ref_diameter": 48.51,
+        "pred_center": [
+          179.0,
+          83.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 75.7,
+        "error_norm": 1.561,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          130.0,
+          117.0
+        ],
+        "pred_center": [
+          239.0,
+          71.0
+        ],
+        "error_px": 118.31,
+        "error_norm": 2.439,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.883,
+        "g_dist": 0.5147,
+        "q": 0.4545,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.56 > 0.50)",
+        "Fovea error exceeds threshold (2.44 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_06",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR955.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          168.47,
+          153.6
+        ],
+        "ref_diameter": 60.82,
+        "pred_center": [
+          176.0,
+          157.0
+        ],
+        "pred_diameter": 62.650020599365234,
+        "error_px": 8.26,
+        "error_norm": 0.136,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          281.0,
+          193.0
+        ],
+        "pred_center": [
+          281.0,
+          195.0
+        ],
+        "error_px": 2.0,
+        "error_norm": 0.033,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9965,
+        "g_dist": 0.687,
+        "q": 0.6845,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_07",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR1224.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          179.7,
+          151.86
+        ],
+        "ref_diameter": 58.53,
+        "pred_center": [
+          186.0,
+          152.0
+        ],
+        "pred_diameter": 58.274818420410156,
+        "error_px": 6.3,
+        "error_norm": 0.108,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          303.0,
+          174.0
+        ],
+        "pred_center": [
+          303.0,
+          175.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.017,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9982,
+        "g_dist": 0.5046,
+        "q": 0.5037,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_08",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR136.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          99.6,
+          190.32
+        ],
+        "ref_diameter": 74.25,
+        "pred_center": [
+          201.0,
+          189.0
+        ],
+        "pred_diameter": 56.43600082397461,
+        "error_px": 101.41,
+        "error_norm": 1.366,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          220.0,
+          219.0
+        ],
+        "pred_center": [
+          83.0,
+          215.0
+        ],
+        "error_px": 137.06,
+        "error_norm": 1.846,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9958,
+        "g_dist": 0.4675,
+        "q": 0.4655,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.37 > 0.50)",
+        "Fovea error exceeds threshold (1.85 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_09",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR172.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          134.94,
+          268.19
+        ],
+        "ref_diameter": 63.14,
+        "pred_center": [
+          55.0,
+          118.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 170.14,
+        "error_norm": 2.695,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          199.0,
+          261.0
+        ],
+        "pred_center": [
+          184.0,
+          78.0
+        ],
+        "error_px": 183.61,
+        "error_norm": 2.908,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9915,
+        "g_dist": 0.1971,
+        "q": 0.1954,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (2.69 > 0.50)",
+        "Fovea error exceeds threshold (2.91 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_10",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR944.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          83.52,
+          152.61
+        ],
+        "ref_diameter": 59.36,
+        "pred_center": [
+          204.0,
+          138.0
+        ],
+        "pred_diameter": 58.52369689941406,
+        "error_px": 121.36,
+        "error_norm": 2.045,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          217.0,
+          180.0
+        ],
+        "pred_center": [
+          82.0,
+          115.0
+        ],
+        "error_px": 149.83,
+        "error_norm": 2.524,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9853,
+        "g_dist": 0.3934,
+        "q": 0.3876,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (2.04 > 0.50)",
+        "Fovea error exceeds threshold (2.52 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_11",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1173.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          195.65,
+          162.32
+        ],
+        "ref_diameter": 58.42,
+        "pred_center": [
+          203.0,
+          156.0
+        ],
+        "pred_diameter": 61.81443786621094,
+        "error_px": 9.69,
+        "error_norm": 0.166,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          88.0,
+          158.0
+        ],
+        "pred_center": [
+          86.0,
+          161.0
+        ],
+        "error_px": 3.61,
+        "error_norm": 0.062,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9805,
+        "g_dist": 0.5555,
+        "q": 0.5447,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_12",
+      "class": "Glaucoma",
+      "filename": "Glaucoma656.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          91.65,
+          149.56
+        ],
+        "ref_diameter": 56.1,
+        "pred_center": [
+          85.0,
+          151.0
+        ],
+        "pred_diameter": 59.20323944091797,
+        "error_px": 6.8,
+        "error_norm": 0.121,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          224.0,
+          172.0
+        ],
+        "pred_center": [
+          214.0,
+          176.0
+        ],
+        "error_px": 10.77,
+        "error_norm": 0.192,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.999,
+        "g_dist": 0.2538,
+        "q": 0.2536,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_13",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1064.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          290.02,
+          152.31
+        ],
+        "ref_diameter": 64.5,
+        "pred_center": [
+          293.0,
+          149.0
+        ],
+        "pred_diameter": 67.74235534667969,
+        "error_px": 4.45,
+        "error_norm": 0.069,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          164.0,
+          177.0
+        ],
+        "pred_center": [
+          163.0,
+          177.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.016,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9921,
+        "g_dist": 0.2281,
+        "q": 0.2263,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_14",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1060.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          287.84,
+          152.25
+        ],
+        "ref_diameter": 56.22,
+        "pred_center": [
+          284.0,
+          155.0
+        ],
+        "pred_diameter": 64.28083038330078,
+        "error_px": 4.72,
+        "error_norm": 0.084,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          169.0,
+          161.0
+        ],
+        "pred_center": [
+          169.0,
+          162.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.018,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9996,
+        "g_dist": 0.6014,
+        "q": 0.6011,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_15",
+      "class": "Glaucoma",
+      "filename": "Glaucoma119.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          205.12,
+          117.39
+        ],
+        "ref_diameter": 54.56,
+        "pred_center": [
+          181.0,
+          151.0
+        ],
+        "pred_diameter": 68.26438903808594,
+        "error_px": 41.37,
+        "error_norm": 0.758,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          70.0,
+          98.0
+        ],
+        "pred_center": [
+          274.0,
+          111.0
+        ],
+        "error_px": 204.41,
+        "error_norm": 3.747,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9971,
+        "g_dist": 0.9039,
+        "q": 0.9013,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.76 > 0.50)",
+        "Fovea error exceeds threshold (3.75 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_16",
+      "class": "Healthy",
+      "filename": "Healthy288.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          78.0,
+          142.7
+        ],
+        "ref_diameter": 72.8,
+        "pred_center": [
+          67.0,
+          133.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 14.67,
+        "error_norm": 0.201,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          194.0,
+          171.0
+        ],
+        "pred_center": [
+          196.0,
+          172.0
+        ],
+        "error_px": 2.24,
+        "error_norm": 0.031,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9771,
+        "g_dist": 0.2012,
+        "q": 0.1966,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_17",
+      "class": "Healthy",
+      "filename": "Healthy300.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          91.78,
+          153.9
+        ],
+        "ref_diameter": 66.64,
+        "pred_center": [
+          89.0,
+          151.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 4.02,
+        "error_norm": 0.06,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          214.0,
+          172.0
+        ],
+        "pred_center": [
+          215.0,
+          172.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.015,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9882,
+        "g_dist": 0.32,
+        "q": 0.3163,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_18",
+      "class": "Healthy",
+      "filename": "Healthy563.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          75.75,
+          143.4
+        ],
+        "ref_diameter": 55.55,
+        "pred_center": [
+          77.0,
+          144.0
+        ],
+        "pred_diameter": 60.44684982299805,
+        "error_px": 1.39,
+        "error_norm": 0.025,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          206.0,
+          172.0
+        ],
+        "pred_center": [
+          206.0,
+          173.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.018,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9938,
+        "g_dist": 0.2403,
+        "q": 0.2388,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_19",
+      "class": "Healthy",
+      "filename": "Healthy645.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          159.11,
+          217.21
+        ],
+        "ref_diameter": 55.41,
+        "pred_center": [
+          191.0,
+          158.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 67.25,
+        "error_norm": 1.214,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          293.0,
+          184.0
+        ],
+        "pred_center": [
+          304.0,
+          188.0
+        ],
+        "error_px": 11.7,
+        "error_norm": 0.211,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9635,
+        "g_dist": 0.5602,
+        "q": 0.5397,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.21 > 0.50)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_20",
+      "class": "Healthy",
+      "filename": "Healthy1024.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          295.58,
+          140.84
+        ],
+        "ref_diameter": 51.09,
+        "pred_center": [
+          320.0,
+          188.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 53.11,
+        "error_norm": 1.039,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          185.0,
+          171.0
+        ],
+        "pred_center": [
+          190.0,
+          173.0
+        ],
+        "error_px": 5.39,
+        "error_norm": 0.105,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.8376,
+        "g_dist": 0.2629,
+        "q": 0.2202,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.04 > 0.50)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_21",
+      "class": "Macular Scar",
+      "filename": "Macular Scar361.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          281.42,
+          202.8
+        ],
+        "ref_diameter": 72.18,
+        "pred_center": [
+          170.0,
+          199.0
+        ],
+        "pred_diameter": 56.54080581665039,
+        "error_px": 111.48,
+        "error_norm": 1.545,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": false,
+        "ref_center": null,
+        "pred_center": [
+          276.0,
+          229.0
+        ],
+        "error_px": null,
+        "error_norm": null,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9993,
+        "g_dist": 0.7223,
+        "q": 0.7219,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.54 > 0.50)",
+        "Fovea unidentifiable in reference (severe pathology)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_22",
+      "class": "Macular Scar",
+      "filename": "Macular Scar189.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          319.08,
+          171.08
+        ],
+        "ref_diameter": 54.75,
+        "pred_center": [
+          319.0,
+          182.0
+        ],
+        "pred_diameter": 60.671443939208984,
+        "error_px": 10.92,
+        "error_norm": 0.199,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          218.0,
+          201.0
+        ],
+        "pred_center": [
+          216.0,
+          203.0
+        ],
+        "error_px": 2.83,
+        "error_norm": 0.052,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9996,
+        "g_dist": 0.8329,
+        "q": 0.8325,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_23",
+      "class": "Macular Scar",
+      "filename": "Macular Scar433.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          218.72,
+          163.29
+        ],
+        "ref_diameter": 61.1,
+        "pred_center": [
+          220.0,
+          155.0
+        ],
+        "pred_diameter": 61.473270416259766,
+        "error_px": 8.39,
+        "error_norm": 0.137,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": false,
+        "ref_center": null,
+        "pred_center": [
+          90.0,
+          194.0
+        ],
+        "error_px": null,
+        "error_norm": null,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9902,
+        "g_dist": 0.1878,
+        "q": 0.1859,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "Fovea unidentifiable in reference (severe pathology)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_24",
+      "class": "Macular Scar",
+      "filename": "Macular Scar403.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          84.86,
+          149.73
+        ],
+        "ref_diameter": 57.14,
+        "pred_center": [
+          82.0,
+          146.0
+        ],
+        "pred_diameter": 59.64852523803711,
+        "error_px": 4.7,
+        "error_norm": 0.082,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          211.0,
+          193.0
+        ],
+        "pred_center": [
+          211.0,
+          182.0
+        ],
+        "error_px": 11.0,
+        "error_norm": 0.193,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9789,
+        "g_dist": 0.2136,
+        "q": 0.2091,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_25",
+      "class": "Macular Scar",
+      "filename": "Macular Scar426.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          80.0,
+          142.64
+        ],
+        "ref_diameter": 69.67,
+        "pred_center": [
+          85.0,
+          212.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 69.54,
+        "error_norm": 0.998,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          204.0,
+          167.0
+        ],
+        "pred_center": [
+          208.0,
+          172.0
+        ],
+        "error_px": 6.4,
+        "error_norm": 0.092,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9366,
+        "g_dist": 0.2899,
+        "q": 0.2715,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.00 > 0.50)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_26",
+      "class": "Myopia",
+      "filename": "Myopia474.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          88.57,
+          148.03
+        ],
+        "ref_diameter": 53.04,
+        "pred_center": [
+          85.0,
+          147.0
+        ],
+        "pred_diameter": 55.2402458190918,
+        "error_px": 3.72,
+        "error_norm": 0.07,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          204.0,
+          171.0
+        ],
+        "pred_center": [
+          205.0,
+          172.0
+        ],
+        "error_px": 1.41,
+        "error_norm": 0.027,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9942,
+        "g_dist": 0.4278,
+        "q": 0.4254,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_27",
+      "class": "Myopia",
+      "filename": "Myopia387.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          95.03,
+          136.46
+        ],
+        "ref_diameter": 52.89,
+        "pred_center": [
+          48.0,
+          151.0
+        ],
+        "pred_diameter": 56.46257400512695,
+        "error_px": 49.23,
+        "error_norm": 0.931,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          190.0,
+          180.0
+        ],
+        "pred_center": [
+          170.0,
+          121.0
+        ],
+        "error_px": 62.3,
+        "error_norm": 1.178,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9384,
+        "g_dist": 0.3621,
+        "q": 0.3398,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.93 > 0.50)",
+        "Fovea error exceeds threshold (1.18 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_28",
+      "class": "Myopia",
+      "filename": "Myopia259.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          160.17,
+          155.64
+        ],
+        "ref_diameter": 53.6,
+        "pred_center": [
+          181.0,
+          154.0
+        ],
+        "pred_diameter": 67.06732940673828,
+        "error_px": 20.89,
+        "error_norm": 0.39,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          292.0,
+          183.0
+        ],
+        "pred_center": [
+          292.0,
+          184.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.019,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9989,
+        "g_dist": 0.607,
+        "q": 0.6063,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_29",
+      "class": "Myopia",
+      "filename": "Myopia40.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          197.23,
+          170.65
+        ],
+        "ref_diameter": 43.44,
+        "pred_center": [
+          205.0,
+          174.0
+        ],
+        "pred_diameter": 62.1693229675293,
+        "error_px": 8.46,
+        "error_norm": 0.195,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          81.0,
+          175.0
+        ],
+        "pred_center": [
+          80.0,
+          177.0
+        ],
+        "error_px": 2.24,
+        "error_norm": 0.051,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9882,
+        "g_dist": 0.3746,
+        "q": 0.3701,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_30",
+      "class": "Myopia",
+      "filename": "Myopia5.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          284.89,
+          144.8
+        ],
+        "ref_diameter": 46.33,
+        "pred_center": [
+          293.0,
+          140.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 9.42,
+        "error_norm": 0.203,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          156.0,
+          168.0
+        ],
+        "pred_center": [
+          163.0,
+          171.0
+        ],
+        "error_px": 7.62,
+        "error_norm": 0.164,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9914,
+        "g_dist": 0.2179,
+        "q": 0.216,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_31",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR37.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          201.86,
+          159.58
+        ],
+        "ref_diameter": 67.6,
+        "pred_center": [
+          209.0,
+          158.0
+        ],
+        "pred_diameter": 68.75153350830078,
+        "error_px": 7.31,
+        "error_norm": 0.108,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          109.0,
+          149.0
+        ],
+        "pred_center": [
+          110.0,
+          149.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.015,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9854,
+        "g_dist": 0.9316,
+        "q": 0.918,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_32",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR100.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          298.67,
+          190.12
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          292.0,
+          123.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 67.45,
+        "error_norm": 0.899,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          190.0,
+          214.0
+        ],
+        "pred_center": [
+          203.0,
+          83.0
+        ],
+        "error_px": 131.64,
+        "error_norm": 1.755,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.8254,
+        "g_dist": 0.9551,
+        "q": 0.7884,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.90 > 0.50)",
+        "Fovea error exceeds threshold (1.76 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_33",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR99.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          155.53,
+          154.75
+        ],
+        "ref_diameter": 51.78,
+        "pred_center": [
+          161.0,
+          155.0
+        ],
+        "pred_diameter": 58.40203857421875,
+        "error_px": 5.48,
+        "error_norm": 0.106,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          278.0,
+          183.0
+        ],
+        "pred_center": [
+          278.0,
+          184.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.019,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9996,
+        "g_dist": 0.4742,
+        "q": 0.474,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_34",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR24.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          275.19,
+          154.61
+        ],
+        "ref_diameter": 52.35,
+        "pred_center": [
+          281.0,
+          162.0
+        ],
+        "pred_diameter": 59.90846252441406,
+        "error_px": 9.4,
+        "error_norm": 0.18,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          156.0,
+          186.0
+        ],
+        "pred_center": [
+          156.0,
+          187.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.019,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9906,
+        "g_dist": 0.3251,
+        "q": 0.3221,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_35",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR87.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          292.16,
+          145.76
+        ],
+        "ref_diameter": 59.54,
+        "pred_center": [
+          285.0,
+          147.0
+        ],
+        "pred_diameter": 69.18112182617188,
+        "error_px": 7.27,
+        "error_norm": 0.122,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          169.0,
+          163.0
+        ],
+        "pred_center": [
+          169.0,
+          163.0
+        ],
+        "error_px": 0.0,
+        "error_norm": 0.0,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9804,
+        "g_dist": 0.5557,
+        "q": 0.5449,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_36",
+      "class": "Disc Edema",
+      "filename": "Disc Edema79.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          219.57,
+          185.8
+        ],
+        "ref_diameter": 65.0,
+        "pred_center": [
+          219.0,
+          190.0
+        ],
+        "pred_diameter": 69.57030487060547,
+        "error_px": 4.24,
+        "error_norm": 0.065,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          94.0,
+          221.0
+        ],
+        "pred_center": [
+          96.0,
+          222.0
+        ],
+        "error_px": 2.24,
+        "error_norm": 0.034,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9962,
+        "g_dist": 0.3326,
+        "q": 0.3314,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_37",
+      "class": "Disc Edema",
+      "filename": "Disc Edema6.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          226.87,
+          154.36
+        ],
+        "ref_diameter": 65.0,
+        "pred_center": [
+          200.0,
+          108.0
+        ],
+        "pred_diameter": 51.85576629638672,
+        "error_px": 53.58,
+        "error_norm": 0.824,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          148.0,
+          181.0
+        ],
+        "pred_center": [
+          70.0,
+          81.0
+        ],
+        "error_px": 126.82,
+        "error_norm": 1.951,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9136,
+        "g_dist": 0.2314,
+        "q": 0.2114,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.82 > 0.50)",
+        "Fovea error exceeds threshold (1.95 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_38",
+      "class": "Disc Edema",
+      "filename": "Disc Edema49.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          164.0,
+          164.5
+        ],
+        "ref_diameter": 65.0,
+        "pred_center": [
+          232.0,
+          68.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 118.05,
+        "error_norm": 1.816,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          228.0,
+          185.0
+        ],
+        "pred_center": [
+          129.0,
+          68.0
+        ],
+        "error_px": 153.26,
+        "error_norm": 2.358,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.812,
+        "g_dist": 0.8735,
+        "q": 0.7093,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.82 > 0.50)",
+        "Fovea error exceeds threshold (2.36 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_39",
+      "class": "Disc Edema",
+      "filename": "Disc Edema24.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          95.61,
+          164.33
+        ],
+        "ref_diameter": 65.0,
+        "pred_center": [
+          84.0,
+          128.0
+        ],
+        "pred_diameter": 75.0,
+        "error_px": 38.14,
+        "error_norm": 0.587,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          216.0,
+          192.0
+        ],
+        "pred_center": [
+          204.0,
+          167.0
+        ],
+        "error_px": 27.73,
+        "error_norm": 0.427,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9552,
+        "g_dist": 0.351,
+        "q": 0.3352,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.59 > 0.50)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_40",
+      "class": "Disc Edema",
+      "filename": "Disc Edema36.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          318.6,
+          151.47
+        ],
+        "ref_diameter": 65.0,
+        "pred_center": [
+          284.0,
+          194.0
+        ],
+        "pred_diameter": 72.53611755371094,
+        "error_px": 54.83,
+        "error_norm": 0.843,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          230.0,
+          194.0
+        ],
+        "pred_center": [
+          213.0,
+          212.0
+        ],
+        "error_px": 24.76,
+        "error_norm": 0.381,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9348,
+        "g_dist": 0.7989,
+        "q": 0.7468,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.84 > 0.50)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_41",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment95.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          43.38,
+          302.77
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          44.0,
+          322.0
+        ],
+        "pred_diameter": 69.3399429321289,
+        "error_px": 19.24,
+        "error_norm": 0.257,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": false,
+        "ref_center": null,
+        "pred_center": [
+          117.0,
+          282.0
+        ],
+        "error_px": null,
+        "error_norm": null,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9952,
+        "g_dist": 0.9641,
+        "q": 0.9595,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "Fovea unidentifiable in reference (severe pathology)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_42",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment69.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          253.07,
+          96.14
+        ],
+        "ref_diameter": 48.37,
+        "pred_center": [
+          260.0,
+          93.0
+        ],
+        "pred_diameter": 56.30295181274414,
+        "error_px": 7.61,
+        "error_norm": 0.157,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          152.0,
+          86.0
+        ],
+        "pred_center": [
+          152.0,
+          87.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.021,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9848,
+        "g_dist": 0.768,
+        "q": 0.7563,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_43",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment27.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          74.45,
+          162.73
+        ],
+        "ref_diameter": 59.84,
+        "pred_center": [
+          72.0,
+          171.0
+        ],
+        "pred_diameter": 60.01686096191406,
+        "error_px": 8.63,
+        "error_norm": 0.144,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          184.0,
+          184.0
+        ],
+        "pred_center": [
+          185.0,
+          184.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.017,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.997,
+        "g_dist": 0.6369,
+        "q": 0.635,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_44",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment111.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          136.81,
+          246.59
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          328.0,
+          338.0
+        ],
+        "pred_diameter": 70.9367904663086,
+        "error_px": 211.92,
+        "error_norm": 2.826,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": false,
+        "ref_center": null,
+        "pred_center": [
+          267.0,
+          302.0
+        ],
+        "error_px": null,
+        "error_norm": null,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9904,
+        "g_dist": 0.7453,
+        "q": 0.7382,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (2.83 > 0.50)",
+        "Fovea unidentifiable in reference (severe pathology)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_45",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment107.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          45.15,
+          304.03
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          335.0,
+          330.0
+        ],
+        "pred_diameter": 68.68061828613281,
+        "error_px": 291.01,
+        "error_norm": 3.88,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": false,
+        "ref_center": null,
+        "pred_center": [
+          266.0,
+          290.0
+        ],
+        "error_px": null,
+        "error_norm": null,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9936,
+        "g_dist": 0.9195,
+        "q": 0.9136,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (3.88 > 0.50)",
+        "Fovea unidentifiable in reference (severe pathology)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_46",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa42.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          90.09,
+          138.48
+        ],
+        "ref_diameter": 50.33,
+        "pred_center": [
+          92.0,
+          137.0
+        ],
+        "pred_diameter": 53.718727111816406,
+        "error_px": 2.42,
+        "error_norm": 0.048,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          207.0,
+          172.0
+        ],
+        "pred_center": [
+          208.0,
+          174.0
+        ],
+        "error_px": 2.24,
+        "error_norm": 0.044,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9992,
+        "g_dist": 0.4463,
+        "q": 0.4459,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_47",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa12.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          305.01,
+          147.16
+        ],
+        "ref_diameter": 50.41,
+        "pred_center": [
+          303.0,
+          152.0
+        ],
+        "pred_diameter": 55.642730712890625,
+        "error_px": 5.24,
+        "error_norm": 0.104,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          186.0,
+          164.0
+        ],
+        "pred_center": [
+          186.0,
+          165.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.02,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9948,
+        "g_dist": 0.5408,
+        "q": 0.538,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_48",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa4.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          278.65,
+          131.1
+        ],
+        "ref_diameter": 75.0,
+        "pred_center": [
+          336.0,
+          47.0
+        ],
+        "pred_diameter": 65.08476257324219,
+        "error_px": 101.79,
+        "error_norm": 1.357,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          199.0,
+          174.0
+        ],
+        "pred_center": [
+          264.0,
+          41.0
+        ],
+        "error_px": 148.03,
+        "error_norm": 1.974,
+        "success": false
+      },
+      "confidence_metrics": {
+        "s_od": 0.9466,
+        "g_dist": 0.7772,
+        "q": 0.7357,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (1.36 > 0.50)",
+        "Fovea error exceeds threshold (1.97 > 0.75)"
+      ]
+    },
+    {
+      "pilot_id": "PILOT_49",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa39.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          180.56,
+          181.21
+        ],
+        "ref_diameter": 49.37,
+        "pred_center": [
+          172.0,
+          186.0
+        ],
+        "pred_diameter": 55.36623764038086,
+        "error_px": 9.81,
+        "error_norm": 0.199,
+        "success": true
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          287.0,
+          192.0
+        ],
+        "pred_center": [
+          287.0,
+          193.0
+        ],
+        "error_px": 1.0,
+        "error_norm": 0.02,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9939,
+        "g_dist": 0.6014,
+        "q": 0.5977,
+        "bypass_triggered": true
+      },
+      "failures_and_notes": []
+    },
+    {
+      "pilot_id": "PILOT_50",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa95.jpg",
+      "od_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          228.23,
+          225.1
+        ],
+        "ref_diameter": 64.23,
+        "pred_center": [
+          192.0,
+          175.0
+        ],
+        "pred_diameter": 53.68875503540039,
+        "error_px": 61.83,
+        "error_norm": 0.963,
+        "success": false
+      },
+      "fov_evaluation": {
+        "ref_identifiable": true,
+        "ref_center": [
+          93.0,
+          190.0
+        ],
+        "pred_center": [
+          87.0,
+          188.0
+        ],
+        "error_px": 6.32,
+        "error_norm": 0.098,
+        "success": true
+      },
+      "confidence_metrics": {
+        "s_od": 0.9581,
+        "g_dist": 0.8189,
+        "q": 0.7846,
+        "bypass_triggered": false
+      },
+      "failures_and_notes": [
+        "OD error exceeds threshold (0.96 > 0.50)"
+      ]
+    }
+  ]
+}

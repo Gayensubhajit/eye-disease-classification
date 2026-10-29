@@ -1,0 +1,1129 @@
+{
+  "milestone": "V9.1",
+  "title": "50-Image Landmark Feasibility Pilot Manifest (All 9 Posterior-Fundus Classes)",
+  "protocol_constraints": {
+    "source_partition": "data_clean/train strictly",
+    "excluded_classes": [
+      "Pterygium (anterior segment pathology, N=0)"
+    ],
+    "total_images": 50,
+    "target_resolution": [
+      384,
+      384
+    ],
+    "preprocessing": "crop_fundus_area + CLAHE + resize(384, 384)"
+  },
+  "class_breakdown": {
+    "Diabetic Retinopathy": 10,
+    "Glaucoma": 5,
+    "Healthy": 5,
+    "Macular Scar": 5,
+    "Myopia": 5,
+    "Central Serous Chorioretinopathy [Color Fundus]": 5,
+    "Disc Edema": 5,
+    "Retinal Detachment": 5,
+    "Retinitis Pigmentosa": 5
+  },
+  "records": [
+    {
+      "pilot_id": "PILOT_01",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR843.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR843.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_01_Diabetic_Retinopathy_DR843.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_01_Diabetic_Retinopathy_DR843.jpg.png",
+      "mean_intensity": 101.96,
+      "std_intensity": 53.04,
+      "selection_reason": "Selected as visually assessed high-lesion-burden DR with prominent hard exudates and microvascular lesions.",
+      "image_quality_observations": "Prominent bright yellowish exudate plaques and microvascular lesions distributed across posterior pole.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_02",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR1341.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR1341.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1970,
+        1688
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_02_Diabetic_Retinopathy_DR1341.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_02_Diabetic_Retinopathy_DR1341.jpg.png",
+      "mean_intensity": 111.77,
+      "std_intensity": 62.85,
+      "selection_reason": "Selected as visually assessed high-lesion-burden DR with prominent hard exudates and microvascular lesions.",
+      "image_quality_observations": "Prominent bright yellowish exudate plaques and microvascular lesions distributed across posterior pole.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_03",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR388.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR388.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1975,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_03_Diabetic_Retinopathy_DR388.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_03_Diabetic_Retinopathy_DR388.jpg.png",
+      "mean_intensity": 135.18,
+      "std_intensity": 67.97,
+      "selection_reason": "Selected as visually assessed high-lesion-burden DR with prominent hard exudates and microvascular lesions.",
+      "image_quality_observations": "Prominent bright yellowish exudate plaques and microvascular lesions distributed across posterior pole.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_04",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR305.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR305.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1671
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_04_Diabetic_Retinopathy_DR305.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_04_Diabetic_Retinopathy_DR305.jpg.png",
+      "mean_intensity": 107.11,
+      "std_intensity": 51.02,
+      "selection_reason": "Selected as visually assessed high-lesion-burden DR with prominent hard exudates and microvascular lesions.",
+      "image_quality_observations": "Prominent bright yellowish exudate plaques and microvascular lesions distributed across posterior pole.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_05",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR482.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR482.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1974,
+        1686
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_05_Diabetic_Retinopathy_DR482.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_05_Diabetic_Retinopathy_DR482.jpg.png",
+      "mean_intensity": 121.58,
+      "std_intensity": 58.61,
+      "selection_reason": "Selected as visually assessed high-lesion-burden DR with prominent hard exudates and microvascular lesions.",
+      "image_quality_observations": "Prominent bright yellowish exudate plaques and microvascular lesions distributed across posterior pole.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_06",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR955.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR955.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1973,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_06_Diabetic_Retinopathy_DR955.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_06_Diabetic_Retinopathy_DR955.jpg.png",
+      "mean_intensity": 110.99,
+      "std_intensity": 49.83,
+      "selection_reason": "Selected as visually assessed moderate lesion-burden DR with microaneurysms and intraretinal hemorrhages.",
+      "image_quality_observations": "Scattered intraretinal hemorrhages and microaneurysms with relatively intact foveal background.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_07",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR1224.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR1224.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_07_Diabetic_Retinopathy_DR1224.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_07_Diabetic_Retinopathy_DR1224.jpg.png",
+      "mean_intensity": 97.12,
+      "std_intensity": 46.63,
+      "selection_reason": "Selected as visually assessed moderate lesion-burden DR with microaneurysms and intraretinal hemorrhages.",
+      "image_quality_observations": "Scattered intraretinal hemorrhages and microaneurysms with relatively intact foveal background.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_08",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR136.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR136.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1685
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_08_Diabetic_Retinopathy_DR136.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_08_Diabetic_Retinopathy_DR136.jpg.png",
+      "mean_intensity": 105.99,
+      "std_intensity": 47.52,
+      "selection_reason": "Selected as visually assessed moderate lesion-burden DR with microaneurysms and intraretinal hemorrhages.",
+      "image_quality_observations": "Scattered intraretinal hemorrhages and microaneurysms with relatively intact foveal background.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_09",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR172.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR172.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1686
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_09_Diabetic_Retinopathy_DR172.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_09_Diabetic_Retinopathy_DR172.jpg.png",
+      "mean_intensity": 114.08,
+      "std_intensity": 51.7,
+      "selection_reason": "Selected as visually assessed moderate lesion-burden DR with microaneurysms and intraretinal hemorrhages.",
+      "image_quality_observations": "Scattered intraretinal hemorrhages and microaneurysms with relatively intact foveal background.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_10",
+      "class": "Diabetic Retinopathy",
+      "category_label": "Diabetic Retinopathy",
+      "filename": "DR944.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR944.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_10_Diabetic_Retinopathy_DR944.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_10_Diabetic_Retinopathy_DR944.jpg.png",
+      "mean_intensity": 96.71,
+      "std_intensity": 45.94,
+      "selection_reason": "Selected as visually assessed moderate lesion-burden DR with microaneurysms and intraretinal hemorrhages.",
+      "image_quality_observations": "Scattered intraretinal hemorrhages and microaneurysms with relatively intact foveal background.",
+      "orientation_and_visibility_uncertainty": "Low to moderate: OD bright disc margin identifiable, foveal avascular zone may have adjacent exudates."
+    },
+    {
+      "pilot_id": "PILOT_11",
+      "class": "Glaucoma",
+      "category_label": "Glaucoma",
+      "filename": "Glaucoma1173.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1173.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1970,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_11_Glaucoma_Glaucoma1173.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_11_Glaucoma_Glaucoma1173.jpg.png",
+      "mean_intensity": 109.01,
+      "std_intensity": 50.5,
+      "selection_reason": "Glaucoma representation to test optic nerve head localization under severe cupping and rim thinning.",
+      "image_quality_observations": "Enlarged optic cup, visible neuroretinal rim thinning, prominent peripapillary vessel emergence.",
+      "orientation_and_visibility_uncertainty": "Low: Disc boundary distinct despite cupping; fovea typically visible temporal to disc."
+    },
+    {
+      "pilot_id": "PILOT_12",
+      "class": "Glaucoma",
+      "category_label": "Glaucoma",
+      "filename": "Glaucoma656.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma656.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1672
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_12_Glaucoma_Glaucoma656.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_12_Glaucoma_Glaucoma656.jpg.png",
+      "mean_intensity": 100.83,
+      "std_intensity": 43.45,
+      "selection_reason": "Glaucoma representation to test optic nerve head localization under severe cupping and rim thinning.",
+      "image_quality_observations": "Enlarged optic cup, visible neuroretinal rim thinning, prominent peripapillary vessel emergence.",
+      "orientation_and_visibility_uncertainty": "Low: Disc boundary distinct despite cupping; fovea typically visible temporal to disc."
+    },
+    {
+      "pilot_id": "PILOT_13",
+      "class": "Glaucoma",
+      "category_label": "Glaucoma",
+      "filename": "Glaucoma1064.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1064.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1973,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_13_Glaucoma_Glaucoma1064.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_13_Glaucoma_Glaucoma1064.jpg.png",
+      "mean_intensity": 115.59,
+      "std_intensity": 54.63,
+      "selection_reason": "Glaucoma representation to test optic nerve head localization under severe cupping and rim thinning.",
+      "image_quality_observations": "Enlarged optic cup, visible neuroretinal rim thinning, prominent peripapillary vessel emergence.",
+      "orientation_and_visibility_uncertainty": "Low: Disc boundary distinct despite cupping; fovea typically visible temporal to disc."
+    },
+    {
+      "pilot_id": "PILOT_14",
+      "class": "Glaucoma",
+      "category_label": "Glaucoma",
+      "filename": "Glaucoma1060.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1060.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1676
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_14_Glaucoma_Glaucoma1060.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_14_Glaucoma_Glaucoma1060.jpg.png",
+      "mean_intensity": 119.4,
+      "std_intensity": 52.92,
+      "selection_reason": "Glaucoma representation to test optic nerve head localization under severe cupping and rim thinning.",
+      "image_quality_observations": "Enlarged optic cup, visible neuroretinal rim thinning, prominent peripapillary vessel emergence.",
+      "orientation_and_visibility_uncertainty": "Low: Disc boundary distinct despite cupping; fovea typically visible temporal to disc."
+    },
+    {
+      "pilot_id": "PILOT_15",
+      "class": "Glaucoma",
+      "category_label": "Glaucoma",
+      "filename": "Glaucoma119.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma119.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1974,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_15_Glaucoma_Glaucoma119.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_15_Glaucoma_Glaucoma119.jpg.png",
+      "mean_intensity": 128.29,
+      "std_intensity": 55.08,
+      "selection_reason": "Glaucoma representation to test optic nerve head localization under severe cupping and rim thinning.",
+      "image_quality_observations": "Enlarged optic cup, visible neuroretinal rim thinning, prominent peripapillary vessel emergence.",
+      "orientation_and_visibility_uncertainty": "Low: Disc boundary distinct despite cupping; fovea typically visible temporal to disc."
+    },
+    {
+      "pilot_id": "PILOT_16",
+      "class": "Healthy",
+      "category_label": "Healthy Controls",
+      "filename": "Healthy288.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy288.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1970,
+        1672
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_16_Healthy_Healthy288.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_16_Healthy_Healthy288.jpg.png",
+      "mean_intensity": 114.96,
+      "std_intensity": 49.92,
+      "selection_reason": "Healthy normal control to verify baseline anatomical calibration and physiological landmark distance.",
+      "image_quality_observations": "Clear optical media, sharp neuroretinal rim margin, distinct foveal avascular zone reflex.",
+      "orientation_and_visibility_uncertainty": "None: Full anatomical visibility with standard nasal-temporal orientation."
+    },
+    {
+      "pilot_id": "PILOT_17",
+      "class": "Healthy",
+      "category_label": "Healthy Controls",
+      "filename": "Healthy300.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy300.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_17_Healthy_Healthy300.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_17_Healthy_Healthy300.jpg.png",
+      "mean_intensity": 114.11,
+      "std_intensity": 52.37,
+      "selection_reason": "Healthy normal control to verify baseline anatomical calibration and physiological landmark distance.",
+      "image_quality_observations": "Clear optical media, sharp neuroretinal rim margin, distinct foveal avascular zone reflex.",
+      "orientation_and_visibility_uncertainty": "None: Full anatomical visibility with standard nasal-temporal orientation."
+    },
+    {
+      "pilot_id": "PILOT_18",
+      "class": "Healthy",
+      "category_label": "Healthy Controls",
+      "filename": "Healthy563.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy563.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1671
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_18_Healthy_Healthy563.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_18_Healthy_Healthy563.jpg.png",
+      "mean_intensity": 107.33,
+      "std_intensity": 48.64,
+      "selection_reason": "Healthy normal control to verify baseline anatomical calibration and physiological landmark distance.",
+      "image_quality_observations": "Clear optical media, sharp neuroretinal rim margin, distinct foveal avascular zone reflex.",
+      "orientation_and_visibility_uncertainty": "None: Full anatomical visibility with standard nasal-temporal orientation."
+    },
+    {
+      "pilot_id": "PILOT_19",
+      "class": "Healthy",
+      "category_label": "Healthy Controls",
+      "filename": "Healthy645.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy645.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_19_Healthy_Healthy645.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_19_Healthy_Healthy645.jpg.png",
+      "mean_intensity": 105.0,
+      "std_intensity": 47.31,
+      "selection_reason": "Healthy normal control to verify baseline anatomical calibration and physiological landmark distance.",
+      "image_quality_observations": "Clear optical media, sharp neuroretinal rim margin, distinct foveal avascular zone reflex.",
+      "orientation_and_visibility_uncertainty": "None: Full anatomical visibility with standard nasal-temporal orientation."
+    },
+    {
+      "pilot_id": "PILOT_20",
+      "class": "Healthy",
+      "category_label": "Healthy Controls",
+      "filename": "Healthy1024.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy1024.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1973,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_20_Healthy_Healthy1024.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_20_Healthy_Healthy1024.jpg.png",
+      "mean_intensity": 115.04,
+      "std_intensity": 53.97,
+      "selection_reason": "Healthy normal control to verify baseline anatomical calibration and physiological landmark distance.",
+      "image_quality_observations": "Clear optical media, sharp neuroretinal rim margin, distinct foveal avascular zone reflex.",
+      "orientation_and_visibility_uncertainty": "None: Full anatomical visibility with standard nasal-temporal orientation."
+    },
+    {
+      "pilot_id": "PILOT_21",
+      "class": "Macular Scar",
+      "category_label": "Macular Scar",
+      "filename": "Macular Scar361.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar361.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1671
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_21_Macular_Scar_Macular Scar361.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_21_Macular_Scar_Macular Scar361.jpg.png",
+      "mean_intensity": 98.04,
+      "std_intensity": 45.91,
+      "selection_reason": "Macular scar to test whether central fibrotic scarring distracts or confounds optic disc detection.",
+      "image_quality_observations": "Elevated/fibrotic yellowish-white lesion at the macula; potential competition with optic disc brightness.",
+      "orientation_and_visibility_uncertainty": "Moderate to High: Scar may mimic optic disc reflectance; true foveola destroyed or obscured by fibrosis."
+    },
+    {
+      "pilot_id": "PILOT_22",
+      "class": "Macular Scar",
+      "category_label": "Macular Scar",
+      "filename": "Macular Scar189.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar189.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1672
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_22_Macular_Scar_Macular Scar189.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_22_Macular_Scar_Macular Scar189.jpg.png",
+      "mean_intensity": 107.37,
+      "std_intensity": 43.83,
+      "selection_reason": "Macular scar to test whether central fibrotic scarring distracts or confounds optic disc detection.",
+      "image_quality_observations": "Elevated/fibrotic yellowish-white lesion at the macula; potential competition with optic disc brightness.",
+      "orientation_and_visibility_uncertainty": "Moderate to High: Scar may mimic optic disc reflectance; true foveola destroyed or obscured by fibrosis."
+    },
+    {
+      "pilot_id": "PILOT_23",
+      "class": "Macular Scar",
+      "category_label": "Macular Scar",
+      "filename": "Macular Scar433.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar433.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_23_Macular_Scar_Macular Scar433.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_23_Macular_Scar_Macular Scar433.jpg.png",
+      "mean_intensity": 100.29,
+      "std_intensity": 47.77,
+      "selection_reason": "Macular scar to test whether central fibrotic scarring distracts or confounds optic disc detection.",
+      "image_quality_observations": "Elevated/fibrotic yellowish-white lesion at the macula; potential competition with optic disc brightness.",
+      "orientation_and_visibility_uncertainty": "Moderate to High: Scar may mimic optic disc reflectance; true foveola destroyed or obscured by fibrosis."
+    },
+    {
+      "pilot_id": "PILOT_24",
+      "class": "Macular Scar",
+      "category_label": "Macular Scar",
+      "filename": "Macular Scar403.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar403.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1560,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_24_Macular_Scar_Macular Scar403.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_24_Macular_Scar_Macular Scar403.jpg.png",
+      "mean_intensity": 105.01,
+      "std_intensity": 44.8,
+      "selection_reason": "Macular scar to test whether central fibrotic scarring distracts or confounds optic disc detection.",
+      "image_quality_observations": "Elevated/fibrotic yellowish-white lesion at the macula; potential competition with optic disc brightness.",
+      "orientation_and_visibility_uncertainty": "Moderate to High: Scar may mimic optic disc reflectance; true foveola destroyed or obscured by fibrosis."
+    },
+    {
+      "pilot_id": "PILOT_25",
+      "class": "Macular Scar",
+      "category_label": "Macular Scar",
+      "filename": "Macular Scar426.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar426.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_25_Macular_Scar_Macular Scar426.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_25_Macular_Scar_Macular Scar426.jpg.png",
+      "mean_intensity": 111.45,
+      "std_intensity": 49.89,
+      "selection_reason": "Macular scar to test whether central fibrotic scarring distracts or confounds optic disc detection.",
+      "image_quality_observations": "Elevated/fibrotic yellowish-white lesion at the macula; potential competition with optic disc brightness.",
+      "orientation_and_visibility_uncertainty": "Moderate to High: Scar may mimic optic disc reflectance; true foveola destroyed or obscured by fibrosis."
+    },
+    {
+      "pilot_id": "PILOT_26",
+      "class": "Myopia",
+      "category_label": "High Myopia",
+      "filename": "Myopia474.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia474.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1975,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_26_Myopia_Myopia474.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_26_Myopia_Myopia474.jpg.png",
+      "mean_intensity": 121.84,
+      "std_intensity": 53.34,
+      "selection_reason": "High myopia to evaluate resilience against peripapillary chorioretinal atrophy crescents and tilted discs.",
+      "image_quality_observations": "Tilted oval optic nerve head, wide peripapillary chorioretinal atrophy crescent, tigroid fundus background.",
+      "orientation_and_visibility_uncertainty": "Moderate: Atrophy crescent alters perceived disc margin boundary; disc-to-fovea distance may be elongated."
+    },
+    {
+      "pilot_id": "PILOT_27",
+      "class": "Myopia",
+      "category_label": "High Myopia",
+      "filename": "Myopia387.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia387.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1970,
+        1675
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_27_Myopia_Myopia387.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_27_Myopia_Myopia387.jpg.png",
+      "mean_intensity": 97.74,
+      "std_intensity": 51.58,
+      "selection_reason": "High myopia to evaluate resilience against peripapillary chorioretinal atrophy crescents and tilted discs.",
+      "image_quality_observations": "Tilted oval optic nerve head, wide peripapillary chorioretinal atrophy crescent, tigroid fundus background.",
+      "orientation_and_visibility_uncertainty": "Moderate: Atrophy crescent alters perceived disc margin boundary; disc-to-fovea distance may be elongated."
+    },
+    {
+      "pilot_id": "PILOT_28",
+      "class": "Myopia",
+      "category_label": "High Myopia",
+      "filename": "Myopia259.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia259.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1969,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_28_Myopia_Myopia259.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_28_Myopia_Myopia259.jpg.png",
+      "mean_intensity": 97.86,
+      "std_intensity": 48.17,
+      "selection_reason": "High myopia to evaluate resilience against peripapillary chorioretinal atrophy crescents and tilted discs.",
+      "image_quality_observations": "Tilted oval optic nerve head, wide peripapillary chorioretinal atrophy crescent, tigroid fundus background.",
+      "orientation_and_visibility_uncertainty": "Moderate: Atrophy crescent alters perceived disc margin boundary; disc-to-fovea distance may be elongated."
+    },
+    {
+      "pilot_id": "PILOT_29",
+      "class": "Myopia",
+      "category_label": "High Myopia",
+      "filename": "Myopia40.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia40.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1969,
+        1675
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_29_Myopia_Myopia40.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_29_Myopia_Myopia40.jpg.png",
+      "mean_intensity": 96.11,
+      "std_intensity": 48.96,
+      "selection_reason": "High myopia to evaluate resilience against peripapillary chorioretinal atrophy crescents and tilted discs.",
+      "image_quality_observations": "Tilted oval optic nerve head, wide peripapillary chorioretinal atrophy crescent, tigroid fundus background.",
+      "orientation_and_visibility_uncertainty": "Moderate: Atrophy crescent alters perceived disc margin boundary; disc-to-fovea distance may be elongated."
+    },
+    {
+      "pilot_id": "PILOT_30",
+      "class": "Myopia",
+      "category_label": "High Myopia",
+      "filename": "Myopia5.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia5.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1968,
+        1681
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_30_Myopia_Myopia5.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_30_Myopia_Myopia5.jpg.png",
+      "mean_intensity": 93.83,
+      "std_intensity": 46.26,
+      "selection_reason": "High myopia to evaluate resilience against peripapillary chorioretinal atrophy crescents and tilted discs.",
+      "image_quality_observations": "Tilted oval optic nerve head, wide peripapillary chorioretinal atrophy crescent, tigroid fundus background.",
+      "orientation_and_visibility_uncertainty": "Moderate: Atrophy crescent alters perceived disc margin boundary; disc-to-fovea distance may be elongated."
+    },
+    {
+      "pilot_id": "PILOT_31",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "category_label": "Central Serous Chorioretinopathy",
+      "filename": "CSCR37.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR37.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1974,
+        1672
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_31_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR37.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_31_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR37.jpg.png",
+      "mean_intensity": 102.12,
+      "std_intensity": 44.89,
+      "selection_reason": "CSCR to assess landmark stability during serous neurosensory macular detachment.",
+      "image_quality_observations": "Circumscribed neurosensory serous macular detachment halo; optic disc margin preserved.",
+      "orientation_and_visibility_uncertainty": "Low to Moderate: OD clear; central foveolar pit obscured by subretinal fluid dome."
+    },
+    {
+      "pilot_id": "PILOT_32",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "category_label": "Central Serous Chorioretinopathy",
+      "filename": "CSCR100.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR100.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1675
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_32_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR100.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_32_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR100.jpg.png",
+      "mean_intensity": 117.25,
+      "std_intensity": 51.18,
+      "selection_reason": "CSCR to assess landmark stability during serous neurosensory macular detachment.",
+      "image_quality_observations": "Circumscribed neurosensory serous macular detachment halo; optic disc margin preserved.",
+      "orientation_and_visibility_uncertainty": "Low to Moderate: OD clear; central foveolar pit obscured by subretinal fluid dome."
+    },
+    {
+      "pilot_id": "PILOT_33",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "category_label": "Central Serous Chorioretinopathy",
+      "filename": "CSCR99.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR99.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1672
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_33_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR99.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_33_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR99.jpg.png",
+      "mean_intensity": 105.32,
+      "std_intensity": 48.6,
+      "selection_reason": "CSCR to assess landmark stability during serous neurosensory macular detachment.",
+      "image_quality_observations": "Circumscribed neurosensory serous macular detachment halo; optic disc margin preserved.",
+      "orientation_and_visibility_uncertainty": "Low to Moderate: OD clear; central foveolar pit obscured by subretinal fluid dome."
+    },
+    {
+      "pilot_id": "PILOT_34",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "category_label": "Central Serous Chorioretinopathy",
+      "filename": "CSCR24.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR24.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_34_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR24.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_34_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR24.jpg.png",
+      "mean_intensity": 98.32,
+      "std_intensity": 42.06,
+      "selection_reason": "CSCR to assess landmark stability during serous neurosensory macular detachment.",
+      "image_quality_observations": "Circumscribed neurosensory serous macular detachment halo; optic disc margin preserved.",
+      "orientation_and_visibility_uncertainty": "Low to Moderate: OD clear; central foveolar pit obscured by subretinal fluid dome."
+    },
+    {
+      "pilot_id": "PILOT_35",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "category_label": "Central Serous Chorioretinopathy",
+      "filename": "CSCR87.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR87.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1560,
+        1668
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_35_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR87.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_35_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR87.jpg.png",
+      "mean_intensity": 102.18,
+      "std_intensity": 44.08,
+      "selection_reason": "CSCR to assess landmark stability during serous neurosensory macular detachment.",
+      "image_quality_observations": "Circumscribed neurosensory serous macular detachment halo; optic disc margin preserved.",
+      "orientation_and_visibility_uncertainty": "Low to Moderate: OD clear; central foveolar pit obscured by subretinal fluid dome."
+    },
+    {
+      "pilot_id": "PILOT_36",
+      "class": "Disc Edema",
+      "category_label": "Disc Edema",
+      "filename": "Disc Edema79.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema79.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1676
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_36_Disc_Edema_Disc Edema79.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_36_Disc_Edema_Disc Edema79.jpg.png",
+      "mean_intensity": 99.66,
+      "std_intensity": 43.08,
+      "selection_reason": "Disc edema to test localization failure modes under hyperemic swelling and blurred disc margins.",
+      "image_quality_observations": "Swollen, elevated optic nerve head with blurred/indistinct margins, vessel obscuration across rim.",
+      "orientation_and_visibility_uncertainty": "High for disc margin / diameter: Neuroretinal boundary blurred by edema; disc center estimated by vascular convergence."
+    },
+    {
+      "pilot_id": "PILOT_37",
+      "class": "Disc Edema",
+      "category_label": "Disc Edema",
+      "filename": "Disc Edema6.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema6.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1972,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_37_Disc_Edema_Disc Edema6.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_37_Disc_Edema_Disc Edema6.jpg.png",
+      "mean_intensity": 110.55,
+      "std_intensity": 53.34,
+      "selection_reason": "Disc edema to test localization failure modes under hyperemic swelling and blurred disc margins.",
+      "image_quality_observations": "Swollen, elevated optic nerve head with blurred/indistinct margins, vessel obscuration across rim.",
+      "orientation_and_visibility_uncertainty": "High for disc margin / diameter: Neuroretinal boundary blurred by edema; disc center estimated by vascular convergence."
+    },
+    {
+      "pilot_id": "PILOT_38",
+      "class": "Disc Edema",
+      "category_label": "Disc Edema",
+      "filename": "Disc Edema49.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema49.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1557,
+        1668
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_38_Disc_Edema_Disc Edema49.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_38_Disc_Edema_Disc Edema49.jpg.png",
+      "mean_intensity": 96.16,
+      "std_intensity": 46.51,
+      "selection_reason": "Disc edema to test localization failure modes under hyperemic swelling and blurred disc margins.",
+      "image_quality_observations": "Swollen, elevated optic nerve head with blurred/indistinct margins, vessel obscuration across rim.",
+      "orientation_and_visibility_uncertainty": "High for disc margin / diameter: Neuroretinal boundary blurred by edema; disc center estimated by vascular convergence."
+    },
+    {
+      "pilot_id": "PILOT_39",
+      "class": "Disc Edema",
+      "category_label": "Disc Edema",
+      "filename": "Disc Edema24.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema24.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1973,
+        1677
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_39_Disc_Edema_Disc Edema24.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_39_Disc_Edema_Disc Edema24.jpg.png",
+      "mean_intensity": 123.51,
+      "std_intensity": 55.1,
+      "selection_reason": "Disc edema to test localization failure modes under hyperemic swelling and blurred disc margins.",
+      "image_quality_observations": "Swollen, elevated optic nerve head with blurred/indistinct margins, vessel obscuration across rim.",
+      "orientation_and_visibility_uncertainty": "High for disc margin / diameter: Neuroretinal boundary blurred by edema; disc center estimated by vascular convergence."
+    },
+    {
+      "pilot_id": "PILOT_40",
+      "class": "Disc Edema",
+      "category_label": "Disc Edema",
+      "filename": "Disc Edema36.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema36.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1974,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_40_Disc_Edema_Disc Edema36.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_40_Disc_Edema_Disc Edema36.jpg.png",
+      "mean_intensity": 109.68,
+      "std_intensity": 52.29,
+      "selection_reason": "Disc edema to test localization failure modes under hyperemic swelling and blurred disc margins.",
+      "image_quality_observations": "Swollen, elevated optic nerve head with blurred/indistinct margins, vessel obscuration across rim.",
+      "orientation_and_visibility_uncertainty": "High for disc margin / diameter: Neuroretinal boundary blurred by edema; disc center estimated by vascular convergence."
+    },
+    {
+      "pilot_id": "PILOT_41",
+      "class": "Retinal Detachment",
+      "category_label": "Retinal Detachment",
+      "filename": "Retinal Detachment95.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment95.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1562,
+        1674
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_41_Retinal_Detachment_Retinal Detachment95.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_41_Retinal_Detachment_Retinal Detachment95.jpg.png",
+      "mean_intensity": 107.8,
+      "std_intensity": 44.17,
+      "selection_reason": "Retinal detachment to evaluate peripheral/focal structural disruption on anatomical landmarks.",
+      "image_quality_observations": "Elevated corrugated retinal fold; variable obscuration of background vasculature and posterior pole.",
+      "orientation_and_visibility_uncertainty": "Moderate to Extreme: In bullous or macula-off detachment, macular landmarks may be fully obscured or displaced."
+    },
+    {
+      "pilot_id": "PILOT_42",
+      "class": "Retinal Detachment",
+      "category_label": "Retinal Detachment",
+      "filename": "Retinal Detachment69.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment69.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1560,
+        1675
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_42_Retinal_Detachment_Retinal Detachment69.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_42_Retinal_Detachment_Retinal Detachment69.jpg.png",
+      "mean_intensity": 108.15,
+      "std_intensity": 46.74,
+      "selection_reason": "Retinal detachment to evaluate peripheral/focal structural disruption on anatomical landmarks.",
+      "image_quality_observations": "Elevated corrugated retinal fold; variable obscuration of background vasculature and posterior pole.",
+      "orientation_and_visibility_uncertainty": "Moderate to Extreme: In bullous or macula-off detachment, macular landmarks may be fully obscured or displaced."
+    },
+    {
+      "pilot_id": "PILOT_43",
+      "class": "Retinal Detachment",
+      "category_label": "Retinal Detachment",
+      "filename": "Retinal Detachment27.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment27.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1560,
+        1671
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_43_Retinal_Detachment_Retinal Detachment27.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_43_Retinal_Detachment_Retinal Detachment27.jpg.png",
+      "mean_intensity": 109.33,
+      "std_intensity": 46.45,
+      "selection_reason": "Retinal detachment to evaluate peripheral/focal structural disruption on anatomical landmarks.",
+      "image_quality_observations": "Elevated corrugated retinal fold; variable obscuration of background vasculature and posterior pole.",
+      "orientation_and_visibility_uncertainty": "Moderate to Extreme: In bullous or macula-off detachment, macular landmarks may be fully obscured or displaced."
+    },
+    {
+      "pilot_id": "PILOT_44",
+      "class": "Retinal Detachment",
+      "category_label": "Retinal Detachment",
+      "filename": "Retinal Detachment111.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment111.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1558,
+        1667
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_44_Retinal_Detachment_Retinal Detachment111.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_44_Retinal_Detachment_Retinal Detachment111.jpg.png",
+      "mean_intensity": 100.74,
+      "std_intensity": 41.52,
+      "selection_reason": "Retinal detachment to evaluate peripheral/focal structural disruption on anatomical landmarks.",
+      "image_quality_observations": "Elevated corrugated retinal fold; variable obscuration of background vasculature and posterior pole.",
+      "orientation_and_visibility_uncertainty": "Moderate to Extreme: In bullous or macula-off detachment, macular landmarks may be fully obscured or displaced."
+    },
+    {
+      "pilot_id": "PILOT_45",
+      "class": "Retinal Detachment",
+      "category_label": "Retinal Detachment",
+      "filename": "Retinal Detachment107.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment107.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1560,
+        1670
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_45_Retinal_Detachment_Retinal Detachment107.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_45_Retinal_Detachment_Retinal Detachment107.jpg.png",
+      "mean_intensity": 112.86,
+      "std_intensity": 47.78,
+      "selection_reason": "Retinal detachment to evaluate peripheral/focal structural disruption on anatomical landmarks.",
+      "image_quality_observations": "Elevated corrugated retinal fold; variable obscuration of background vasculature and posterior pole.",
+      "orientation_and_visibility_uncertainty": "Moderate to Extreme: In bullous or macula-off detachment, macular landmarks may be fully obscured or displaced."
+    },
+    {
+      "pilot_id": "PILOT_46",
+      "class": "Retinitis Pigmentosa",
+      "category_label": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa42.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa42.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1971,
+        1673
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_46_Retinitis_Pigmentosa_Retinitis Pigmentosa42.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_46_Retinitis_Pigmentosa_Retinitis Pigmentosa42.jpg.png",
+      "mean_intensity": 100.16,
+      "std_intensity": 45.28,
+      "selection_reason": "Retinitis pigmentosa to assess performance under peripheral bone-spicule pigmentation and vessel attenuation.",
+      "image_quality_observations": "Dense peripheral bone-spicule hyperpigmentation, markedly attenuated retinal arterioles, waxy disc pallor.",
+      "orientation_and_visibility_uncertainty": "Moderate: Vessel attenuation reduces vascular convergence signal; disc is pale/waxy."
+    },
+    {
+      "pilot_id": "PILOT_47",
+      "class": "Retinitis Pigmentosa",
+      "category_label": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa12.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa12.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1973,
+        1676
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_47_Retinitis_Pigmentosa_Retinitis Pigmentosa12.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_47_Retinitis_Pigmentosa_Retinitis Pigmentosa12.jpg.png",
+      "mean_intensity": 128.55,
+      "std_intensity": 57.85,
+      "selection_reason": "Retinitis pigmentosa to assess performance under peripheral bone-spicule pigmentation and vessel attenuation.",
+      "image_quality_observations": "Dense peripheral bone-spicule hyperpigmentation, markedly attenuated retinal arterioles, waxy disc pallor.",
+      "orientation_and_visibility_uncertainty": "Moderate: Vessel attenuation reduces vascular convergence signal; disc is pale/waxy."
+    },
+    {
+      "pilot_id": "PILOT_48",
+      "class": "Retinitis Pigmentosa",
+      "category_label": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa4.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa4.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1975,
+        1675
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_48_Retinitis_Pigmentosa_Retinitis Pigmentosa4.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_48_Retinitis_Pigmentosa_Retinitis Pigmentosa4.jpg.png",
+      "mean_intensity": 96.27,
+      "std_intensity": 45.0,
+      "selection_reason": "Retinitis pigmentosa to assess performance under peripheral bone-spicule pigmentation and vessel attenuation.",
+      "image_quality_observations": "Dense peripheral bone-spicule hyperpigmentation, markedly attenuated retinal arterioles, waxy disc pallor.",
+      "orientation_and_visibility_uncertainty": "Moderate: Vessel attenuation reduces vascular convergence signal; disc is pale/waxy."
+    },
+    {
+      "pilot_id": "PILOT_49",
+      "class": "Retinitis Pigmentosa",
+      "category_label": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa39.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa39.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1559,
+        1670
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_49_Retinitis_Pigmentosa_Retinitis Pigmentosa39.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_49_Retinitis_Pigmentosa_Retinitis Pigmentosa39.jpg.png",
+      "mean_intensity": 111.13,
+      "std_intensity": 48.53,
+      "selection_reason": "Retinitis pigmentosa to assess performance under peripheral bone-spicule pigmentation and vessel attenuation.",
+      "image_quality_observations": "Dense peripheral bone-spicule hyperpigmentation, markedly attenuated retinal arterioles, waxy disc pallor.",
+      "orientation_and_visibility_uncertainty": "Moderate: Vessel attenuation reduces vascular convergence signal; disc is pale/waxy."
+    },
+    {
+      "pilot_id": "PILOT_50",
+      "class": "Retinitis Pigmentosa",
+      "category_label": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa95.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa95.jpg",
+      "original_dimensions": [
+        2004,
+        1690
+      ],
+      "cropped_dimensions": [
+        1557,
+        1671
+      ],
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_50_Retinitis_Pigmentosa_Retinitis Pigmentosa95.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_50_Retinitis_Pigmentosa_Retinitis Pigmentosa95.jpg.png",
+      "mean_intensity": 87.45,
+      "std_intensity": 43.09,
+      "selection_reason": "Retinitis pigmentosa to assess performance under peripheral bone-spicule pigmentation and vessel attenuation.",
+      "image_quality_observations": "Dense peripheral bone-spicule hyperpigmentation, markedly attenuated retinal arterioles, waxy disc pallor.",
+      "orientation_and_visibility_uncertainty": "Moderate: Vessel attenuation reduces vascular convergence signal; disc is pale/waxy."
+    }
+  ]
+}

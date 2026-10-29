@@ -73,6 +73,9 @@ data_external/
 !outputs/clean_10class_quad_ensemble_eval/
 !outputs/clean_10class_quad_ensemble_eval/**
 
+# Audit overlays
+docs/audit/landmark_feasibility_pilot_v9_1/overlays/
+
 # Clean 10-class backbone validation logs and metrics (excluding .pth checkpoints)
 !outputs/clean_10class_convnext_small_384_clean/
 outputs/clean_10class_convnext_small_384_clean/*

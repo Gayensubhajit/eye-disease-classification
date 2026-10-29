@@ -1,0 +1,51 @@
+pilot_id,class,filename,od_x_ref,od_y_ref,od_diameter_ref,od_identifiable,fov_x_ref,fov_y_ref,fov_identifiable,uncertainty_and_review_notes
+PILOT_01,Diabetic Retinopathy,DR843.jpg,95.64,142.89,58.86,True,208.0,178.0,True,Confluent hard exudates adjacent to macular center; verified foveal coordinate at center of FAZ capillary ring.
+PILOT_02,Diabetic Retinopathy,DR1341.jpg,78.33,255.35,69.55,True,189.0,293.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_03,Diabetic Retinopathy,DR388.jpg,140.27,101.71,66.94,True,274.0,145.0,True,Confluent hard exudates adjacent to macular center; verified foveal coordinate at center of FAZ capillary ring.
+PILOT_04,Diabetic Retinopathy,DR305.jpg,146.44,207.54,75.0,True,237.0,208.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_05,Diabetic Retinopathy,DR482.jpg,209.33,152.36,48.51,True,130.0,117.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_06,Diabetic Retinopathy,DR955.jpg,168.47,153.6,60.82,True,281.0,193.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_07,Diabetic Retinopathy,DR1224.jpg,179.7,151.86,58.53,True,303.0,174.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_08,Diabetic Retinopathy,DR136.jpg,99.6,190.32,74.25,True,220.0,219.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_09,Diabetic Retinopathy,DR172.jpg,134.94,268.19,63.14,True,199.0,261.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_10,Diabetic Retinopathy,DR944.jpg,83.52,152.61,59.36,True,217.0,180.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_11,Glaucoma,Glaucoma1173.jpg,195.65,162.32,58.42,True,88.0,158.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_12,Glaucoma,Glaucoma656.jpg,91.65,149.56,56.1,True,224.0,172.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_13,Glaucoma,Glaucoma1064.jpg,290.02,152.31,64.5,True,164.0,177.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_14,Glaucoma,Glaucoma1060.jpg,287.84,152.25,56.22,True,169.0,161.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_15,Glaucoma,Glaucoma119.jpg,205.12,117.39,54.56,True,70.0,98.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_16,Healthy,Healthy288.jpg,78.0,142.7,72.8,True,194.0,171.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_17,Healthy,Healthy300.jpg,91.78,153.9,66.64,True,214.0,172.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_18,Healthy,Healthy563.jpg,75.75,143.4,55.55,True,206.0,172.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_19,Healthy,Healthy645.jpg,159.11,217.21,55.41,True,293.0,184.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_20,Healthy,Healthy1024.jpg,295.58,140.84,51.09,True,185.0,171.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_21,Macular Scar,Macular Scar361.jpg,281.42,202.8,72.18,True,NOT_IDENTIFIABLE,NOT_IDENTIFIABLE,False,Fibrotic macular scar replaces normal foveal avascular zone; fovea anatomically non-identifiable.
+PILOT_22,Macular Scar,Macular Scar189.jpg,319.08,171.08,54.75,True,218.0,201.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_23,Macular Scar,Macular Scar433.jpg,218.72,163.29,61.1,True,NOT_IDENTIFIABLE,NOT_IDENTIFIABLE,False,Fibrotic macular scar replaces normal foveal avascular zone; fovea anatomically non-identifiable.
+PILOT_24,Macular Scar,Macular Scar403.jpg,84.86,149.73,57.14,True,211.0,193.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_25,Macular Scar,Macular Scar426.jpg,80.0,142.64,69.67,True,204.0,167.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_26,Myopia,Myopia474.jpg,88.57,148.03,53.04,True,204.0,171.0,True,Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent.
+PILOT_27,Myopia,Myopia387.jpg,95.03,136.46,52.89,True,190.0,180.0,True,Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent.
+PILOT_28,Myopia,Myopia259.jpg,160.17,155.64,53.6,True,292.0,183.0,True,Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent.
+PILOT_29,Myopia,Myopia40.jpg,197.23,170.65,43.44,True,81.0,175.0,True,Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent.
+PILOT_30,Myopia,Myopia5.jpg,284.89,144.8,46.33,True,156.0,168.0,True,Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent.
+PILOT_31,Central Serous Chorioretinopathy [Color Fundus],CSCR37.jpg,201.86,159.58,67.6,True,109.0,149.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_32,Central Serous Chorioretinopathy [Color Fundus],CSCR100.jpg,298.67,190.12,75.0,True,190.0,214.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_33,Central Serous Chorioretinopathy [Color Fundus],CSCR99.jpg,155.53,154.75,51.78,True,278.0,183.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_34,Central Serous Chorioretinopathy [Color Fundus],CSCR24.jpg,275.19,154.61,52.35,True,156.0,186.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_35,Central Serous Chorioretinopathy [Color Fundus],CSCR87.jpg,292.16,145.76,59.54,True,169.0,163.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_36,Disc Edema,Disc Edema79.jpg,219.57,185.8,65.0,True,94.0,221.0,True,Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo.
+PILOT_37,Disc Edema,Disc Edema6.jpg,226.87,154.36,65.0,True,148.0,181.0,True,Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo.
+PILOT_38,Disc Edema,Disc Edema49.jpg,164.0,164.5,65.0,True,228.0,185.0,True,Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo.
+PILOT_39,Disc Edema,Disc Edema24.jpg,95.61,164.33,65.0,True,216.0,192.0,True,Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo.
+PILOT_40,Disc Edema,Disc Edema36.jpg,318.6,151.47,65.0,True,230.0,194.0,True,Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo.
+PILOT_41,Retinal Detachment,Retinal Detachment95.jpg,43.38,302.77,75.0,True,NOT_IDENTIFIABLE,NOT_IDENTIFIABLE,False,Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone.
+PILOT_42,Retinal Detachment,Retinal Detachment69.jpg,253.07,96.14,48.37,True,152.0,86.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_43,Retinal Detachment,Retinal Detachment27.jpg,74.45,162.73,59.84,True,184.0,184.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_44,Retinal Detachment,Retinal Detachment111.jpg,136.81,246.59,75.0,True,NOT_IDENTIFIABLE,NOT_IDENTIFIABLE,False,Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone.
+PILOT_45,Retinal Detachment,Retinal Detachment107.jpg,45.15,304.03,75.0,True,NOT_IDENTIFIABLE,NOT_IDENTIFIABLE,False,Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone.
+PILOT_46,Retinitis Pigmentosa,Retinitis Pigmentosa42.jpg,90.09,138.48,50.33,True,207.0,172.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_47,Retinitis Pigmentosa,Retinitis Pigmentosa12.jpg,305.01,147.16,50.41,True,186.0,164.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_48,Retinitis Pigmentosa,Retinitis Pigmentosa4.jpg,278.65,131.1,75.0,True,199.0,174.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_49,Retinitis Pigmentosa,Retinitis Pigmentosa39.jpg,180.56,181.21,49.37,True,287.0,192.0,True,Standard anatomical landmarks clearly demarcated.
+PILOT_50,Retinitis Pigmentosa,Retinitis Pigmentosa95.jpg,228.23,225.1,64.23,True,93.0,190.0,True,Standard anatomical landmarks clearly demarcated.
