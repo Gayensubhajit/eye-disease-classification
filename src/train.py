@@ -405,6 +405,34 @@ def main() -> None:
         )
     else:
         print("\n[NOTE] Test set evaluation is DISABLED for this experiment to preserve test partition integrity.")
+        # Evaluate best checkpoint on validation set to generate detailed predictions
+        model.load_state_dict(checkpoint["model_state_dict"])
+        val_loss, val_metrics, val_true, val_pred, val_probs = evaluate_epoch(
+            model, val_loader, val_criterion, device, class_names, dry_run=args.dry_run
+        )
+
+        import pandas as pd
+        val_samples = getattr(val_loader.dataset, "samples", None)
+        pred_rows = []
+        for idx in range(len(val_true)):
+            img_path = val_samples[idx][0] if val_samples is not None and idx < len(val_samples) else f"sample_{idx}"
+            t_idx = int(val_true[idx])
+            p_idx = int(val_pred[idx])
+            conf = float(val_probs[idx, p_idx])
+            t_conf = float(val_probs[idx, t_idx])
+            pred_rows.append({
+                "sample_index": idx,
+                "image_path": str(img_path),
+                "true_label_idx": t_idx,
+                "true_label_name": class_names[t_idx],
+                "predicted_label_idx": p_idx,
+                "predicted_label_name": class_names[p_idx],
+                "is_correct": bool(t_idx == p_idx),
+                "confidence": conf,
+                "true_class_score": t_conf,
+            })
+        pd.DataFrame(pred_rows).to_csv(output_dir / "val_predictions.csv", index=False)
+
         val_summary = {
             "best_epoch": checkpoint["epoch"],
             "checkpoint_path": str(best_model_path),
