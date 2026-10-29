@@ -183,12 +183,29 @@ class FundusClassifier(nn.Module):
         num_classes: int = 10,
         pretrained: bool = True,
         dropout: float = 0.2,
+        refinement_cfg: Optional[Dict[str, Any]] = None,
     ):
         super().__init__()
         self.model_name = model_name
         self.num_classes = num_classes
 
-        if model_name.lower() in [
+        # Check for ConvNeXt refinement module variants (Milestone V9.3A)
+        refinement_info = self._parse_refinement_config(model_name, refinement_cfg)
+
+        if refinement_info is not None:
+            from src.models.refinement import RefinedConvNeXt
+            self.backbone = RefinedConvNeXt(
+                backbone_name=refinement_info.get("backbone_name", "convnext_small"),
+                pretrained=pretrained,
+                num_classes=num_classes,
+                drop_rate=dropout,
+                refinement_type=refinement_info.get("type", "none"),
+                refinement_stage=refinement_info.get("stage", "stage4"),
+                reduction=refinement_info.get("reduction", None),
+                meso_dilation=refinement_info.get("meso_dilation", None),
+            )
+            self.is_biomedclip = False
+        elif model_name.lower() in [
             "biomedclip_cbam_fusion",
             "cbam_biomedclip",
             "biomedclip_fusion",
@@ -215,6 +232,45 @@ class FundusClassifier(nn.Module):
             )
             self.is_biomedclip = False
 
+    @staticmethod
+    def _parse_refinement_config(
+        model_name: str,
+        refinement_cfg: Optional[Dict[str, Any]] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Parse refinement configuration from dict or composite model name."""
+        name_lower = model_name.lower().strip()
+
+        # 1. Explicit refinement config dict provided
+        if refinement_cfg is not None and isinstance(refinement_cfg, dict):
+            enabled = refinement_cfg.get("enabled", True)
+            ref_type = str(refinement_cfg.get("type", "none")).lower().strip()
+            if enabled and ref_type not in ["none", "identity", "baseline"]:
+                base_name = refinement_cfg.get(
+                    "backbone",
+                    name_lower.split("_mfg")[0].split("_ca")[0].split("_dcn")[0]
+                )
+                return {
+                    "backbone_name": base_name if base_name else "convnext_small",
+                    "type": ref_type,
+                    "stage": refinement_cfg.get("stage", "stage4"),
+                    "reduction": refinement_cfg.get("reduction", None),
+                    "meso_dilation": refinement_cfg.get("meso_dilation", None),
+                }
+
+        # 2. Refinement encoded in convenience model_name string
+        name_mapping = {
+            "convnext_small_ca": {"backbone_name": "convnext_small", "type": "ca", "stage": "stage4"},
+            "convnext_small_dcnv2": {"backbone_name": "convnext_small", "type": "dcnv2", "stage": "stage4"},
+            "convnext_small_dcn": {"backbone_name": "convnext_small", "type": "dcnv2", "stage": "stage4"},
+            "convnext_small_mfg_stage4": {"backbone_name": "convnext_small", "type": "mfg", "stage": "stage4"},
+            "convnext_small_mfg_stage3": {"backbone_name": "convnext_small", "type": "mfg", "stage": "stage3"},
+            "convnext_small_mfg": {"backbone_name": "convnext_small", "type": "mfg", "stage": "stage4"},
+        }
+        if name_lower in name_mapping:
+            return name_mapping[name_lower]
+
+        return None
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Forward pass delivering logits tensor of shape (batch_size, num_classes)."""
         return self.backbone(x)
@@ -238,4 +294,5 @@ def build_model(config: Dict[str, Any]) -> nn.Module:
         num_classes=num_classes,
         pretrained=model_cfg.get("pretrained", True),
         dropout=float(model_cfg.get("dropout", 0.2)),
+        refinement_cfg=model_cfg.get("refinement", None),
     )
