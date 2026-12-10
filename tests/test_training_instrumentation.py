@@ -23,6 +23,14 @@ class TestTrainingInstrumentation(unittest.TestCase):
         actual = torch.rand(4)
         self.assertTrue(torch.allclose(expected, actual))
 
+        # Regression test: torch.load(..., map_location='cuda') moves RNG ByteTensors onto CUDA
+        if torch.cuda.is_available():
+            cuda_dev = torch.device("cuda")
+            cuda_state = capture_rng_state(cuda_dev)
+            cuda_state["torch_cpu_rng_state"] = cuda_state["torch_cpu_rng_state"].to(cuda_dev)
+            cuda_state["torch_cuda_rng_state_all"] = [s.to(cuda_dev) for s in cuda_state["torch_cuda_rng_state_all"]]
+            self.assertTrue(restore_rng_state(cuda_state, cuda_dev))
+
     def test_get_cuda_memory_stats_cpu_returns_none(self):
         stats = get_cuda_memory_stats(torch.device("cpu"))
         self.assertIsNone(stats["peak_cuda_allocated_mib"])

@@ -66,10 +66,17 @@ def restore_rng_state(ckpt: Dict[str, Any], device: torch.device) -> bool:
         np.random.set_state(ckpt["numpy_rng_state"])
         restored = True
     if "torch_cpu_rng_state" in ckpt:
-        torch.set_rng_state(ckpt["torch_cpu_rng_state"])
+        cpu_rng = ckpt["torch_cpu_rng_state"]
+        if isinstance(cpu_rng, torch.Tensor):
+            cpu_rng = cpu_rng.detach().to("cpu", dtype=torch.uint8)
+        torch.set_rng_state(cpu_rng)
         restored = True
     if device.type == "cuda" and torch.cuda.is_available() and "torch_cuda_rng_state_all" in ckpt:
-        torch.cuda.set_rng_state_all(ckpt["torch_cuda_rng_state_all"])
+        cuda_states = [
+            s.detach().to("cpu", dtype=torch.uint8) if isinstance(s, torch.Tensor) else s
+            for s in ckpt["torch_cuda_rng_state_all"]
+        ]
+        torch.cuda.set_rng_state_all(cuda_states)
         restored = True
     return restored
 
