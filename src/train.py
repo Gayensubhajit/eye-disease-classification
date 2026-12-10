@@ -9,11 +9,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import argparse
+import copy
 import json
 import random
 import time
 from pathlib import Path
-from typing import Dict, Any, Tuple
+from typing import Dict, Any, Tuple, Optional
 
 import numpy as np
 import torch
@@ -43,6 +44,51 @@ def set_seed(seed: int = 42) -> None:
             print(f"Warning: Could not enable deterministic algorithms: {e}")
 
 
+def capture_rng_state(device: torch.device) -> Dict[str, Any]:
+    """Capture Python, NumPy, CPU, and CUDA RNG states for resumable runs."""
+    state: Dict[str, Any] = {
+        "python_rng_state": random.getstate(),
+        "numpy_rng_state": np.random.get_state(),
+        "torch_cpu_rng_state": torch.get_rng_state(),
+    }
+    if device.type == "cuda" and torch.cuda.is_available():
+        state["torch_cuda_rng_state_all"] = torch.cuda.get_rng_state_all()
+    return state
+
+
+def restore_rng_state(ckpt: Dict[str, Any], device: torch.device) -> bool:
+    """Restore saved RNG states from a resume checkpoint when available."""
+    restored = False
+    if "python_rng_state" in ckpt:
+        random.setstate(ckpt["python_rng_state"])
+        restored = True
+    if "numpy_rng_state" in ckpt:
+        np.random.set_state(ckpt["numpy_rng_state"])
+        restored = True
+    if "torch_cpu_rng_state" in ckpt:
+        torch.set_rng_state(ckpt["torch_cpu_rng_state"])
+        restored = True
+    if device.type == "cuda" and torch.cuda.is_available() and "torch_cuda_rng_state_all" in ckpt:
+        torch.cuda.set_rng_state_all(ckpt["torch_cuda_rng_state_all"])
+        restored = True
+    return restored
+
+
+def get_cuda_memory_stats(device: torch.device) -> Dict[str, Optional[float]]:
+    """Return PyTorch CUDA allocator peaks separately from total GPU device capacity."""
+    if device.type != "cuda" or not torch.cuda.is_available():
+        return {
+            "peak_cuda_allocated_mib": None,
+            "peak_cuda_reserved_mib": None,
+            "device_total_memory_mib": None,
+        }
+    return {
+        "peak_cuda_allocated_mib": float(torch.cuda.max_memory_allocated(device) / (1024 ** 2)),
+        "peak_cuda_reserved_mib": float(torch.cuda.max_memory_reserved(device) / (1024 ** 2)),
+        "device_total_memory_mib": float(torch.cuda.get_device_properties(device).total_memory / (1024 ** 2)),
+    }
+
+
 def train_one_epoch(
     model: nn.Module,
     loader: torch.utils.data.DataLoader,
@@ -53,11 +99,12 @@ def train_one_epoch(
     dry_run: bool = False,
     use_amp: bool = False,
     accum_steps: int = 1,
-) -> float:
+) -> Tuple[float, int]:
     """Run one epoch of training with mathematically exact gradient accumulation across complete and partial groups."""
     model.train()
     total_loss = 0.0
     num_samples = 0
+    non_finite_events = 0
     optimizer.zero_grad()
 
     total_steps = min(2, len(loader)) if dry_run else len(loader)
@@ -79,12 +126,19 @@ def train_one_epoch(
             loss = criterion(outputs, targets)
             loss_scaled = loss / max(current_window_size, 1)
 
+        if not torch.isfinite(loss):
+            non_finite_events += 1
+            raise FloatingPointError(f"Non-finite training loss detected at step {step}: {loss.item()}")
+
         scaler.scale(loss_scaled).backward()
 
         is_window_end = (step + 1 == window_end)
         if is_window_end:
             scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+            if not torch.isfinite(grad_norm):
+                non_finite_events += 1
+                raise FloatingPointError(f"Non-finite gradient norm detected at step {step}: {float(grad_norm)}")
             scaler.step(optimizer)
             scaler.update()
             optimizer.zero_grad()
@@ -92,7 +146,7 @@ def train_one_epoch(
         total_loss += loss.item() * len(targets)
         num_samples += len(targets)
 
-    return total_loss / max(num_samples, 1)
+    return total_loss / max(num_samples, 1), non_finite_events
 
 
 @torch.no_grad()
@@ -172,19 +226,47 @@ def main() -> None:
         device = torch.device(device_setting)
     print(f"Using device: {device}")
 
-    # Build DataLoaders
-    train_loader, val_loader, test_loader = create_dataloaders(config)
+    # Determine whether test set evaluation is enabled
+    if args.no_test_eval:
+        evaluate_test = False
+    elif args.evaluate_test is not None:
+        evaluate_test = args.evaluate_test
+    else:
+        evaluate_test = bool(config.get("training", {}).get("evaluate_test", False))
+
+    # Build DataLoaders (never access test_dir when evaluate_test is False)
+    train_loader, val_loader, test_loader = create_dataloaders(config, load_test=evaluate_test)
     class_names = config["data"]["class_names"]
 
+    test_count_str = f"{len(test_loader.dataset)} test" if test_loader is not None else "0 test (quarantined, not loaded)"
     print(f"Loaded folder-based dataset: {len(train_loader.dataset)} train, "
-          f"{len(val_loader.dataset)} val, {len(test_loader.dataset)} test samples across {len(class_names)} classes.")
+          f"{len(val_loader.dataset)} val, {test_count_str} samples across {len(class_names)} classes.")
 
     # Compute class counts for loss
     train_labels = train_loader.dataset.labels
     class_counts = np.bincount(train_labels, minlength=len(class_names))
 
+    # Reset PyTorch CUDA peak memory stats BEFORE model.to(device) & optimizer init
+    # so model parameters, optimizer states, and training/val steps are all captured.
+    if device.type == "cuda" and torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats(device)
+
+    # Check if resuming from an existing checkpoint so timm models avoid network fetches
+    resume_ckpt = None
+    build_config = copy.deepcopy(config)
+    if args.resume:
+        resume_path = Path(args.resume)
+        if resume_path.exists():
+            print(f"Resuming training from checkpoint: {resume_path}")
+            resume_ckpt = torch.load(resume_path, map_location=device, weights_only=False)
+            model_name_lower = str(build_config.get("model", {}).get("name", "")).lower()
+            if "retfound" not in model_name_lower:
+                # Full weights will be loaded immediately from resume_ckpt; avoid HF network check
+                build_config["model"]["pretrained"] = False
+
     # Build Model, Loss, Optimizer
-    model = build_model(config).to(device)
+    model = build_model(build_config).to(device)
     criterion = get_loss_function(config, class_counts=class_counts).to(device)
     val_criterion = nn.CrossEntropyLoss().to(device)
     
@@ -197,6 +279,10 @@ def main() -> None:
 
     epochs = 2 if args.dry_run else int(config["training"]["epochs"])
     use_amp = bool(config.get("training", {}).get("use_amp", False))
+    accum_steps = int(config.get("training", {}).get("gradient_accumulation_steps", 1))
+    batch_size = int(config.get("training", {}).get("batch_size", 4))
+    effective_batch_size = batch_size * max(accum_steps, 1)
+    precision_mode = "amp_fp16" if (device.type == "cuda" and use_amp) else "fp32"
     scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda" and use_amp))
 
     best_macro_f1 = -1.0
@@ -207,15 +293,18 @@ def main() -> None:
 
     if args.resume:
         resume_path = Path(args.resume)
-        if resume_path.exists():
-            print(f"Resuming training from checkpoint: {resume_path}")
-            resume_ckpt = torch.load(resume_path, map_location=device, weights_only=False)
+        if resume_ckpt is not None:
             model.load_state_dict(resume_ckpt["model_state_dict"])
             if "optimizer_state_dict" in resume_ckpt:
                 optimizer.load_state_dict(resume_ckpt["optimizer_state_dict"])
             start_epoch = int(resume_ckpt.get("epoch", 0)) + 1
             best_macro_f1 = float(resume_ckpt.get("val_metrics", {}).get("macro_f1", -1.0))
             best_val_loss = float(resume_ckpt.get("val_loss", float("inf")))
+
+            if restore_rng_state(resume_ckpt, device):
+                print("Restored Python/NumPy/PyTorch RNG states from checkpoint.")
+            else:
+                print("Warning: Resume checkpoint does not contain saved RNG states; continuing with seed RNG.")
 
             # Reconstruct or restore exact scheduler state
             if "scheduler_state_dict" in resume_ckpt:
@@ -262,32 +351,50 @@ def main() -> None:
     else:
         scheduler = CosineAnnealingLR(optimizer, T_max=epochs)
 
-    print(f"\nStarting training from epoch {start_epoch} to {epochs} (use_amp={use_amp})...")
+    print(
+        f"\nStarting training from epoch {start_epoch} to {epochs} "
+        f"(precision={precision_mode}, batch_size={batch_size}, accum={accum_steps}, eff_batch={effective_batch_size})..."
+    )
     start_time = time.time()
+    cumulative_train_sec = 0.0
+    cumulative_val_sec = 0.0
+    total_non_finite_events = 0
 
     for epoch in range(start_epoch, epochs + 1):
         epoch_start = time.time()
 
-        accum_steps = int(config.get("training", {}).get("gradient_accumulation_steps", 1))
-        train_loss = train_one_epoch(
+        t0_train = time.time()
+        train_loss, ep_non_finite = train_one_epoch(
             model, train_loader, criterion, optimizer, scaler, device, dry_run=args.dry_run, use_amp=use_amp, accum_steps=accum_steps
         )
+        ep_train_sec = time.time() - t0_train
+        cumulative_train_sec += ep_train_sec
+        total_non_finite_events += ep_non_finite
 
+        t0_val = time.time()
         val_loss, val_metrics, val_true, val_pred, _ = evaluate_epoch(
             model, val_loader, val_criterion, device, class_names, dry_run=args.dry_run, use_amp=use_amp
         )
+        ep_val_sec = time.time() - t0_val
+        cumulative_val_sec += ep_val_sec
 
         current_lr = float(optimizer.param_groups[0]["lr"])
         scheduler.step()
 
         elapsed = time.time() - epoch_start
+        mem_stats = get_cuda_memory_stats(device)
         macro_f1 = val_metrics["macro_f1"]
         acc = val_metrics["accuracy"]
 
+        vram_str = (
+            f" | Peak VRAM (PyTorch alloc/res): {mem_stats['peak_cuda_allocated_mib']:.1f}/"
+            f"{mem_stats['peak_cuda_reserved_mib']:.1f} MiB"
+            if mem_stats["peak_cuda_allocated_mib"] is not None else ""
+        )
         print(
             f"Epoch {epoch:02d}/{epochs:02d} [{elapsed:.1f}s] (lr: {current_lr:.8f}) - "
             f"Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | "
-            f"Val Acc: {acc:.4f} | Val Macro F1: {macro_f1:.4f}",
+            f"Val Acc: {acc:.4f} | Val Macro F1: {macro_f1:.4f}{vram_str}",
             flush=True,
         )
 
@@ -296,6 +403,11 @@ def main() -> None:
             "learning_rate": current_lr,
             "train_loss": train_loss,
             "val_loss": val_loss,
+            "train_duration_seconds": float(ep_train_sec),
+            "val_duration_seconds": float(ep_val_sec),
+            "peak_cuda_allocated_mib": mem_stats["peak_cuda_allocated_mib"],
+            "peak_cuda_reserved_mib": mem_stats["peak_cuda_reserved_mib"],
+            "numerical_instability_events": ep_non_finite,
             "val_metrics": val_metrics,
         }
         history.append(log_entry)
@@ -307,6 +419,7 @@ def main() -> None:
         elif abs(macro_f1 - best_macro_f1) <= 1e-5 and val_loss < best_val_loss:
             is_best = True
 
+        rng_state = capture_rng_state(device)
         if is_best:
             best_macro_f1 = macro_f1
             best_val_loss = val_loss
@@ -318,6 +431,7 @@ def main() -> None:
                     "scheduler_state_dict": scheduler.state_dict(),
                     "config": config,
                     "val_metrics": val_metrics,
+                    **rng_state,
                 },
                 best_model_path,
             )
@@ -339,6 +453,7 @@ def main() -> None:
                 "config": config,
                 "val_metrics": val_metrics,
                 "val_loss": val_loss,
+                **rng_state,
             },
             output_dir / "latest_checkpoint.pth",
         )
@@ -347,7 +462,15 @@ def main() -> None:
             json.dump(history, f, indent=2)
 
     total_time = time.time() - start_time
+    final_mem_stats = get_cuda_memory_stats(device)
     print(f"\nTraining completed in {total_time / 60:.2f} minutes.")
+    if final_mem_stats["peak_cuda_allocated_mib"] is not None:
+        print(
+            f"PyTorch CUDA Peak Memory (incl. model, AdamW, train & val): "
+            f"Allocated={final_mem_stats['peak_cuda_allocated_mib']:.1f} MiB | "
+            f"Reserved={final_mem_stats['peak_cuda_reserved_mib']:.1f} MiB "
+            f"(Device Total: {final_mem_stats['device_total_memory_mib']:.1f} MiB)"
+        )
     print(f"Best Val Macro F1: {best_macro_f1:.4f} (Saved to {best_model_path})")
 
     # Save history log
@@ -408,8 +531,12 @@ def main() -> None:
         # Evaluate best checkpoint on validation set to generate detailed predictions
         model.load_state_dict(checkpoint["model_state_dict"])
         val_loss, val_metrics, val_true, val_pred, val_probs = evaluate_epoch(
-            model, val_loader, val_criterion, device, class_names, dry_run=args.dry_run
+            model, val_loader, val_criterion, device, class_names, dry_run=args.dry_run, use_amp=use_amp
         )
+
+        # Save resolved configuration copy for full reproducibility
+        with open(output_dir / "config_resolved.yaml", "w", encoding="utf-8") as cf:
+            yaml.safe_dump(config, cf, sort_keys=False)
 
         import pandas as pd
         val_samples = getattr(val_loader.dataset, "samples", None)
@@ -420,7 +547,7 @@ def main() -> None:
             p_idx = int(val_pred[idx])
             conf = float(val_probs[idx, p_idx])
             t_conf = float(val_probs[idx, t_idx])
-            pred_rows.append({
+            row_dict = {
                 "sample_index": idx,
                 "image_path": str(img_path),
                 "true_label_idx": t_idx,
@@ -430,7 +557,10 @@ def main() -> None:
                 "is_correct": bool(t_idx == p_idx),
                 "confidence": conf,
                 "true_class_score": t_conf,
-            })
+            }
+            for c_idx, c_name in enumerate(class_names):
+                row_dict[f"prob_{c_name}"] = float(val_probs[idx, c_idx])
+            pred_rows.append(row_dict)
         pd.DataFrame(pred_rows).to_csv(output_dir / "val_predictions.csv", index=False)
 
         val_summary = {
@@ -438,9 +568,18 @@ def main() -> None:
             "checkpoint_path": str(best_model_path),
             "checkpoint_sha256": ckpt_hash,
             "val_macro_f1_at_best_epoch": float(best_macro_f1),
-            "val_metrics_at_best_epoch": checkpoint["val_metrics"],
+            "val_metrics_at_best_epoch": val_metrics,
             "device": str(device),
             "training_time_minutes": float(total_time / 60.0),
+            "train_duration_minutes": float(cumulative_train_sec / 60.0),
+            "val_duration_minutes": float(cumulative_val_sec / 60.0),
+            "batch_size": batch_size,
+            "gradient_accumulation_steps": accum_steps,
+            "effective_batch_size": effective_batch_size,
+            "precision_mode": precision_mode,
+            "numerical_instability_events": total_non_finite_events,
+            "memory_measurement_scope": "pytorch_allocator_peak_from_before_model_to_device_through_training_and_val",
+            **final_mem_stats,
             "test_evaluated": False,
         }
         with open(output_dir / "val_evaluation_summary.json", "w", encoding="utf-8") as f:

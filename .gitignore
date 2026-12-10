@@ -63,8 +63,10 @@ Thumbs.db
 # Kaggle 4-class dataset splits
 data_kaggle_4class/
 
-# Clean dataset images — never commit binaries
+# Clean dataset images and lossless preprocessing cache — never commit binaries
 data_clean/
+data_clean_lossless_cache/
+weights/
 
 # External dataset images — never commit binaries
 data_external/

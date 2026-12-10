@@ -174,8 +174,255 @@ class BiomedCLIPClassifier(nn.Module):
         return self.visual(x)
 
 
+class RETFoundClassifier(nn.Module):
+    """Authentic RETFound-MAE (CFP) ViT-Large/16 classifier with fail-closed checkpoint loading.
+
+    Requires an explicit local `checkpoint_path` (e.g., official `RETFound_mae_natureCFP.pth`).
+    Never silently falls back to generic ImageNet pretrained weights.
+    """
+
+    @staticmethod
+    def _interpolate_pos_embed(model: nn.Module, checkpoint_model: Dict[str, torch.Tensor]) -> None:
+        """Bicubic interpolation of ViT positional embeddings when input resolution changes."""
+        if "pos_embed" not in checkpoint_model:
+            return
+        pos_embed_checkpoint = checkpoint_model["pos_embed"]
+        if pos_embed_checkpoint.ndim != 3:
+            raise ValueError(f"Invalid checkpoint pos_embed ndim={pos_embed_checkpoint.ndim}; expected 3.")
+        embedding_size = pos_embed_checkpoint.shape[-1]
+        num_patches = model.patch_embed.num_patches
+        num_extra_tokens = model.pos_embed.shape[-2] - num_patches
+        orig_size_float = (pos_embed_checkpoint.shape[-2] - num_extra_tokens) ** 0.5
+        orig_size = int(round(orig_size_float))
+        new_size = int(round(num_patches ** 0.5))
+        if orig_size * orig_size != (pos_embed_checkpoint.shape[-2] - num_extra_tokens):
+            raise ValueError(
+                f"Non-square pos_embed token grid in checkpoint: shape {tuple(pos_embed_checkpoint.shape)}"
+            )
+        if model.pos_embed.shape[-1] != embedding_size:
+            raise ValueError(
+                f"pos_embed embedding_dim mismatch: checkpoint={embedding_size}, model={model.pos_embed.shape[-1]}"
+            )
+        if orig_size != new_size:
+            extra_tokens = pos_embed_checkpoint[:, :num_extra_tokens]
+            pos_tokens = pos_embed_checkpoint[:, num_extra_tokens:]
+            pos_tokens = pos_tokens.reshape(-1, orig_size, orig_size, embedding_size).permute(0, 3, 1, 2)
+            pos_tokens = torch.nn.functional.interpolate(
+                pos_tokens, size=(new_size, new_size), mode="bicubic", align_corners=False
+            )
+            pos_tokens = pos_tokens.permute(0, 2, 3, 1).flatten(1, 2)
+            checkpoint_model["pos_embed"] = torch.cat((extra_tokens, pos_tokens), dim=1)
+
+    @staticmethod
+    def _extract_state_dict(ckpt_obj: Any) -> Dict[str, torch.Tensor]:
+        """Extract and normalize tensor dictionary from RETFound MAE checkpoint."""
+        if not isinstance(ckpt_obj, dict):
+            raise ValueError(f"Invalid RETFound checkpoint object type: {type(ckpt_obj).__name__}; expected dict.")
+        state_dict = ckpt_obj.get("model", ckpt_obj.get("state_dict", ckpt_obj))
+        if not isinstance(state_dict, dict) or len(state_dict) == 0:
+            raise ValueError("RETFound checkpoint contains an empty or non-dict state_dict.")
+
+        normalized: Dict[str, torch.Tensor] = {}
+        for raw_key, value in state_dict.items():
+            if not isinstance(value, torch.Tensor):
+                continue
+            key = raw_key.replace("backbone.", "").replace("mlp.w12.", "mlp.fc1.").replace("mlp.w3.", "mlp.fc2.")
+            normalized[key] = value
+        if len(normalized) == 0:
+            raise ValueError("RETFound checkpoint contains zero tensor weights.")
+        return normalized
+
+    def __init__(
+        self,
+        num_classes: int = 9,
+        pretrained: bool = True,
+        dropout: float = 0.2,
+        checkpoint_path: Optional[str] = None,
+        freeze_mode: str = "linear_probe",
+        unfreeze_last_n_blocks: int = 4,
+        global_pool: bool = True,
+        img_size: int = 224,
+        drop_path_rate: float = 0.0,
+    ):
+        super().__init__()
+        self.freeze_mode = freeze_mode.lower().strip()
+        self.unfreeze_last_n_blocks = int(unfreeze_last_n_blocks)
+        self.global_pool = bool(global_pool)
+
+        if not pretrained:
+            raise ValueError(
+                "RETFoundClassifier requires pretrained=True with a verified local checkpoint_path; "
+                "use vit_large_imagenet_* only when explicitly benchmarking ImageNet ViT-Large/16."
+            )
+        if not checkpoint_path or not str(checkpoint_path).strip():
+            raise ValueError(
+                "Authentic RETFound requires an explicit local 'checkpoint_path' (e.g. RETFound_mae_natureCFP.pth). "
+                "Silent fallback to generic ImageNet pretrained weights is prohibited."
+            )
+
+        from pathlib import Path
+        import hashlib
+        from timm.layers import trunc_normal_
+
+        ckpt_file = Path(str(checkpoint_path))
+        if not ckpt_file.exists() or not ckpt_file.is_file():
+            raise FileNotFoundError(
+                f"Authentic RETFound checkpoint not found at '{ckpt_file}'. "
+                "Download official RETFound_mae_natureCFP.pth before running."
+            )
+
+        pool_type = "avg" if self.global_pool else "token"
+        self.trunk = timm.create_model(
+            "vit_large_patch16_224",
+            pretrained=False,
+            num_classes=num_classes,
+            drop_rate=dropout,
+            drop_path_rate=float(drop_path_rate),
+            global_pool=pool_type,
+            fc_norm=self.global_pool,
+            img_size=int(img_size),
+        )
+
+        ckpt_bytes = ckpt_file.read_bytes()
+        ckpt_sha256 = hashlib.sha256(ckpt_bytes).hexdigest()
+        ckpt_obj = torch.load(ckpt_file, map_location="cpu", weights_only=False)
+        checkpoint_model = self._extract_state_dict(ckpt_obj)
+
+        model_state = self.trunk.state_dict()
+        filtered: Dict[str, torch.Tensor] = {}
+        discarded_decoder_keys = []
+        discarded_head_keys = []
+        for k, v in checkpoint_model.items():
+            if k.startswith("decoder") or k.startswith("mask_token"):
+                discarded_decoder_keys.append(k)
+                continue
+            if k in ("head.weight", "head.bias") and (k not in model_state or v.shape != model_state[k].shape):
+                discarded_head_keys.append(k)
+                continue
+            filtered[k] = v
+
+        self._interpolate_pos_embed(self.trunk, filtered)
+
+        # Fail-closed validation of shape compatibility and core ViT-Large encoder coverage
+        required_prefixes = ("patch_embed.proj.weight", "patch_embed.proj.bias", "cls_token", "pos_embed")
+        for req_key in required_prefixes:
+            if req_key not in filtered:
+                raise ValueError(f"Incompatible RETFound checkpoint '{ckpt_file}': missing required key '{req_key}'.")
+
+        shape_mismatches = []
+        for k, v in filtered.items():
+            if k in model_state and v.shape != model_state[k].shape:
+                shape_mismatches.append((k, tuple(v.shape), tuple(model_state[k].shape)))
+        if shape_mismatches:
+            raise ValueError(
+                f"Incompatible tensor shapes in RETFound checkpoint '{ckpt_file}': {shape_mismatches[:5]}"
+            )
+
+        msg = self.trunk.load_state_dict(filtered, strict=False)
+        allowed_missing = {"head.weight", "head.bias", "fc_norm.weight", "fc_norm.bias", "norm.weight", "norm.bias"}
+        unexpected_missing = [k for k in msg.missing_keys if k not in allowed_missing]
+        if unexpected_missing:
+            raise RuntimeError(
+                f"RETFound checkpoint '{ckpt_file}' failed to populate core encoder weights: {unexpected_missing[:10]}"
+            )
+
+        # Re-initialize classification head cleanly (matches official RETFound main_finetune.py)
+        if hasattr(self.trunk, "head") and hasattr(self.trunk.head, "weight"):
+            trunc_normal_(self.trunk.head.weight, std=2e-5)
+            if self.trunk.head.bias is not None:
+                nn.init.zeros_(self.trunk.head.bias)
+
+        self._apply_freeze_policy()
+        total_params = sum(p.numel() for p in self.trunk.parameters())
+        trainable_params = sum(p.numel() for p in self.trunk.parameters() if p.requires_grad)
+        self.load_report = {
+            "checkpoint_path": str(ckpt_file),
+            "checkpoint_sha256": ckpt_sha256,
+            "global_pool": self.global_pool,
+            "missing_keys": list(msg.missing_keys),
+            "unexpected_keys": list(msg.unexpected_keys),
+            "discarded_decoder_keys_count": len(discarded_decoder_keys),
+            "discarded_head_keys": discarded_head_keys,
+            "total_params": int(total_params),
+            "trainable_params": int(trainable_params),
+        }
+
+    def _apply_freeze_policy(self) -> None:
+        if self.freeze_mode in ["linear_probe", "frozen", "head_only"]:
+            for name, param in self.trunk.named_parameters():
+                param.requires_grad = name.startswith("head") or name.startswith("fc_norm") or name.startswith("norm")
+        elif self.freeze_mode in ["partial", "partial_ft"]:
+            total_blocks = len(getattr(self.trunk, "blocks", []))
+            cutoff = max(0, total_blocks - self.unfreeze_last_n_blocks)
+            for name, param in self.trunk.named_parameters():
+                if name.startswith("head") or name.startswith("fc_norm") or name.startswith("norm"):
+                    param.requires_grad = True
+                elif name.startswith("blocks."):
+                    blk_idx = int(name.split(".")[1])
+                    param.requires_grad = blk_idx >= cutoff
+                else:
+                    param.requires_grad = False
+        else:
+            for param in self.trunk.parameters():
+                param.requires_grad = True
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.trunk(x)
+
+    def get_features(self, x: torch.Tensor) -> torch.Tensor:
+        return self.trunk.forward_features(x)
+
+
+class ViTLargeImageNetClassifier(nn.Module):
+    """Explicit ImageNet-pretrained ViT-Large/16 classifier (corrected identity for B07a/B07b)."""
+
+    def __init__(
+        self,
+        num_classes: int = 9,
+        pretrained: bool = True,
+        dropout: float = 0.2,
+        freeze_mode: str = "linear_probe",
+        unfreeze_last_n_blocks: int = 4,
+    ):
+        super().__init__()
+        self.freeze_mode = freeze_mode.lower().strip()
+        self.unfreeze_last_n_blocks = int(unfreeze_last_n_blocks)
+        self.trunk = timm.create_model(
+            "vit_large_patch16_224.augreg_in21k_ft_in1k",
+            pretrained=pretrained,
+            num_classes=num_classes,
+            drop_rate=dropout,
+        )
+        self._apply_freeze_policy()
+
+    def _apply_freeze_policy(self) -> None:
+        if self.freeze_mode in ["linear_probe", "frozen", "head_only"]:
+            for name, param in self.trunk.named_parameters():
+                param.requires_grad = name.startswith("head") or name.startswith("fc_norm") or name.startswith("norm")
+        elif self.freeze_mode in ["partial", "partial_ft"]:
+            total_blocks = len(getattr(self.trunk, "blocks", []))
+            cutoff = max(0, total_blocks - self.unfreeze_last_n_blocks)
+            for name, param in self.trunk.named_parameters():
+                if name.startswith("head") or name.startswith("fc_norm") or name.startswith("norm"):
+                    param.requires_grad = True
+                elif name.startswith("blocks."):
+                    blk_idx = int(name.split(".")[1])
+                    param.requires_grad = blk_idx >= cutoff
+                else:
+                    param.requires_grad = False
+        else:
+            for param in self.trunk.parameters():
+                param.requires_grad = True
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.trunk(x)
+
+    def get_features(self, x: torch.Tensor) -> torch.Tensor:
+        return self.trunk.forward_features(x)
+
+
 class FundusClassifier(nn.Module):
-    """Fundus image classification neural network wrapping timm, BiomedCLIP, or CBAM-Fusion backbones."""
+    """Fundus image classification neural network wrapping timm, BiomedCLIP, RETFound, or CBAM-Fusion backbones."""
 
     def __init__(
         self,
@@ -184,10 +431,12 @@ class FundusClassifier(nn.Module):
         pretrained: bool = True,
         dropout: float = 0.2,
         refinement_cfg: Optional[Dict[str, Any]] = None,
+        extra_cfg: Optional[Dict[str, Any]] = None,
     ):
         super().__init__()
         self.model_name = model_name
         self.num_classes = num_classes
+        extra_cfg = extra_cfg or {}
 
         # Check for ConvNeXt refinement module variants (Milestone V9.3A)
         refinement_info = self._parse_refinement_config(model_name, refinement_cfg)
@@ -203,6 +452,45 @@ class FundusClassifier(nn.Module):
                 refinement_stage=refinement_info.get("stage", "stage4"),
                 reduction=refinement_info.get("reduction", None),
                 meso_dilation=refinement_info.get("meso_dilation", None),
+            )
+            self.is_biomedclip = False
+        elif model_name.lower() in [
+            "retfound",
+            "retfound_frozen",
+            "retfound_partial",
+            "vit_large_retfound",
+            "retfound_cfp",
+            "retfound_cfp_frozen",
+            "retfound_cfp_partial",
+            "authentic_retfound_cfp",
+            "authentic_retfound_cfp_frozen",
+            "authentic_retfound_cfp_partial",
+        ]:
+            default_mode = "partial_ft" if "partial" in model_name.lower() else "linear_probe"
+            self.backbone = RETFoundClassifier(
+                num_classes=num_classes,
+                pretrained=pretrained,
+                dropout=dropout,
+                checkpoint_path=extra_cfg.get("checkpoint_path", None),
+                freeze_mode=extra_cfg.get("freeze_mode", default_mode),
+                unfreeze_last_n_blocks=int(extra_cfg.get("unfreeze_last_n_blocks", 4)),
+                global_pool=bool(extra_cfg.get("global_pool", True)),
+                img_size=int(extra_cfg.get("img_size", 224)),
+                drop_path_rate=float(extra_cfg.get("drop_path_rate", 0.0)),
+            )
+            self.is_biomedclip = False
+        elif model_name.lower() in [
+            "vit_large_imagenet",
+            "vit_large_imagenet_frozen",
+            "vit_large_imagenet_partial",
+        ]:
+            default_mode = "partial_ft" if "partial" in model_name.lower() else "linear_probe"
+            self.backbone = ViTLargeImageNetClassifier(
+                num_classes=num_classes,
+                pretrained=pretrained,
+                dropout=dropout,
+                freeze_mode=extra_cfg.get("freeze_mode", default_mode),
+                unfreeze_last_n_blocks=int(extra_cfg.get("unfreeze_last_n_blocks", 4)),
             )
             self.is_biomedclip = False
         elif model_name.lower() in [
@@ -288,6 +576,9 @@ def build_model(config: Dict[str, Any]) -> nn.Module:
     """Build model instance from configuration dictionary."""
     model_cfg = config["model"]
     num_classes = config["data"]["num_classes"]
+    extra = dict(model_cfg)
+    if "img_size" not in extra:
+        extra["img_size"] = config.get("data", {}).get("image_size", 224)
 
     return FundusClassifier(
         model_name=model_cfg.get("name", "efficientnet_b0"),
@@ -295,4 +586,5 @@ def build_model(config: Dict[str, Any]) -> nn.Module:
         pretrained=model_cfg.get("pretrained", True),
         dropout=float(model_cfg.get("dropout", 0.2)),
         refinement_cfg=model_cfg.get("refinement", None),
+        extra_cfg=extra,
     )
