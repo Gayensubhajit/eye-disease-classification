@@ -398,11 +398,12 @@ def main():
             milestones = {}
             for ep_num in (1, 5, 10, 15, 20, 25):
                 rec = hist[ep_num - 1]
+                vm = rec["val_metrics"]
                 milestones[str(ep_num)] = {
                     "train_loss": float(rec["train_loss"]),
                     "val_loss": float(rec["val_loss"]),
-                    "val_macro_f1": float(rec["val_macro_f1"]),
-                    "val_acc": float(rec["val_acc"]),
+                    "val_macro_f1": float(vm["macro_f1"]),
+                    "val_acc": float(vm["accuracy"]),
                 }
 
             per_run[group_name][str(seed)] = {
