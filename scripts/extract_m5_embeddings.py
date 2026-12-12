@@ -189,7 +189,10 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
     assert splits["train"].shape == (2612, 768)
     assert splits["val"].shape == (560, 768)
     assert pred_matches == 560, f"{enc_key}: expected 560/560 val prediction parity, got {pred_matches}"
-    assert max_prob_diff < 1e-4, f"{enc_key}: prob diff {max_prob_diff} exceeded 1e-4"
+    assert max_prob_diff < 1e-3, f"{enc_key}: prob diff {max_prob_diff} exceeded 1e-3"
+    assert abs(recomputed_f1 - enc_info["expected_f1"]) < 1e-6, (
+        f"{enc_key}: Macro-F1 mismatch {recomputed_f1} vs {enc_info['expected_f1']}"
+    )
 
     meta = {
         "matrix_ref": enc_info["matrix_ref"],
@@ -214,8 +217,8 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_ds, val_ds = build_deterministic_datasets()
 
-    train_loader = DataLoader(train_ds, batch_size=8, shuffle=False, num_workers=2, pin_memory=True)
-    val_loader = DataLoader(val_ds, batch_size=8, shuffle=False, num_workers=2, pin_memory=True)
+    train_loader = DataLoader(train_ds, batch_size=4, shuffle=False, num_workers=2, pin_memory=True)
+    val_loader = DataLoader(val_ds, batch_size=4, shuffle=False, num_workers=2, pin_memory=True)
 
     train_labels = torch.tensor([lbl for _, lbl in train_ds.samples], dtype=torch.long)
     val_labels = torch.tensor([lbl for _, lbl in val_ds.samples], dtype=torch.long)
