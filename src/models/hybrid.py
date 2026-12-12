@@ -10,7 +10,7 @@ Implements:
   - Frozen dual-encoder wrapper AMCTFusionClassifier enforcing permanent eval() on encoders
 """
 
-from typing import Dict, Any, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import torch
 import torch.nn as nn
 
@@ -262,4 +262,219 @@ def build_hybrid_head(cfg: Dict[str, Any]) -> Tuple[nn.Module, str]:
     if htype == "gated":
         gate_hidden = int(mcfg.get("gate_hidden", 128))
         return AdaptiveGatedFusionHead(cnn_dim, trans_dim, proj_dim, gate_hidden, num_classes, dropout), "dual"
+    if htype == "single_cnn_matched":
+        matched_hidden = int(mcfg.get("matched_hidden", 514))
+        return SingleBranchMatchedHead(cnn_dim, matched_hidden, num_classes, dropout), "cnn_only"
+    if htype == "single_trans_matched":
+        matched_hidden = int(mcfg.get("matched_hidden", 514))
+        return SingleBranchMatchedHead(trans_dim, matched_hidden, num_classes, dropout), "trans_only"
     raise ValueError(f"Unsupported hybrid_type: {htype}")
+
+
+class SingleBranchMatchedHead(nn.Module):
+    """Parameter-matched single-branch classifier head (~402.5K params vs ConcatFusionHead's 402,441)."""
+
+    def __init__(
+        self,
+        in_dim: int = 768,
+        hidden_dim: int = 514,
+        num_classes: int = 9,
+        dropout: float = 0.3,
+    ):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.LayerNorm(in_dim),
+            nn.Linear(in_dim, hidden_dim),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.LayerNorm(hidden_dim),
+            nn.Linear(hidden_dim, num_classes),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.net(x)
+
+
+class SelectiveCoAdaptationClassifier(nn.Module):
+    """M5-C Stage-4 selective co-adaptation wrapper keeping Stages 0..2 frozen in eval+no_grad."""
+
+    VALID_MODES = ("cnn_base", "swin", "cnn_mfg", "dual_concat")
+
+    def __init__(
+        self,
+        mode: str,
+        head: nn.Module,
+        cnn_encoder: Optional[nn.Module] = None,
+        trans_encoder: Optional[nn.Module] = None,
+    ):
+        super().__init__()
+        if mode not in self.VALID_MODES:
+            raise ValueError(f"Invalid SelectiveCoAdaptationClassifier mode: {mode}")
+        if mode in ("cnn_base", "cnn_mfg", "dual_concat") and cnn_encoder is None:
+            raise ValueError(f"mode={mode} requires cnn_encoder")
+        if mode in ("swin", "dual_concat") and trans_encoder is None:
+            raise ValueError(f"mode={mode} requires trans_encoder")
+
+        self.mode = mode
+        self.cnn_encoder = cnn_encoder
+        self.trans_encoder = trans_encoder
+        self.head = head
+
+        self._configure_freeze_rules()
+        self.train(True)
+
+    @staticmethod
+    def _set_requires_grad(module: nn.Module, flag: bool) -> None:
+        for p in module.parameters():
+            p.requires_grad = flag
+
+    def _configure_freeze_rules(self) -> None:
+        """Freeze Stages 0..2 and unused encoder fc heads; unfreeze Stage 4 (+ MFG) + final norm + head."""
+        if self.cnn_encoder is not None:
+            self._set_requires_grad(self.cnn_encoder, False)
+            bb = self.cnn_encoder.backbone
+            self._set_requires_grad(bb.stages[3], True)
+            if getattr(bb, "refinement_stage", None) == "stage4" and getattr(bb, "refinement_module", None) is not None:
+                self._set_requires_grad(bb.refinement_module, True)
+            if hasattr(bb, "norm_pre") and bb.norm_pre is not None:
+                self._set_requires_grad(bb.norm_pre, True)
+            if hasattr(bb.head, "norm") and bb.head.norm is not None:
+                self._set_requires_grad(bb.head.norm, True)
+
+        if self.trans_encoder is not None:
+            self._set_requires_grad(self.trans_encoder, False)
+            bb = self.trans_encoder.backbone
+            self._set_requires_grad(bb.layers[3], True)
+            if hasattr(bb, "norm") and bb.norm is not None:
+                self._set_requires_grad(bb.norm, True)
+
+        self._set_requires_grad(self.head, True)
+
+    def train(self, mode: bool = True):
+        """Enforce permanent eval mode on frozen Stages 0..2 and bypassed backbone fc/drop."""
+        super().train(mode)
+        if self.cnn_encoder is not None:
+            bb = self.cnn_encoder.backbone
+            bb.stem.eval()
+            for idx in range(3):
+                bb.stages[idx].eval()
+            if getattr(bb, "refinement_stage", None) == "stage3" and getattr(bb, "refinement_module", None) is not None:
+                bb.refinement_module.eval()
+            if hasattr(bb.head, "drop"):
+                bb.head.drop.eval()
+            if hasattr(bb.head, "fc"):
+                bb.head.fc.eval()
+
+        if self.trans_encoder is not None:
+            bb = self.trans_encoder.backbone
+            bb.patch_embed.eval()
+            for idx in range(3):
+                bb.layers[idx].eval()
+            if hasattr(bb.head, "drop"):
+                bb.head.drop.eval()
+            if hasattr(bb.head, "fc"):
+                bb.head.fc.eval()
+        return self
+
+    def forward_cnn_pre_logits(self, x: torch.Tensor) -> torch.Tensor:
+        bb = self.cnn_encoder.backbone
+        with torch.no_grad():
+            feat = bb.stem(x)
+            feat = bb.stages[0](feat)
+            feat = bb.stages[1](feat)
+            feat = bb.stages[2](feat)
+            if getattr(bb, "refinement_stage", None) == "stage3" and getattr(bb, "refinement_module", None) is not None:
+                feat = bb.refinement_module(feat)
+        feat = bb.stages[3](feat)
+        if getattr(bb, "refinement_stage", None) == "stage4" and getattr(bb, "refinement_module", None) is not None:
+            feat = bb.refinement_module(feat)
+        feat = bb.norm_pre(feat)
+        return bb.head(feat, pre_logits=True)
+
+    def forward_trans_pre_logits(self, x: torch.Tensor) -> torch.Tensor:
+        bb = self.trans_encoder.backbone
+        with torch.no_grad():
+            feat = bb.patch_embed(x)
+            feat = bb.layers[0](feat)
+            feat = bb.layers[1](feat)
+            feat = bb.layers[2](feat)
+        feat = bb.layers[3](feat)
+        feat = bb.norm(feat)
+        return bb.head(feat, pre_logits=True)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.mode in ("cnn_base", "cnn_mfg"):
+            return self.head(self.forward_cnn_pre_logits(x))
+        if self.mode == "swin":
+            return self.head(self.forward_trans_pre_logits(x))
+        feat_cnn = self.forward_cnn_pre_logits(x)
+        feat_trans = self.forward_trans_pre_logits(x)
+        return self.head(feat_cnn, feat_trans)
+
+    def get_optimizer_param_groups(
+        self,
+        backbone_lr: float = 1e-5,
+        head_lr: float = 1e-4,
+        weight_decay: float = 1e-4,
+    ) -> List[Dict[str, Any]]:
+        """Build differential LR AdamW param groups and verify exact trainable parameter accounting."""
+        backbone_params: List[torch.nn.Parameter] = []
+        if self.cnn_encoder is not None:
+            backbone_params.extend([p for p in self.cnn_encoder.parameters() if p.requires_grad])
+        if self.trans_encoder is not None:
+            backbone_params.extend([p for p in self.trans_encoder.parameters() if p.requires_grad])
+        head_params = [p for p in self.head.parameters() if p.requires_grad]
+
+        total_grouped = sum(p.numel() for p in backbone_params) + sum(p.numel() for p in head_params)
+        total_trainable = sum(p.numel() for p in self.parameters() if p.requires_grad)
+        if total_grouped != total_trainable:
+            raise AssertionError(f"Param group accounting mismatch: {total_grouped} vs {total_trainable}")
+
+        return [
+            {
+                "params": backbone_params,
+                "lr": float(backbone_lr),
+                "weight_decay": float(weight_decay),
+                "group_name": "stage4_backbone",
+            },
+            {
+                "params": head_params,
+                "lr": float(head_lr),
+                "weight_decay": float(weight_decay),
+                "group_name": "classifier_head",
+            },
+        ]
+
+    def parameter_audit(self) -> Dict[str, Any]:
+        """Return detailed module-level total, trainable, and frozen parameter counts."""
+        total_params = sum(p.numel() for p in self.parameters())
+        trainable_params = sum(p.numel() for p in self.parameters() if p.requires_grad)
+        frozen_params = total_params - trainable_params
+        trainable_modules = sorted(
+            {
+                name.rsplit(".", 1)[0] if "." in name else name
+                for name, p in self.named_parameters()
+                if p.requires_grad
+            }
+        )
+        frozen_modules = sorted(
+            {
+                name.rsplit(".", 1)[0] if "." in name else name
+                for name, p in self.named_parameters()
+                if not p.requires_grad
+            }
+        )
+        return {
+            "mode": self.mode,
+            "total_params": int(total_params),
+            "trainable_params": int(trainable_params),
+            "frozen_params": int(frozen_params),
+            "backbone_trainable_params": int(
+                sum(p.numel() for p in self.parameters() if p.requires_grad)
+                - sum(p.numel() for p in self.head.parameters() if p.requires_grad)
+            ),
+            "head_trainable_params": int(sum(p.numel() for p in self.head.parameters() if p.requires_grad)),
+            "trainable_leaf_modules": trainable_modules,
+            "frozen_leaf_modules_count": len(frozen_modules),
+        }
+

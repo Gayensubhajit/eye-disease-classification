@@ -1,0 +1,95 @@
+experiment_group: v10_m5c_selective_coadaptation
+seed: 42
+gpu_safety_ceiling_mib: 3600.0
+data:
+  data_dir: data_clean
+  train_dir: data_clean/train
+  val_dir: data_clean/val
+  test_dir: data_clean/test
+  cache_dir: data_clean_lossless_cache
+  image_size: 224
+  img_size: 224
+  num_classes: 9
+  crop_fundus: true
+  apply_clahe: true
+  train_samples: 2612
+  val_samples: 560
+  class_names:
+    - Central Serous Chorioretinopathy [Color Fundus]
+    - Diabetic Retinopathy
+    - Disc Edema
+    - Glaucoma
+    - Healthy
+    - Macular Scar
+    - Myopia
+    - Retinal Detachment
+    - Retinitis Pigmentosa
+training:
+  epochs: 10
+  optimizer: adamw
+  backbone_lr: 1.0e-5
+  head_lr: 1.0e-4
+  scheduler: cosine
+  T_max: 10
+  eta_min: 0.0
+  loss: cross_entropy
+  use_amp: false
+  precision: FP32
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  effective_batch_size: 4
+  weight_decay: 1.0e-4
+  dropout: 0.3
+  max_grad_norm: 1.0
+  num_workers: 4
+  selection_metric: macro_f1
+  evaluate_test: false
+  fresh_head_init: true
+shared_architecture:
+  cnn_dim: 768
+  trans_dim: 768
+  proj_dim: 256
+  matched_hidden: 514
+  dropout: 0.3
+source_encoders:
+  convnext_base:
+    run_id: M3-01
+    dir: outputs/m3_clean_9class_b01_convnext_small_224_seed42
+    ckpt_sha256: c16f2f11a74e5f4b32e0b5c52ed82895be151be50adcd9da20b5394cbed9c281
+  swin_tiny:
+    run_id: M3-02
+    dir: outputs/m3_clean_9class_b05_swin_tiny_224_seed42
+    ckpt_sha256: fba647bd02993a5c8fa393ddcd15abd977dc371dd92186bf712798beb8c847a0
+  convnext_mfg:
+    run_id: M4-03
+    dir: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42
+    ckpt_sha256: f43b4b761edfe18a977b4debc7bc30ca85b750ec379344538025af7414049acf
+conditions:
+  - id: M5C-01
+    name: ConvNeXt-Small (Stage 4 + Final Norm + Matched Head)
+    mode: cnn_base
+    hybrid_type: single_cnn_matched
+    cnn_source_dir: outputs/m3_clean_9class_b01_convnext_small_224_seed42
+    trans_source_dir: null
+    output_dir: outputs/m5c_01_convnext_base_stage4_seed42
+  - id: M5C-02
+    name: Swin-Tiny (Stage 4 + Final Norm + Matched Head)
+    mode: swin
+    hybrid_type: single_trans_matched
+    cnn_source_dir: null
+    trans_source_dir: outputs/m3_clean_9class_b05_swin_tiny_224_seed42
+    output_dir: outputs/m5c_02_swin_tiny_stage4_seed42
+  - id: M5C-03
+    name: ConvNeXt-Small + MFG (Stage 4 + MFG + Final Norm + Matched Head)
+    mode: cnn_mfg
+    hybrid_type: single_cnn_matched
+    cnn_source_dir: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42
+    trans_source_dir: null
+    output_dir: outputs/m5c_03_convnext_mfg_stage4_seed42
+  - id: M5C-04
+    name: ConvNeXt-Small + Swin-Tiny H04 Concat (Both Stage 4 + Final Norms + Fusion Head)
+    mode: dual_concat
+    hybrid_type: concat
+    cnn_source_dir: outputs/m3_clean_9class_b01_convnext_small_224_seed42
+    trans_source_dir: outputs/m3_clean_9class_b05_swin_tiny_224_seed42
+    output_dir: outputs/m5c_04_base_swin_concat_stage4_seed42
