@@ -141,6 +141,7 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
         raise FileNotFoundError(f"Missing encoder artifacts in {out_dir}")
 
     # Check expected SHA-256 if specified
+    ckpt_sha = sha256_file(ckpt_path)
     if "expected_sha256" in enc_info:
         assert ckpt_sha == enc_info["expected_sha256"], (
             f"{enc_key}: checkpoint SHA-256 mismatch ({ckpt_sha} != {enc_info['expected_sha256']})"
@@ -152,7 +153,6 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
 
     cfg = yaml.safe_load(cfg_path.read_text())
     cfg["model"]["pretrained"] = False  # Strictly fail-closed: all weights come from verified best_model.pth
-    ckpt_sha = sha256_file(ckpt_path)
 
     model = build_model(cfg)
     ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
