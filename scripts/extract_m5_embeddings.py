@@ -17,6 +17,7 @@ Strict Integrity:
   - Verifies bit-exact parity of extracted val embeddings passed through saved head.fc vs saved val_predictions.csv
 """
 
+import argparse
 import csv
 import hashlib
 import json
@@ -139,6 +140,16 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
     if not cfg_path.exists() or not ckpt_path.exists():
         raise FileNotFoundError(f"Missing encoder artifacts in {out_dir}")
 
+    # Check expected SHA-256 if specified
+    if "expected_sha256" in enc_info:
+        assert ckpt_sha == enc_info["expected_sha256"], (
+            f"{enc_key}: checkpoint SHA-256 mismatch ({ckpt_sha} != {enc_info['expected_sha256']})"
+        )
+    expected_f1 = enc_info.get("expected_f1")
+    if expected_f1 is None:
+        s_json = json.loads((out_dir / "val_evaluation_summary.json").read_text())
+        expected_f1 = float(s_json["val_metrics_at_best_epoch"]["macro_f1"])
+
     cfg = yaml.safe_load(cfg_path.read_text())
     cfg["model"]["pretrained"] = False  # Strictly fail-closed: all weights come from verified best_model.pth
     ckpt_sha = sha256_file(ckpt_path)
@@ -190,8 +201,8 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
     assert splits["val"].shape == (560, 768)
     assert pred_matches == 560, f"{enc_key}: expected 560/560 val prediction parity, got {pred_matches}"
     assert max_prob_diff < 1e-3, f"{enc_key}: prob diff {max_prob_diff} exceeded 1e-3"
-    assert abs(recomputed_f1 - enc_info["expected_f1"]) < 1e-6, (
-        f"{enc_key}: Macro-F1 mismatch {recomputed_f1} vs {enc_info['expected_f1']}"
+    assert abs(recomputed_f1 - expected_f1) < 1e-6, (
+        f"{enc_key}: Macro-F1 mismatch {recomputed_f1} vs {expected_f1}"
     )
 
     meta = {
@@ -212,7 +223,86 @@ def extract_for_encoder(enc_key: str, enc_info: dict, train_loader: DataLoader, 
     return splits["train"], splits["val"], meta
 
 
+def tensor_sha256(t: torch.Tensor) -> str:
+    return hashlib.sha256(t.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+
+
+def run_phase_b_extraction():
+    manifest = yaml.safe_load((PROJECT_ROOT / "configs/m5_phase_b_manifest.yaml").read_text())
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    train_ds, val_ds = build_deterministic_datasets()
+    train_loader = DataLoader(train_ds, batch_size=4, shuffle=False, num_workers=2, pin_memory=True)
+    val_loader = DataLoader(val_ds, batch_size=4, shuffle=False, num_workers=2, pin_memory=True)
+
+    train_labels = torch.tensor([lbl for _, lbl in train_ds.samples], dtype=torch.long)
+    val_labels = torch.tensor([lbl for _, lbl in val_ds.samples], dtype=torch.long)
+    train_paths = [f"data_clean/train/{p.parent.name}/{p.name}" for p, _ in train_ds.samples]
+    val_paths = [f"data_clean/val/{p.parent.name}/{p.name}" for p, _ in val_ds.samples]
+
+    protocol = {
+        "image_size": 224,
+        "batch_size": 4,
+        "deterministic_transform": "get_val_transforms(224): Resize(224,224) + ImageNet Normalize + ToTensorV2 on data_clean_lossless_cache",
+        "class_names": EXPECTED_CLASSES,
+        "test_accessed": False,
+        "train_fingerprint_sha256": dataset_fingerprint(train_ds),
+        "val_fingerprint_sha256": dataset_fingerprint(val_ds),
+    }
+
+    phase_b_audit = {"protocol": protocol, "seeds": {}}
+
+    for seed, scfg in manifest["seeds"].items():
+        set_seed(int(seed))
+        tr_payload = {"seed": int(seed), "split": "train", "protocol": protocol, "paths": train_paths, "labels": train_labels, "embeddings": {}}
+        va_payload = {"seed": int(seed), "split": "val", "protocol": protocol, "paths": val_paths, "labels": val_labels, "embeddings": {}}
+        enc_metas = {}
+        seed_extract_sec = 0.0
+
+        for enc_key, enc_info in scfg["encoders"].items():
+            tr_emb, va_emb, meta = extract_for_encoder(enc_key, enc_info, train_loader, val_loader, device)
+            tr_payload["embeddings"][enc_key] = tr_emb
+            va_payload["embeddings"][enc_key] = va_emb
+            meta["train_embedding_sha256"] = tensor_sha256(tr_emb)
+            meta["val_embedding_sha256"] = tensor_sha256(va_emb)
+            enc_metas[enc_key] = meta
+            seed_extract_sec += meta["extraction_seconds"]
+            print(
+                f"[PHASE B SEED {seed}] {enc_key:14s} ({meta['matrix_ref']}) | train={tuple(tr_emb.shape)} val={tuple(va_emb.shape)} | "
+                f"t={meta['extraction_seconds']:.2f}s | VRAM={meta['peak_cuda_allocated_mib']:.1f}/{meta['peak_cuda_reserved_mib']:.1f} MiB | "
+                f"parity={meta['val_parity_matches']}/560 max_prob_diff={meta['val_max_prob_diff_vs_csv']:.2e} F1={meta['val_macro_f1_verified']*100:.2f}%"
+            )
+
+        tr_path = PROJECT_ROOT / scfg["train_cache"]
+        va_path = PROJECT_ROOT / scfg["val_cache"]
+        tr_path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(tr_payload, tr_path)
+        torch.save(va_payload, va_path)
+
+        phase_b_audit["seeds"][str(seed)] = {
+            "train_cache_path": scfg["train_cache"],
+            "train_cache_sha256": sha256_file(tr_path),
+            "train_cache_mib": round(tr_path.stat().st_size / (1024 ** 2), 2),
+            "val_cache_path": scfg["val_cache"],
+            "val_cache_sha256": sha256_file(va_path),
+            "val_cache_mib": round(va_path.stat().st_size / (1024 ** 2), 2),
+            "total_extraction_seconds": round(seed_extract_sec, 3),
+            "encoders": enc_metas,
+        }
+
+    audit_path = PROJECT_ROOT / "outputs/m5_embeddings_cache/extraction_audit_phase_b.json"
+    audit_path.write_text(json.dumps(phase_b_audit, indent=2), encoding="utf-8")
+    print(f"Saved Phase B extraction audit to {audit_path}")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="M5 Frozen Feature Extractor")
+    parser.add_argument("--phase-b", action="store_true", help="Extract separate train/val caches for Seeds 1337 and 2026.")
+    args = parser.parse_args()
+
+    if args.phase_b:
+        run_phase_b_extraction()
+        return
+
     set_seed(42)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_ds, val_ds = build_deterministic_datasets()

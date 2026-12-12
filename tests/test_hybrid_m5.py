@@ -24,6 +24,7 @@ from src.models.hybrid import (
 
 
 MANIFEST_PATH = PROJECT_ROOT / "configs/m5_phase_a_manifest.yaml"
+PHASE_B_MANIFEST_PATH = PROJECT_ROOT / "configs/m5_phase_b_manifest.yaml"
 
 
 class TestM5HybridArchitecture(unittest.TestCase):
@@ -137,6 +138,38 @@ class TestM5HybridArchitecture(unittest.TestCase):
             self.assertEqual(o_cnn.shape, (4, 9))
             self.assertEqual(o_tr.shape, (4, 9))
             self.assertEqual(o_eq.shape, (4, 9))
+
+    def test_phase_b_manifest_parity_separate_caches_and_checkpoint_hashes(self):
+        import hashlib
+
+        def sha256_file(p: Path) -> str:
+            h = hashlib.sha256()
+            with open(p, "rb") as f:
+                while chunk := f.read(1024 * 1024):
+                    h.update(chunk)
+            return h.hexdigest()
+
+        ma = yaml.safe_load(MANIFEST_PATH.read_text())
+        mb = yaml.safe_load(PHASE_B_MANIFEST_PATH.read_text())
+        self.assertEqual(mb["data"]["train_samples"], 2612)
+        self.assertEqual(mb["data"]["val_samples"], 560)
+        self.assertEqual(mb["data"]["class_names"], ma["data"]["class_names"])
+        self.assertEqual(mb["shared_architecture"], ma["shared_architecture"])
+        for k in ("epochs", "batch_size", "optimizer", "learning_rate", "weight_decay", "dropout", "loss", "scheduler", "use_amp", "evaluate_test"):
+            self.assertEqual(mb["training"][k], ma["training"][k], f"Training param mismatch for {k}")
+
+        cond_ids = [c["id"] for c in mb["conditions"]]
+        self.assertEqual(cond_ids, ["H01", "H02", "H03", "H04", "H06", "H08"])
+        self.assertEqual(set(mb["seeds"].keys()), {1337, 2026})
+
+        for seed, scfg in mb["seeds"].items():
+            self.assertNotEqual(scfg["train_cache"], scfg["val_cache"])
+            self.assertIn("train", scfg["train_cache"])
+            self.assertIn("val", scfg["val_cache"])
+            for enc_key, einfo in scfg["encoders"].items():
+                ckpt = PROJECT_ROOT / einfo["dir"] / "best_model.pth"
+                self.assertTrue(ckpt.exists(), f"Missing encoder checkpoint {ckpt}")
+                self.assertEqual(sha256_file(ckpt), einfo["expected_sha256"], f"Hash mismatch for seed {seed} {enc_key}")
 
 
 if __name__ == "__main__":

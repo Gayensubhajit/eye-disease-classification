@@ -1,0 +1,98 @@
+data:
+  num_classes: 9
+  train_samples: 2612
+  val_samples: 560
+  class_names:
+  - Central Serous Chorioretinopathy [Color Fundus]
+  - Diabetic Retinopathy
+  - Disc Edema
+  - Glaucoma
+  - Healthy
+  - Macular Scar
+  - Myopia
+  - Retinal Detachment
+  - Retinitis Pigmentosa
+training:
+  epochs: 50
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 5.0e-04
+  weight_decay: 1.0e-02
+  dropout: 0.3
+  loss: cross_entropy
+  scheduler: cosine
+  initialization: pytorch_default_seeded_matched
+  checkpoint_selection: val_macro_f1
+  use_amp: false
+  evaluate_test: false
+  device: cuda
+shared_architecture:
+  cnn_dim: 768
+  trans_dim: 768
+  proj_dim: 256
+  mlp_hidden: 194
+  gate_hidden: 128
+seeds:
+  1337:
+    train_cache: outputs/m5_embeddings_cache/seed1337_train_embeddings.pt
+    val_cache: outputs/m5_embeddings_cache/seed1337_val_embeddings.pt
+    encoders:
+      convnext_base:
+        matrix_ref: M3-05
+        dir: outputs/m3_clean_9class_b01_convnext_small_224_seed1337
+        expected_sha256: bdbc21902ac2a6fc4ee2f831006af1add52735c5959d505de7db4f03a3911764
+      convnext_mfg:
+        matrix_ref: M4-04
+        dir: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337
+        expected_sha256: 063cf2b6f75725f6768be7e25c2d952b4b2b93c94d8e92f2814520746ad2c2bd
+      swin_tiny:
+        matrix_ref: M3-06
+        dir: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337
+        expected_sha256: 88c7171eccf0ef25f6c85c0b80310f145938d7145e1be44dfe956b89124c1041
+  2026:
+    train_cache: outputs/m5_embeddings_cache/seed2026_train_embeddings.pt
+    val_cache: outputs/m5_embeddings_cache/seed2026_val_embeddings.pt
+    encoders:
+      convnext_base:
+        matrix_ref: M3-09
+        dir: outputs/m3_clean_9class_b01_convnext_small_224_seed2026
+        expected_sha256: e43977ae491d4daeebc7660926331bb75054bbbd82403977ff1ba469f3f82029
+      convnext_mfg:
+        matrix_ref: M4-05
+        dir: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026
+        expected_sha256: 27baedc88db319090cc94fdfba603aa8c7d6082edf579c619be7548452e344d4
+      swin_tiny:
+        matrix_ref: M3-10
+        dir: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026
+        expected_sha256: f8d53e31c22bd81a3b040b9cf135288960007e5b58bb1d951151c2f8ce711e74
+conditions:
+  - id: H01
+    name: ConvNeXt_Base_Frozen_Classifier
+    hybrid_type: single_cnn
+    cnn_branch: convnext_base
+    trans_branch: null
+  - id: H02
+    name: ConvNeXt_MFG_Frozen_Classifier
+    hybrid_type: single_cnn
+    cnn_branch: convnext_mfg
+    trans_branch: null
+  - id: H03
+    name: Swin_Tiny_Frozen_Classifier
+    hybrid_type: single_trans
+    cnn_branch: null
+    trans_branch: swin_tiny
+  - id: H04
+    name: ConvNeXt_Base_Swin_Concat
+    hybrid_type: concat
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
+  - id: H06
+    name: ConvNeXt_Base_Swin_Matched_MLP
+    hybrid_type: mlp_concat
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
+  - id: H08
+    name: ConvNeXt_Base_Swin_Adaptive_Gated
+    hybrid_type: gated
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
