@@ -26,6 +26,11 @@ M4_CONFIG_PATHS = {
     "mfg": PROJECT_ROOT / "configs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42.yaml",
 }
 
+M4_PHASE_B_CONFIGS = {
+    1337: PROJECT_ROOT / "configs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337.yaml",
+    2026: PROJECT_ROOT / "configs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026.yaml",
+}
+
 
 class TestM4RefinementModules(unittest.TestCase):
     """Verify M4 refinement config parsing, identity init, parameter counts, and 2-step gradient flow."""
@@ -140,6 +145,23 @@ class TestM4RefinementModules(unittest.TestCase):
                     0.0,
                     f"{mod_key}.{pname} grad is zero at step 1",
                 )
+
+    def test_m4_phase_b_mfg_configs_match_m4_03_except_seed_and_output(self):
+        with open(M4_CONFIG_PATHS["mfg"], "r") as f:
+            ref_cfg = yaml.safe_load(f)
+
+        for expected_seed, cfg_path in M4_PHASE_B_CONFIGS.items():
+            self.assertTrue(cfg_path.exists(), f"Missing Phase B config: {cfg_path}")
+            with open(cfg_path, "r") as f:
+                cfg = yaml.safe_load(f)
+
+            self.assertEqual(cfg["seed"], expected_seed)
+            self.assertEqual(
+                cfg["output"]["directory"],
+                f"outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed{expected_seed}",
+            )
+            for section in ("data", "model", "loss", "training"):
+                self.assertEqual(cfg[section], ref_cfg[section], f"Mismatch in section '{section}' for seed {expected_seed}")
 
 
 if __name__ == "__main__":
