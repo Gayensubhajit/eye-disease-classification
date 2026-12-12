@@ -1,0 +1,91 @@
+seed: 42
+data:
+  num_classes: 9
+  train_samples: 2612
+  val_samples: 560
+  embeddings_cache: outputs/m5_embeddings_cache/seed42_embeddings.pt
+  class_names:
+  - Central Serous Chorioretinopathy [Color Fundus]
+  - Diabetic Retinopathy
+  - Disc Edema
+  - Glaucoma
+  - Healthy
+  - Macular Scar
+  - Myopia
+  - Retinal Detachment
+  - Retinitis Pigmentosa
+training:
+  epochs: 50
+  batch_size: 32
+  optimizer: adamw
+  learning_rate: 5.0e-04
+  weight_decay: 1.0e-02
+  dropout: 0.3
+  loss: cross_entropy
+  scheduler: cosine
+  initialization: pytorch_default_seeded_42
+  checkpoint_selection: val_macro_f1
+  use_amp: false
+  evaluate_test: false
+  device: cuda
+shared_architecture:
+  cnn_dim: 768
+  trans_dim: 768
+  proj_dim: 256
+  mlp_hidden: 194
+  gate_hidden: 128
+conditions:
+  - id: H01
+    name: ConvNeXt_Base_Frozen_Classifier
+    hybrid_type: single_cnn
+    cnn_branch: convnext_base
+    trans_branch: null
+    output_dir: outputs/m5_phase_a_h01_convnext_base_frozen
+  - id: H02
+    name: ConvNeXt_MFG_Frozen_Classifier
+    hybrid_type: single_cnn
+    cnn_branch: convnext_mfg
+    trans_branch: null
+    output_dir: outputs/m5_phase_a_h02_convnext_mfg_frozen
+  - id: H03
+    name: Swin_Tiny_Frozen_Classifier
+    hybrid_type: single_trans
+    cnn_branch: null
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h03_swin_tiny_frozen
+  - id: H04
+    name: ConvNeXt_Base_Swin_Concat
+    hybrid_type: concat
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h04_convnext_swin_concat
+  - id: H05
+    name: ConvNeXt_MFG_Swin_Concat
+    hybrid_type: concat
+    cnn_branch: convnext_mfg
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h05_mfg_swin_concat
+  - id: H06
+    name: ConvNeXt_Base_Swin_Matched_MLP
+    hybrid_type: mlp_concat
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h06_convnext_swin_mlp_concat
+  - id: H07
+    name: ConvNeXt_MFG_Swin_Matched_MLP
+    hybrid_type: mlp_concat
+    cnn_branch: convnext_mfg
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h07_mfg_swin_mlp_concat
+  - id: H08
+    name: ConvNeXt_Base_Swin_Adaptive_Gated
+    hybrid_type: gated
+    cnn_branch: convnext_base
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h08_convnext_swin_gated
+  - id: H09
+    name: ConvNeXt_MFG_Swin_Adaptive_Gated
+    hybrid_type: gated
+    cnn_branch: convnext_mfg
+    trans_branch: swin_tiny
+    output_dir: outputs/m5_phase_a_h09_mfg_swin_gated
