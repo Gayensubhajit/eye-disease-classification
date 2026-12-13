@@ -1,0 +1,77 @@
+{
+  "orig_convnext_s42": {
+    "sha256": "c16f2f11a74e5f4b32e0b5c52ed82895be151be50adcd9da20b5394cbed9c281",
+    "peak_cuda_reserved_mib": 312.0,
+    "seconds": 27.9
+  },
+  "orig_convnext_s1337": {
+    "sha256": "bdbc21902ac2a6fc4ee2f831006af1add52735c5959d505de7db4f03a3911764",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 27.1
+  },
+  "orig_convnext_s2026": {
+    "sha256": "e43977ae491d4daeebc7660926331bb75054bbbd82403977ff1ba469f3f82029",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 27.8
+  },
+  "orig_swin_s42": {
+    "sha256": "fba647bd02993a5c8fa393ddcd15abd977dc371dd92186bf712798beb8c847a0",
+    "peak_cuda_reserved_mib": 216.0,
+    "seconds": 21.3
+  },
+  "orig_swin_s1337": {
+    "sha256": "88c7171eccf0ef25f6c85c0b80310f145938d7145e1be44dfe956b89124c1041",
+    "peak_cuda_reserved_mib": 216.0,
+    "seconds": 21.7
+  },
+  "orig_swin_s2026": {
+    "sha256": "f8d53e31c22bd81a3b040b9cf135288960007e5b58bb1d951151c2f8ce711e74",
+    "peak_cuda_reserved_mib": 216.0,
+    "seconds": 22.0
+  },
+  "orig_mfg_s42": {
+    "sha256": "f43b4b761edfe18a977b4debc7bc30ca85b750ec379344538025af7414049acf",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 30.1
+  },
+  "orig_mfg_s1337": {
+    "sha256": "063cf2b6f75725f6768be7e25c2d952b4b2b93c94d8e92f2814520746ad2c2bd",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 30.8
+  },
+  "orig_mfg_s2026": {
+    "sha256": "27baedc88db319090cc94fdfba603aa8c7d6082edf579c619be7548452e344d4",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 31.0
+  },
+  "selective_mfg_s42": {
+    "sha256": "daa79d300e1dd0f77de3ef3c31f0fcb234f362d8a4886f474b38f2d0938beb39",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 33.2
+  },
+  "selective_mfg_s1337": {
+    "sha256": "15ab767872e4aa39c52f465b8d393c004c85aaaab0ffb09fa84d34bdb133575f",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 32.0
+  },
+  "selective_mfg_s2026": {
+    "sha256": "17c3ae005554ffba0aecf934c2c5ce91aca0f7443d0dba29416376467ea8eccc",
+    "peak_cuda_reserved_mib": 292.0,
+    "seconds": 31.5
+  },
+  "selective_hybrid_s42": {
+    "sha256": "60d78e59416b13f65ce154d32c76d4f3b7e64698928a6d4d849bcf973ad86c18",
+    "peak_cuda_reserved_mib": 406.0,
+    "seconds": 55.3
+  },
+  "selective_hybrid_s1337": {
+    "sha256": "e23fa911acbf33252ddb53dcac63c95a2e0988e5d673070fa6cdff77e933d78f",
+    "peak_cuda_reserved_mib": 406.0,
+    "seconds": 55.5
+  },
+  "selective_hybrid_s2026": {
+    "sha256": "fb2d45a20c49e9d698db3770ea3c4b873f0295b09d4b874b6f6241027043c558",
+    "peak_cuda_reserved_mib": 406.0,
+    "seconds": 56.0
+  }
+}
