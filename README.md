@@ -1,14 +1,15 @@
-# Automated Retinal Disease Screening System from Color Fundus Photography
+# Classification of Eye Diseases from Color Fundus Images (Project V10)
 
-> ### Benchmark status and limitations
+> ### Project V10 — Benchmark Status & Scientific Verdict
 >
-> The previously reported 91.83% test accuracy and 91.78% Macro-F1 were obtained using the original, uncleaned 10-class data split. These figures are retained as historical results and should not be interpreted as independently validated performance on the cleaned benchmark.
+> **Project V10 (`research/v10-native-9class`) is complete (`M0`–`M7-C2`).**
+> - **Clean Native 9-Class Fundus Cohort (`data_clean/`):** `3,733` posterior-segment fundus images (`2,612` train / `560` val / `561` locked test) audited from `5,335` raw EDID files with `0.0%` cross-split source-group overlap (`14` anterior-segment *Pterygium* images excluded). Patient-level independence cannot be verified because upstream patient IDs are absent.
+> - **Locked Primary Architecture:** `ConvNeXt-Small + Stage-4 Multi-Scale Focal-Global Refinement (MFG-Net)` (`49.62M` params, `+163,084` / `+0.33%` overhead, `9.30 ms` bs=1 latency) and its 3-seed ensemble (`ens_orig_mfg`).
+> - **Locked Internal Test (`N = 561`):** `orig_mfg` achieved **`85.97% ± 1.34%`** Macro-F1 (`ens_orig_mfg`: **`88.46%`** Macro-F1, **`89.48%`** accuracy, `94.17%` AP) vs. `orig_convnext` **`86.28% ± 1.32%`** (`ens_orig_convnext`: `88.74%` Macro-F1). **Primary internal classification superiority was not established** (`Δ = -0.32 pp [-2.37, +1.53]`).
+> - **Locked External Cross-Dataset Evaluation (`RFMiD v1.0`, `N = 3,152` screened non-flagged images):** On the predeclared 5-category Primary Macro-AP endpoint (`DR`, `Healthy_Normal`, `ODE`, `CSR`, `MS`), `orig_mfg` achieved **`50.42% ± 0.70%`** vs. `orig_convnext` **`46.56% ± 4.76%`** (**`Δ = +3.87 pp [+1.71, +5.54]`**, Holm-adjusted $p = 0.0050$; `81.79%` driven by `CSR`), and `ens_orig_mfg` reached **`53.20%`** Macro-AP / **`89.94%`** Macro-AUROC (`Δ = +2.40 pp [-0.81, +5.05]`, Holm $p = 0.4560$).
+> - **Historical Notice:** Legacy pre-cleaning 10-class (`91.83%`) and Kaggle 4-class (`95.74%`) figures are retained solely as historical baselines and must not be conflated with the leakage-audited V10 benchmark.
 >
-> The current duplicate- and source-group-audited dataset contains 3,747 images: 2,622 training, 562 validation, and 563 test images. Patient-level independence cannot be verified because patient identifiers are unavailable.
->
-> The current leading standalone model, ConvNeXt-Small, achieved 90.18% Macro-F1 and 89.50% accuracy on the 562-image validation set. These are validation results, not independent clinical validation. The test set remains reserved for a separately documented evaluation.
->
-> See [docs/experiments/CLEAN_10CLASS_QUAD_ENSEMBLE_FINAL_REPORT.md](docs/experiments/CLEAN_10CLASS_QUAD_ENSEMBLE_FINAL_REPORT.md) for the benchmark methodology, model comparisons, and limitations.
+> Full V10 closure reports and locked machine-readable metrics are archived in [`docs/v10_final_report/`](docs/v10_final_report/).
 
 <div align="center">
 
@@ -16,26 +17,15 @@
 [![PyTorch 2.5+](https://img.shields.io/badge/PyTorch-2.5+-ee4c2c.svg)](https://pytorch.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.141+-009688.svg)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![SOTA 10-Class: 91.83% (Historical)](https://img.shields.io/badge/10--Class%20Historical-91.83%25-06b6d4.svg)](#key-achievements--benchmarks)
-[![SOTA 4-Class: 95.74%](https://img.shields.io/badge/4--Class%20SOTA-95.74%25-10b981.svg)](#key-achievements--benchmarks)
+[![V10 Internal Ensemble: 89.48% Acc / 88.46% F1](https://img.shields.io/badge/V10%20Internal%20Test-89.48%25%20Acc%20%7C%2088.46%25%20F1-1e3a8a.svg)](#v10-benchmark-summary-m0m7-c2)
+[![RFMiD External: 53.20% AP / 89.94% AUROC](https://img.shields.io/badge/RFMiD%20External-53.20%25%20AP%20%7C%2089.94%25%20AUROC-0f766e.svg)](#v10-benchmark-summary-m0m7-c2)
 
 **Department of Information Technology, Jadavpur University**  
-*Research Project (7th / 8th Semester)*
+*Final-Year B.E. Research Project (Semester VII / VIII)*
 
 </div>
-
-A reproducible, clinical-grade deep learning research pipeline and interactive screening system for **multi-class retinal disease classification** from colour fundus images. Features high-resolution CLAHE preprocessing, multi-backbone architectural synergy (ConvNeXt, EfficientNet, ResNet, ViT, and BiomedCLIP + CBAM), Multi-Scale Test-Time Augmentation (MS-TTA), Grad-CAM anatomical lesion explainability, and Normalized Shannon Entropy uncertainty quantification.
 
 > **Research-use only.** This project is developed for academic and scientific research purposes and is not certified as a standalone medical diagnostic device.
-
----
-
-## System Architecture Pipeline (Figure 1)
-
-<div align="center">
-  <img src="docs/figures/system_architecture.png" alt="Figure 1: End-to-End System Architecture Pipeline" width="100%">
-  <p><em>Figure 1: End-to-end multi-architecture deep learning pipeline: automated FOV cropping, high-contrast CLAHE adaptation, heterogeneous backbone streams, multi-scale TTA, weighted probability fusion, and tri-fold clinical outputs (Diagnosis, Grad-CAM, and Entropy).</em></p>
-</div>
 
 ---
 
@@ -43,192 +33,127 @@ A reproducible, clinical-grade deep learning research pipeline and interactive s
 
 | Name | Role | Affiliation |
 |---|---|---|
-| **Gunjan Basak** | Research Team Member | Department of Information Technology, Jadavpur University |
 | **Chirantan Biswas** | Research Team Member | Department of Information Technology, Jadavpur University |
 | **Subhajit Gayen** | Research Team Member | Department of Information Technology, Jadavpur University |
+| **Gunjan Basak** | Research Team Member | Department of Information Technology, Jadavpur University |
 
 **Supervisor:** **Dr. Pawan Kumar Singh**, Department of Information Technology, Jadavpur University
 
 ---
 
-## Key Achievements & Benchmarks
+## V10 Benchmark Summary (`M0`–`M7-C2`)
 
-All metrics evaluated strictly on untouched, physically isolated held-out test splits.
+All V10 models were trained under matched protocols (`224 × 224` RGB, FP32, AdamW, cosine LR, Cross-Entropy, 3 random seeds `42 / 1337 / 2026`, `RTX 3050 4 GB` safety ceiling `<= 3,600 MiB`) with strict test quarantine and zero post-hoc tuning on internal test or external RFMiD outputs.
 
-| Benchmark Dataset | Winning Approach | Test Accuracy | Macro F1 | ROC-AUC | Literature Comparison & Status |
-|---|---|:---:|:---:|:---:|---|
-| **Primary 10-Class System (Historical Uncleaned)**<br/>*(Eye Disease Image Dataset, 600 test images)* | **Unified Quad-Ensemble MS-TTA**<br/>(ConvNeXt + EffNet + ResNet + BiomedCLIP) | **91.83%**<br/>(551/600) | **91.78%** | **0.9923** | 🏆 **Surpasses Published Classical SOTA** (86.37% in *IEEE Access 2026*) by **+5.46%**.<br/>• **Historical uncleaned split baseline** |
-| **Kaggle 4-Class Benchmark**<br/>*(4,217 images, 423 test images)* | **ResNet-Integrated Quad Ensemble**<br/>(BiomedCLIP + ConvNeXt + ResNet + EffNet) | **95.74%**<br/>(405/423) | **95.70%** | **0.9929** | 🥇 **Surpasses Published Paper SOTA** (*Alsohemi & Dardouri, Journal of Imaging MDPI 2025*, 95.12%) by **+0.62%**.<br/>• **100.0% Sensitivity, Specificity, and F1 on Diabetic Retinopathy** |
+| Architecture / Ensemble | EDID Val Macro-F1 (`N=560`) | Locked EDID Test Macro-F1 (`N=561`) | Locked EDID Test Acc (`N=561`) | RFMiD Primary Macro-AP (`N=3,152`) | RFMiD Primary Macro-AUROC (`N=3,152`) |
+|---|:---:|:---:|:---:|:---:|:---:|
+| `orig_convnext` (3-seed) | `87.01 ± 1.19%` | `86.28 ± 1.32%` | `87.94%` | `46.56 ± 4.76%` | `87.02 ± 2.20%` |
+| `orig_swin` (3-seed) | `87.88 ± 0.93%` | `85.70 ± 0.90%` | `87.70%` | `45.90 ± 3.96%` | `87.84 ± 1.19%` |
+| **`orig_mfg` (Locked Primary)** | `88.84 ± 0.20%` | `85.97 ± 1.34%` | `87.82%` | **`50.42 ± 0.70%`** | `88.52 ± 0.55%` |
+| `selective_mfg` (3-seed) | **`89.20 ± 0.83%`** | `86.85 ± 1.61%` | `88.24%` | `48.91 ± 1.08%` | **`88.55 ± 0.05%`** |
+| `selective_hybrid` (3-seed) | `88.82 ± 1.24%` | **`87.64 ± 1.67%`** | `88.53%` | `50.15 ± 2.04%` | `88.25 ± 0.75%` |
+| `ens_orig_convnext` (3-seed ens) | `87.82%` | `88.74%` | `89.13%` | `50.80%` | `88.67%` |
+| **`ens_orig_mfg` (Locked Ensemble)** | **`90.29%`** | `88.46%` | **`89.48%`** | **`53.20%`** | **`89.94%`** |
+| `ens_selective_mfg` (3-seed ens) | `90.26%` | **`88.76%`** | **`89.48%`** | `51.49%` | `89.57%` |
+
+### Key Scientific Reports (`docs/v10_final_report/`)
+- [V10_FINAL_RESEARCH_REPORT.md](docs/v10_final_report/V10_FINAL_RESEARCH_REPORT.md) — Consolidated M0–M7-C2 findings
+- [V10_FINAL_ARCHITECTURE_DOCUMENTATION.md](docs/v10_final_report/V10_FINAL_ARCHITECTURE_DOCUMENTATION.md) — Exact `MFG-Net` operations, tensor shapes, and parameter breakdown
+- [V10_FINAL_STATISTICAL_AUDIT.md](docs/v10_final_report/V10_FINAL_STATISTICAL_AUDIT.md) — Bootstrap null construction, Holm-Bonferroni family (`E1`–`E5`), 4-category no-`CSR` diagnostic, and `s1337` sensitivity
+- [V10_FINAL_LIMITATIONS_AND_VALIDITY_REPORT.md](docs/v10_final_report/V10_FINAL_LIMITATIONS_AND_VALIDITY_REPORT.md) — Historical exposure, unverifiable patient independence, `CSR` concentration, and negative findings
+- [V10_MASTER_RESULTS_TABLE.csv](docs/v10_final_report/V10_MASTER_RESULTS_TABLE.csv) — Machine-readable M2–M7-C metrics
+- [V10_REPRODUCIBILITY_ARCHIVE_INDEX.md](docs/v10_final_report/V10_REPRODUCIBILITY_ARCHIVE_INDEX.md) — Commits, manifests, locks, and `30/30` passing unit tests
+- [docs/v10_final_report/metrics/](docs/v10_final_report/metrics/) — Locked JSON metrics & access lock (`v10_m7_analysis.json`, `v10_m7_external_analysis.json`, `FIRST_EXTERNAL_ACCESS_LOCK.json`, `inference_summary.json`)
 
 ---
 
-## Empirical Statistical Rigor & Hypothesis Testing
+## Proposed Architecture: `MFG-Net` (`ConvNeXt-Small + Stage-4 MFG`)
 
-To ensure absolute publication rigor, all models were evaluated using **1,000-iteration Bootstrap 95% Confidence Intervals** and **McNemar's Paired Discordance Significance Tests** (exact two-sided binomial):
+Implemented in [`src/models/refinement.py`](src/models/refinement.py) (`MultiScaleFocalGlobalRefinement`, `RefinedConvNeXt`):
+1. **Bottleneck Projection (`r = 8`):** `1×1 Conv + BN + GELU` maps Stage-4 features `(B, 768, 7, 7) -> (B, 96, 7, 7)`.
+2. **Parallel Multi-Scale Context Branches:**
+   - **Focal (`d = 1`):** `3×3` Depthwise Conv + BN + GELU (fine lesions, microaneurysms)
+   - **Meso (`d = 3`):** `3×3` Dilated Depthwise Conv + BN + GELU (optic-disc / macular structure)
+   - **Global Strip:** Horizontal + vertical axial strip pooling (`mean_W + mean_H`) + `1×1` Conv + BN + GELU
+3. **Dynamic Scale Routing & Zero-Init Residual:** `GAP -> MLP(96 -> 24 -> 3) -> Softmax` routes `(w0, w1, w2)` before `1×1 Conv(96 -> 768) + BN` and residual update `y = x + gamma * out` with `gamma_0 = 0.0` (`+163,084` params / `+0.330%` overhead).
 
-### 10-Class 95% Bootstrap Confidence Intervals (600 Historical Test Images)
+---
 
-| Architecture | Test Accuracy (95% CI) | Macro F1-Score (95% CI) | Macro ROC-AUC (95% CI) | Cohen's $\kappa$ (95% CI) |
+## Clean 9-Class EDID Dataset (`N = 3,733`)
+
+Forensic deduplication of the raw `5,335`-image EDID release (MD5 + dHash/pHash + ORB/RANSAC homography + FOV-SSIM + DINOv2) removed exact cross-class label conflicts, redundant burst captures, and `14` anterior-segment *Pterygium* images:
+
+| Disease Condition | Train (`2,612`) | Val (`560`) | Locked Test (`561`) | Total (`3,733`) |
 |---|:---:|:---:|:---:|:---:|
-| ConvNeXt-Small 384 | 90.17% [87.83%, 92.50%] | 90.15% [87.98%, 92.37%] | 0.9915 [0.9884, 0.9943] | 0.8907 [0.8646, 0.9165] |
-| EfficientNet-B3 384 | 91.00% [88.67%, 93.17%] | 90.97% [88.86%, 92.97%] | 0.9907 [0.9870, 0.9939] | 0.9000 [0.8740, 0.9239] |
-| ResNet-50d 384 | 88.17% [85.67%, 90.67%] | 88.17% [85.95%, 90.43%] | 0.9904 [0.9867, 0.9935] | 0.8685 [0.8405, 0.8961] |
-| BiomedCLIP-CBAM 224 | 89.00% [86.50%, 91.34%] | 88.98% [86.63%, 91.14%] | 0.9898 [0.9858, 0.9934] | 0.8778 [0.8497, 0.9037] |
-| ViT-Base-384 | 89.17% [86.50%, 91.67%] | 89.15% [86.78%, 91.38%] | 0.9910 [0.9879, 0.9940] | 0.8796 [0.8499, 0.9072] |
-| **Unified Quad Ensemble (Historical)** | **91.83% [89.67%, 93.83%]** | **91.78% [89.75%, 93.76%]** | **0.9923 [0.9890, 0.9949]** | **0.9093 [0.8850, 0.9314]** |
+| Diabetic Retinopathy (`DR`) | 891 | 191 | 191 | 1,273 |
+| Glaucoma | 579 | 124 | 124 | 827 |
+| Healthy | 492 | 105 | 105 | 702 |
+| Macular Scar (`MS`) | 217 | 47 | 47 | 311 |
+| Pathological Myopia | 172 | 37 | 37 | 246 |
+| Retinitis Pigmentosa (`RP`) | 81 | 17 | 17 | 115 |
+| Disc Edema (`ODE`) | 68 | 15 | 15 | 98 |
+| Retinal Detachment (`RD`) | 63 | 13 | 14 | 90 |
+| Central Serous Chorioretinopathy (`CSCR`) | 49 | 11 | 11 | 71 |
 
-- **McNemar's Test vs Standalone Models:**
-  - vs ResNet-50d: **$p = 1.95 \times 10^{-4}$ ($p < 0.001$, Highly Significant)**
-  - vs BiomedCLIP-CBAM: **$p = 0.0059$ ($p < 0.01$, Very Significant)**
-  - vs ViT-Base-384: **$p = 0.0052$ ($p < 0.01$, Very Significant)**
-  - vs ConvNeXt-Small 384: **$p = 0.0213$ ($p < 0.05$, Significant)**
-
-*Full detailed statistics available in [`docs/statistical_significance_analysis.md`](docs/statistical_significance_analysis.md).*
+External cross-dataset evaluation uses **RFMiD v1.0** (`3,200` acquired -> `3,152` conservatively screened non-flagged images; `48` images from `71` pending overlap pairs excluded).
 
 ---
 
-## Interactive Clinical Screening Web Studio
-
-An interactive, dark-glassmorphism clinical screening web interface is built into the system:
-
-<div align="center">
-  <p><b>Launch Web Studio:</b> <code>http://localhost:8000</code> &bull; <b>Executive Slide Deck:</b> <code>http://localhost:8000/presentation</code></p>
-</div>
-
-### Key Capabilities:
-- **Instant Fundus Drag & Drop:** Live client-side preview with automated CLAHE boundary cropping.
-- **Curated 8-Case Clinical Sample Library:** Instant one-click testing of pre-loaded cases (Diabetic Retinopathy, Glaucoma, Disc Edema, Retinal Detachment, CSCR, Retinitis Pigmentosa, Healthy, and Cataract).
-- **Grad-CAM Visual Attention Heatmap:** Interactive opacity slider cross-fading between enhanced input and lesion localization overlays.
-- **Uncertainty Quantification:** Normalized Shannon Entropy gauge flagging ambiguous cases for manual review.
-- **Printable Clinical Summary:** Instant print/save-to-PDF diagnostic report generator.
+## Interactive Screening Studio & Batch CLI
 
 ```bash
-# Launch Web Studio and Presentation Deck
+# Launch Web Screening Studio (http://localhost:8000)
 python scripts/run_studio.py --port 8000 --host 0.0.0.0
+
+# Run full V10 unit test suite (30 tests)
+.venv/bin/python -m unittest tests/test_m7_external_lock.py tests/test_m7_lock.py tests/test_m6_confirmation.py tests/test_m5c_selective.py tests/test_hybrid_m5.py tests/test_refinement_m4.py tests/test_retfound_loader.py tests/test_training_instrumentation.py
 ```
-
----
-
-## Automated Patient Batch Screening CLI
-
-Process an entire clinical intake directory and automatically compile individual 1-page clinical diagnostic PDF reports:
-
-```bash
-# Screen all images in a folder and compile ReportLab PDFs
-python scripts/batch_screening.py \
-  --input-dir data/test/Glaucoma \
-  --output-dir outputs/batch_glaucoma_screening \
-  --benchmark 10class \
-  --model ensemble_quad \
-  --max-images 50
-```
-
-**Outputs Produced:**
-- `screening_summary.csv`: Tabular audit log with Patient ID, Diagnosis, Confidence, Urgency, Entropy, and Consensus.
-- `patient_reports/Report_<ID>.pdf`: High-resolution, print-ready 1-page diagnostic PDF containing side-by-side CLAHE & Grad-CAM images, top-4 differential diagnosis table, clinical management recommendations, and doctor review signature block.
-
----
-
-## Dataset & Disease Taxonomy
-
-The historical dataset contains **4,000 colour fundus images** equally balanced across 10 distinct classes (2,800 train / 600 val / 600 test). The audited, leak-screened dataset (`data_clean/`) contains **3,747 images** (2,622 train / 562 val / 563 test) with verified split integrity:
-
-| Class Index | Disease Condition | Acronym / Anatomical Focus | Clean Split (Train / Val / Test) |
-|:---:|---|---|:---:|
-| 1 | Central Serous Chorioretinopathy | CSCR (Macular Serous Fluid Detachment) | 51 / 11 / 11 |
-| 2 | Diabetic Retinopathy | DR (Microaneurysms, Hard Exudates, Hemorrhages) | 889 / 191 / 191 |
-| 3 | Disc Edema | Papilledema (Blurred Optic Disc Margins) | 71 / 15 / 15 |
-| 4 | Glaucoma | Optic Cup Excavation / RNFL Thinning | 578 / 124 / 124 |
-| 5 | Healthy / Normal | Normal Retinal Vasculature & Physiological Cup | 487 / 105 / 105 |
-| 6 | Macular Scar | Cicatricial Fibrous Tissue in Macula | 219 / 47 / 47 |
-| 7 | Pathological Myopia | Temporal Crescent, Posterior Staphyloma | 172 / 37 / 38 |
-| 8 | Pterygium | Fibrovascular Corneal Encroachment | 10 / 2 / 2 |
-| 9 | Retinal Detachment | Neurosensory Retina Separation / Retinal Folds | 62 / 13 / 13 |
-| 10 | Retinitis Pigmentosa | Peripheral Bone-Spicule Hyperpigmentation | 83 / 17 / 17 |
-| **Total** | **10 Pathologies** | **Duplicate/Source-Group Audited** | **2,622 / 562 / 563 (3,747 Total)** |
-
----
-
-## Model Checkpoints & Reproducibility Note
-
-Large binary model checkpoints (`best_model.pth`, ~500 MB each) are deliberately excluded from Git tracking to avoid repository bloat. Every model's exact cryptographic SHA-256 checksum is tracked in its evaluation manifest (`val_evaluation_reconciled.json`) and documented in [`docs/experiments/CLEAN_10CLASS_QUAD_ENSEMBLE_FINAL_REPORT.md`](docs/experiments/CLEAN_10CLASS_QUAD_ENSEMBLE_FINAL_REPORT.md). Checkpoints are archived locally in `outputs/` and mirrored in persistent research storage for exact prediction reproduction:
-
-- **ConvNeXt-Small 384**: `238e5d081f59fbe4c5d3148d38972bdf4eb209df16972c74aee47f76df1aa60d`
-- **EfficientNet-B3 384**: `0a93355dbc07dd2c989a55901e5b0fb8281d51dbc836bb3f0e1eb3a7e00fc3aa`
-- **ResNet-50d 384**: `110a01d6b4544376bd26f6e21857d0307f5187a86ccc0cc11aca790caf25346f`
-- **BiomedCLIP + CBAM**: `b323dfbe245e87508dd2e10a94104dcbee5c3e72325ea5f8167add9d7dee73aa`
 
 ---
 
 ## Repository Layout
 
-```
-configs/              Model architecture configuration YAML files
-data/                 Historical dataset (train, val, test)
-data_clean/           Audited clean benchmark partitions (2622 train, 562 val, 563 test)
-data_kaggle_4class/   Kaggle 4-class benchmark partitions
+```text
+configs/                  Locked M7 internal & external manifests and experiment configs
 docs/
-  experiments/        Authoritative clean benchmark protocols and evaluation reports
-  audit/              DINOv2, SSIM, and external leakage audit ledgers
-  figures/            Publication figures (system_architecture.png & .svg)
-  presentation/       Interactive 8-slide executive briefing deck (index.html)
-scripts/
-  batch_screening.py  Automated batch inference & clinical PDF report generator
-  compute_statistical_significance.py  1000-bootstrap CI and McNemar calculator
-  evaluate_ms_tta.py  Multi-Scale TTA evaluation engine
-  reconcile_val_artifacts.py Pure FP32 validation evaluation and reconciliation
-  run_studio.py       Single-command FastAPI Web Studio launcher
+  v10_final_report/       Final V10 closure reports, statistical audit, and M7 JSON metrics
+  experiments/            Benchmark protocols and historical reports
+  audit/                  Deduplication, source-group, and external overlap audit ledgers
+  figures/                Architecture and diagnostic figures
+scripts/                  Training, locked one-shot evaluation, offline analysis, and studio launchers
 src/
-  data/               CLAHE preprocessing, FOV boundary cropping, Albumentations
-  models/             ConvNeXt, EfficientNet, ResNet, ViT, BiomedCLIP + CBAM
-  utils/              Grad-CAM explainability and overlay blending
-  web/                FastAPI backend, inference engine, and dark-glassmorphism assets
-outputs/              Model evaluation JSONs, confusion matrices, prediction logs, and audit ledgers
+  data/                   FOV cropping, LAB L-channel CLAHE, Albumentations transforms
+  models/                 Backbones, MFG Stage-4 refinement (refinement.py), and hybrid heads
+  utils/                  Grad-CAM explainability and metrics utilities
+  web/                    FastAPI clinical screening studio backend
+tests/                    V10 unit & lock verification suite (30 tests)
 ```
 
 ---
 
-## Quick Start Guide
+## Quick Start
 
-### 1. Environment Setup
 ```bash
-# Clone the repository
 git clone https://github.com/Gayensubhajit/eye-disease-classification.git
 cd eye-disease-classification
-
-# Create and activate virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
-
-# Install dependencies
-pip install -e .
-pip install fastapi uvicorn python-multipart reportlab scipy
-```
-
-### 2. Launch the Web Screening Studio & Briefing Deck
-```bash
-python scripts/run_studio.py --port 8000
-# Open http://localhost:8000 for the Interactive Screening Studio
-# Open http://localhost:8000/presentation for the Executive Presentation Deck
+pip install -e ".[dev]"
 ```
 
 ---
 
 ## Academic Citation
 
-If you utilize this pipeline, architectures, or benchmark results in your research, please cite:
-
 ```bibtex
-@article{basak2026retinal,
-  title={Multi-Architecture Deep Learning System for Automated Retinal Disease Screening from Colour Fundus Photography},
-  author={Basak, Gunjan and Biswas, Chirantan and Gayen, Subhajit and Singh, Pawan Kumar},
+@article{biswas2026retinal,
+  title={Classification of Eye Diseases from Color Fundus Images Using Multi-Scale Focal-Global Feature Refinement},
+  author={Biswas, Chirantan and Gayen, Subhajit and Basak, Gunjan and Singh, Pawan Kumar},
   journal={Department of Information Technology, Jadavpur University},
   year={2026}
 }
 ```
 
----
-
 ## License
 
-This project is licensed under the MIT License. Individual dataset licenses and medical image data policies apply separately.
+This project is licensed under the MIT License. Individual dataset licenses (EDID, RFMiD CC BY 4.0) and medical image policies apply separately.
