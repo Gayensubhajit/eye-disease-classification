@@ -1,0 +1,555 @@
+manifest_version: M7-C-LOCKED-1
+project: EDID V10 M7-C Locked Cross-Dataset Evaluation
+branch: research/v10-native-9class
+status: LOCKED_BEFORE_EXTERNAL_INFERENCE
+rules:
+- No further model training, checkpoint modification, threshold optimization, or ensemble weight tuning.
+- No post-external reselection of models or ensembles regardless of external scores.
+- Use original 9-class softmax outputs without renormalization over compatible categories.
+- Do not interpret 9-class softmax probabilities as independently calibrated multi-label posteriors.
+- Do not present RFMiD ranking results as 9-class classification accuracy.
+- Disclose historical pre-V10 EfficientNet-B0 (2026-10-11) and V6 ConvNeXt/Swin (2026-10-23) RFMiD exposure.
+dataset:
+  name: RFMiD v1.0
+  citation: Pachade et al., Data 2021, 6(2), 14 (doi:10.3390/data6020014)
+  license: CC BY 4.0
+  local_dir: data_external/rfmid_v1/download_raw
+  cohort_csv: outputs/m7_external_rfmid/M7_EXTERNAL_COHORT_FINAL.csv
+  cohort_csv_sha256: 1452b7a22669f1a72f6d9edbfbd4d6d266b599859a245a70d49e1b75070458e5
+  label_csv_hashes:
+    Training_Set:
+      file: Training_Set/Training_Set/RFMiD_Training_Labels.csv
+      sha256: 03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878
+    Evaluation_Set:
+      file: Evaluation_Set/Evaluation_Set/RFMiD_Validation_Labels.csv
+      sha256: 465ed8cbea77f269d17bf4055a90b2bd5b75edacb82e0519c876f28d98b24fff
+    Test_Set:
+      file: Test_Set/Test_Set/RFMiD_Testing_Labels.csv
+      sha256: 4ebc844ddd280777cb18112f60b4890692efcb6e5121672b888d2d5a3fdf5e05
+  total_acquired_images: 3200
+  excluded_flagged_images_count: 48
+  eligible_retained_images_count: 3152
+  patient_independence_status: UNVERIFIABLE_WITHOUT_PATIENT_IDENTIFIERS
+  excluded_images:
+  - sample_uid: Training_Set_51
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/51.png
+    pair_ids:
+    - '7380'
+    - '7381'
+    - '7382'
+    - '7383'
+  - sample_uid: Training_Set_52
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/52.png
+    pair_ids:
+    - '7390'
+  - sample_uid: Training_Set_131
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/131.png
+    pair_ids:
+    - '4573'
+  - sample_uid: Training_Set_560
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/560.png
+    pair_ids:
+    - '7625'
+  - sample_uid: Training_Set_578
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/578.png
+    pair_ids:
+    - '7634'
+  - sample_uid: Training_Set_595
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/595.png
+    pair_ids:
+    - '7691'
+  - sample_uid: Training_Set_624
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/624.png
+    pair_ids:
+    - '7709'
+  - sample_uid: Training_Set_705
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/705.png
+    pair_ids:
+    - '7818'
+  - sample_uid: Training_Set_723
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/723.png
+    pair_ids:
+    - '7826'
+  - sample_uid: Training_Set_811
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/811.png
+    pair_ids:
+    - '7994'
+  - sample_uid: Training_Set_818
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/818.png
+    pair_ids:
+    - '8022'
+  - sample_uid: Training_Set_997
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/997.png
+    pair_ids:
+    - '8264'
+    - '8265'
+  - sample_uid: Training_Set_1275
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1275.png
+    pair_ids:
+    - '4505'
+  - sample_uid: Training_Set_1363
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1363.png
+    pair_ids:
+    - '4618'
+  - sample_uid: Training_Set_1374
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1374.png
+    pair_ids:
+    - '4724'
+    - '4727'
+    - '4728'
+    - '4730'
+    - '4731'
+  - sample_uid: Training_Set_1401
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1401.png
+    pair_ids:
+    - '4796'
+    - '4801'
+    - '4802'
+  - sample_uid: Training_Set_1412
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1412.png
+    pair_ids:
+    - '4830'
+  - sample_uid: Training_Set_1472
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1472.png
+    pair_ids:
+    - '4980'
+  - sample_uid: Training_Set_1499
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1499.png
+    pair_ids:
+    - '5006'
+  - sample_uid: Training_Set_1510
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1510.png
+    pair_ids:
+    - '5025'
+  - sample_uid: Training_Set_1585
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1585.png
+    pair_ids:
+    - '5178'
+  - sample_uid: Training_Set_1609
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1609.png
+    pair_ids:
+    - '5370'
+  - sample_uid: Training_Set_1645
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1645.png
+    pair_ids:
+    - '5453'
+  - sample_uid: Training_Set_1688
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1688.png
+    pair_ids:
+    - '5594'
+  - sample_uid: Training_Set_1717
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1717.png
+    pair_ids:
+    - '5674'
+  - sample_uid: Training_Set_1848
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1848.png
+    pair_ids:
+    - '6442'
+  - sample_uid: Training_Set_1867
+    image_path: data_external/rfmid_v1/download_raw/Training_Set/Training_Set/Training/1867.png
+    pair_ids:
+    - '6594'
+    - '6601'
+  - sample_uid: Evaluation_Set_14
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/14.png
+    pair_ids:
+    - '53'
+    - '54'
+  - sample_uid: Evaluation_Set_62
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/62.png
+    pair_ids:
+    - '1589'
+    - '1590'
+  - sample_uid: Evaluation_Set_242
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/242.png
+    pair_ids:
+    - '237'
+    - '242'
+  - sample_uid: Evaluation_Set_293
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/293.png
+    pair_ids:
+    - '331'
+    - '332'
+    - '333'
+  - sample_uid: Evaluation_Set_364
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/364.png
+    pair_ids:
+    - '474'
+  - sample_uid: Evaluation_Set_410
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/410.png
+    pair_ids:
+    - '524'
+  - sample_uid: Evaluation_Set_476
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/476.png
+    pair_ids:
+    - '632'
+    - '635'
+    - '639'
+  - sample_uid: Evaluation_Set_491
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/491.png
+    pair_ids:
+    - '670'
+  - sample_uid: Evaluation_Set_509
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/509.png
+    pair_ids:
+    - '684'
+  - sample_uid: Evaluation_Set_520
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/520.png
+    pair_ids:
+    - '692'
+    - '693'
+  - sample_uid: Evaluation_Set_523
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/523.png
+    pair_ids:
+    - '698'
+    - '699'
+    - '702'
+    - '707'
+  - sample_uid: Evaluation_Set_569
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/569.png
+    pair_ids:
+    - '905'
+  - sample_uid: Evaluation_Set_581
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/581.png
+    pair_ids:
+    - '1090'
+  - sample_uid: Evaluation_Set_606
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/606.png
+    pair_ids:
+    - '1531'
+  - sample_uid: Evaluation_Set_609
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/609.png
+    pair_ids:
+    - '1533'
+  - sample_uid: Evaluation_Set_611
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/611.png
+    pair_ids:
+    - '1536'
+  - sample_uid: Evaluation_Set_614
+    image_path: data_external/rfmid_v1/download_raw/Evaluation_Set/Evaluation_Set/Validation/614.png
+    pair_ids:
+    - '1543'
+  - sample_uid: Test_Set_142
+    image_path: data_external/rfmid_v1/download_raw/Test_Set/Test_Set/Test/142.png
+    pair_ids:
+    - '1853'
+  - sample_uid: Test_Set_273
+    image_path: data_external/rfmid_v1/download_raw/Test_Set/Test_Set/Test/273.png
+    pair_ids:
+    - '2092'
+    - '2093'
+  - sample_uid: Test_Set_534
+    image_path: data_external/rfmid_v1/download_raw/Test_Set/Test_Set/Test/534.png
+    pair_ids:
+    - '3171'
+  - sample_uid: Test_Set_599
+    image_path: data_external/rfmid_v1/download_raw/Test_Set/Test_Set/Test/599.png
+    pair_ids:
+    - '3483'
+classes:
+- Central Serous Chorioretinopathy [Color Fundus]
+- Diabetic Retinopathy
+- Disc Edema
+- Glaucoma
+- Healthy
+- Macular Scar
+- Myopia
+- Retinal Detachment
+- Retinitis Pigmentosa
+mappings:
+  primary_compatible:
+  - edid_class: Diabetic Retinopathy
+    edid_idx: 1
+    rfmid_col: DR
+    pos_rule: DR == 1
+    neg_rule: DR == 0
+    eligible_pos: 617
+    eligible_neg: 2535
+  - edid_class: Healthy
+    edid_idx: 4
+    rfmid_col: Healthy_Normal
+    pos_rule: Disease_Risk == 0
+    neg_rule: Disease_Risk == 1
+    eligible_pos: 657
+    eligible_neg: 2495
+  - edid_class: Disc Edema
+    edid_idx: 2
+    rfmid_col: ODE
+    pos_rule: ODE == 1
+    neg_rule: ODE == 0
+    eligible_pos: 96
+    eligible_neg: 3056
+  - edid_class: Central Serous Chorioretinopathy [Color Fundus]
+    edid_idx: 0
+    rfmid_col: CSR
+    pos_rule: CSR == 1
+    neg_rule: CSR == 0
+    eligible_pos: 61
+    eligible_neg: 3091
+  - edid_class: Macular Scar
+    edid_idx: 5
+    rfmid_col: MS
+    pos_rule: MS == 1
+    neg_rule: MS == 0
+    eligible_pos: 27
+    eligible_neg: 3125
+  secondary_surrogate_or_conditional:
+  - edid_class: Glaucoma
+    edid_idx: 3
+    rfmid_col: ODC
+    tier: surrogate_sign_only
+    pos_rule: ODC == 1
+    neg_rule: ODC == 0
+    eligible_pos: 434
+    eligible_neg: 2718
+  - edid_class: Myopia
+    edid_idx: 6
+    rfmid_col: MYA
+    tier: conditional_morphological_surrogate
+    pos_rule: MYA == 1
+    neg_rule: MYA == 0
+    eligible_pos: 167
+    eligible_neg: 2985
+  exploratory_only:
+  - edid_class: Retinitis Pigmentosa
+    edid_idx: 8
+    rfmid_col: RP
+    tier: exploratory_underpowered
+    pos_rule: RP == 1
+    neg_rule: RP == 0
+    eligible_pos: 10
+    eligible_neg: 3142
+  excluded:
+  - edid_class: Retinal Detachment
+    edid_idx: 7
+    rfmid_col: RT
+    reason: Retinal traction/traction detachment != general primary RD (excluded)
+preprocessing:
+  crop_fundus: true
+  apply_clahe: true
+  resize:
+  - 224
+  - 224
+  normalize_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  normalize_std:
+  - 0.229
+  - 0.224
+  - 0.225
+  augmentation: none
+  note: No lossless cache exists for the test split; crop+CLAHE are applied on the fly (identical function that produced the bit-exact val/train
+    cache; equivalence re-verified in the gate).
+inference:
+  precision: FP32
+  batch_size: 4
+  device: cuda
+  model_mode: eval
+  seed: 42
+  gpu_safety_ceiling_mib: 3600.0
+  output_dir: outputs/m7_external_rfmid
+predetermined_deployment_checkpoint: orig_mfg_s42
+families:
+  orig_convnext:
+  - id: orig_convnext_s42
+    run_id: M3-01
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed42/best_model.pth
+    sha256: c16f2f11a74e5f4b32e0b5c52ed82895be151be50adcd9da20b5394cbed9c281
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed42/val_predictions.csv
+  - id: orig_convnext_s1337
+    run_id: M3-05
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/best_model.pth
+    sha256: bdbc21902ac2a6fc4ee2f831006af1add52735c5959d505de7db4f03a3911764
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/val_predictions.csv
+  - id: orig_convnext_s2026
+    run_id: M3-09
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/best_model.pth
+    sha256: e43977ae491d4daeebc7660926331bb75054bbbd82403977ff1ba469f3f82029
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/val_predictions.csv
+  orig_swin:
+  - id: orig_swin_s42
+    run_id: M3-02
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/best_model.pth
+    sha256: fba647bd02993a5c8fa393ddcd15abd977dc371dd92186bf712798beb8c847a0
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/val_predictions.csv
+  - id: orig_swin_s1337
+    run_id: M3-06
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/best_model.pth
+    sha256: 88c7171eccf0ef25f6c85c0b80310f145938d7145e1be44dfe956b89124c1041
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/val_predictions.csv
+  - id: orig_swin_s2026
+    run_id: M3-10
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/best_model.pth
+    sha256: f8d53e31c22bd81a3b040b9cf135288960007e5b58bb1d951151c2f8ce711e74
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/val_predictions.csv
+  orig_mfg:
+  - id: orig_mfg_s42
+    run_id: M4-03
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/best_model.pth
+    sha256: f43b4b761edfe18a977b4debc7bc30ca85b750ec379344538025af7414049acf
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/val_predictions.csv
+  - id: orig_mfg_s1337
+    run_id: M4-04
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/best_model.pth
+    sha256: 063cf2b6f75725f6768be7e25c2d952b4b2b93c94d8e92f2814520746ad2c2bd
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/val_predictions.csv
+  - id: orig_mfg_s2026
+    run_id: M4-05
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/best_model.pth
+    sha256: 27baedc88db319090cc94fdfba603aa8c7d6082edf579c619be7548452e344d4
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/val_predictions.csv
+  selective_mfg:
+  - id: selective_mfg_s42
+    run_id: M5C-03
+    seed: 42
+    kind: selective_m5c
+    checkpoint: outputs/m5c_03_convnext_mfg_stage4_seed42/best_model.pth
+    sha256: daa79d300e1dd0f77de3ef3c31f0fcb234f362d8a4886f474b38f2d0938beb39
+    builder_manifest: configs/m5c_manifest.yaml
+    builder_condition_id: M5C-03
+    mode: cnn_mfg
+    val_predictions: outputs/m5c_03_convnext_mfg_stage4_seed42/val_predictions.csv
+  - id: selective_mfg_s1337
+    run_id: M6-03
+    seed: 1337
+    kind: selective_m6
+    checkpoint: outputs/m6_03_convnext_mfg_stage4_seed1337/best_model.pth
+    sha256: 15ab767872e4aa39c52f465b8d393c004c85aaaab0ffb09fa84d34bdb133575f
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-03
+    mode: cnn_mfg
+    val_predictions: outputs/m6_03_convnext_mfg_stage4_seed1337/val_predictions.csv
+  - id: selective_mfg_s2026
+    run_id: M6-07
+    seed: 2026
+    kind: selective_m6
+    checkpoint: outputs/m6_07_convnext_mfg_stage4_seed2026/best_model.pth
+    sha256: 17c3ae005554ffba0aecf934c2c5ce91aca0f7443d0dba29416376467ea8eccc
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-07
+    mode: cnn_mfg
+    val_predictions: outputs/m6_07_convnext_mfg_stage4_seed2026/val_predictions.csv
+  selective_hybrid:
+  - id: selective_hybrid_s42
+    run_id: M5C-04
+    seed: 42
+    kind: selective_m5c
+    checkpoint: outputs/m5c_04_base_swin_concat_stage4_seed42/best_model.pth
+    sha256: 60d78e59416b13f65ce154d32c76d4f3b7e64698928a6d4d849bcf973ad86c18
+    builder_manifest: configs/m5c_manifest.yaml
+    builder_condition_id: M5C-04
+    mode: dual_concat
+    val_predictions: outputs/m5c_04_base_swin_concat_stage4_seed42/val_predictions.csv
+  - id: selective_hybrid_s1337
+    run_id: M6-04
+    seed: 1337
+    kind: selective_m6
+    checkpoint: outputs/m6_04_base_swin_concat_stage4_seed1337/best_model.pth
+    sha256: e23fa911acbf33252ddb53dcac63c95a2e0988e5d673070fa6cdff77e933d78f
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-04
+    mode: dual_concat
+    val_predictions: outputs/m6_04_base_swin_concat_stage4_seed1337/val_predictions.csv
+  - id: selective_hybrid_s2026
+    run_id: M6-08
+    seed: 2026
+    kind: selective_m6
+    checkpoint: outputs/m6_08_base_swin_concat_stage4_seed2026/best_model.pth
+    sha256: fb2d45a20c49e9d698db3770ea3c4b873f0295b09d4b874b6f6241027043c558
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-08
+    mode: dual_concat
+    val_predictions: outputs/m6_08_base_swin_concat_stage4_seed2026/val_predictions.csv
+ensembles:
+- id: ens_orig_convnext
+  members:
+  - orig_convnext_s42
+  - orig_convnext_s1337
+  - orig_convnext_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+- id: ens_orig_mfg
+  members:
+  - orig_mfg_s42
+  - orig_mfg_s1337
+  - orig_mfg_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+- id: ens_selective_mfg
+  members:
+  - selective_mfg_s42
+  - selective_mfg_s1337
+  - selective_mfg_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+endpoints_and_statistics:
+  primary_endpoint: Macro Average Precision (average_precision_score) across the 5 primary_compatible categories
+  supporting_endpoint: Macro AUROC (roc_auc_score) across the 5 primary_compatible categories
+  bootstrap:
+    resamples: 2000
+    seed: 42
+    scheme: paired image-level resampling preserving multi-label correlation
+  multiplicity: Holm step-down over the 5 predeclared primary & secondary comparisons below
+  comparison_family:
+  - id: E1
+    tier: primary
+    a: orig_mfg
+    b: orig_convnext
+    type: 3seed_mean
+  - id: E2
+    tier: primary
+    a: ens_orig_mfg
+    b: ens_orig_convnext
+    type: ensemble
+  - id: E3
+    tier: secondary
+    a: selective_mfg
+    b: orig_mfg
+    type: 3seed_mean
+  - id: E4
+    tier: secondary
+    a: ens_selective_mfg
+    b: ens_orig_mfg
+    type: ensemble
+  - id: E5
+    tier: secondary
+    a: selective_hybrid
+    b: orig_mfg
+    type: 3seed_mean
