@@ -63,8 +63,10 @@ Thumbs.db
 # Kaggle 4-class dataset splits
 data_kaggle_4class/
 
-# Clean dataset images — never commit binaries
+# Clean dataset images and lossless preprocessing cache — never commit binaries
 data_clean/
+data_clean_lossless_cache/
+weights/
 
 # External dataset images — never commit binaries
 data_external/
@@ -72,6 +74,9 @@ data_external/
 # Clean 10-class quad ensemble evaluation artifacts
 !outputs/clean_10class_quad_ensemble_eval/
 !outputs/clean_10class_quad_ensemble_eval/**
+
+# Audit overlays
+docs/audit/landmark_feasibility_pilot_v9_1/overlays/
 
 # Clean 10-class backbone validation logs and metrics (excluding .pth checkpoints)
 !outputs/clean_10class_convnext_small_384_clean/

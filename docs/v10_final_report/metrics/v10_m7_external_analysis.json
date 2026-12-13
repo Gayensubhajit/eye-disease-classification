@@ -1,0 +1,2339 @@
+{
+  "n_eligible": 3152,
+  "individual_and_ensemble_metrics": {
+    "orig_convnext_s42": {
+      "primary_macro_ap": 0.5041403723395513,
+      "primary_macro_auroc": 0.8945458639988502,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8782056077156439,
+          "ap": 0.6455510155942437
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8876761132615307,
+          "ap": 0.6055925536821247
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9303010471204188,
+          "ap": 0.6715517086650431
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8996398852299908,
+          "ap": 0.46183145132691866
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8769066666666666,
+          "ap": 0.13617513242942617
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7407596735197675,
+          "ap": 0.28602323353985243
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8098697078205399,
+          "ap": 0.42028866211212745
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9876193507320178,
+          "ap": 0.5452758733307238
+        }
+      }
+    },
+    "orig_convnext_s1337": {
+      "primary_macro_ap": 0.41231609924013013,
+      "primary_macro_auroc": 0.8516187414839884,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8705941774636451,
+          "ap": 0.548483613045106
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8971403995205023,
+          "ap": 0.6327353739125613
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9071260089441535,
+          "ap": 0.5817503014193967
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.7442760844546039,
+          "ap": 0.14347896063899274
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.838957037037037,
+          "ap": 0.1551322471845937
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7331927786424688,
+          "ap": 0.288741016333449
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.7714841673437045,
+          "ap": 0.3671012935837875
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9809675366008911,
+          "ap": 0.560056933477447
+        }
+      }
+    },
+    "orig_convnext_s2026": {
+      "primary_macro_ap": 0.48024331371991347,
+      "primary_macro_auroc": 0.8643386173804892,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8776570476857225,
+          "ap": 0.5715968942475762
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.9003516927309718,
+          "ap": 0.6562048657985399
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9025312227312391,
+          "ap": 0.6424840669139446
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.7918494200508086,
+          "ap": 0.34668373795953905
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8493037037037037,
+          "ap": 0.1842470036799676
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7252240567237364,
+          "ap": 0.29332770958380683
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.7031464708773408,
+          "ap": 0.23149332715387969
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9652132399745386,
+          "ap": 0.6788930170249471
+        }
+      }
+    },
+    "orig_swin_s42": {
+      "primary_macro_ap": 0.4215405928574286,
+      "primary_macro_auroc": 0.8739020940009536,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8600590117607947,
+          "ap": 0.4808371390607253
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8784497457624534,
+          "ap": 0.6393509780329985
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9101528414048865,
+          "ap": 0.5974935449178032
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8546918340395967,
+          "ap": 0.30219403465075534
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8661570370370371,
+          "ap": 0.087827267624861
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7223324279508856,
+          "ap": 0.2796519272369047
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8160643537046509,
+          "ap": 0.2991158130749602
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9940483768300445,
+          "ap": 0.7469431416313516
+        }
+      }
+    },
+    "orig_swin_s1337": {
+      "primary_macro_ap": 0.45498252883094886,
+      "primary_macro_auroc": 0.8692712470158737,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8549416755376111,
+          "ap": 0.4577419476860545
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8856501435138161,
+          "ap": 0.6534848629476423
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9136125654450261,
+          "ap": 0.6208875692381772
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8379059246569893,
+          "ap": 0.3868485051208568
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.854245925925926,
+          "ap": 0.15594975916201337
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7256106245104323,
+          "ap": 0.2746281471095126
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8404377175297646,
+          "ap": 0.41917776622687186
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9960852959898154,
+          "ap": 0.6603593710211357
+        }
+      }
+    },
+    "orig_swin_s2026": {
+      "primary_macro_ap": 0.5005226287345461,
+      "primary_macro_auroc": 0.8918815059635536,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8742288671723905,
+          "ap": 0.5411800106477316
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.890917908877115,
+          "ap": 0.6802537640931067
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.934698134816754,
+          "ap": 0.6345642424908219
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.9135300263589161,
+          "ap": 0.48665907809756725
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8460325925925926,
+          "ap": 0.15995604834350324
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7489276134864684,
+          "ap": 0.31327346390295224
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.734500847551129,
+          "ap": 0.25698965833083864
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9949077021005729,
+          "ap": 0.5670821613468673
+        }
+      }
+    },
+    "orig_mfg_s42": {
+      "primary_macro_ap": 0.5012019655428374,
+      "primary_macro_auroc": 0.8840057300944272,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8850312800693053,
+          "ap": 0.6034336245004507
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8726542887906712,
+          "ap": 0.5935731514569841
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9270867419284469,
+          "ap": 0.6744898670567363
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8704859693133423,
+          "ap": 0.5070409639550381
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8647703703703703,
+          "ap": 0.12747222074497758
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7181496966799253,
+          "ap": 0.2660009942048805
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8224074464137053,
+          "ap": 0.40058962218318017
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9952577975811585,
+          "ap": 0.5270674757337184
+        }
+      }
+    },
+    "orig_mfg_s1337": {
+      "primary_macro_ap": 0.49920815298210036,
+      "primary_macro_auroc": 0.8804906386444763,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8805526518529884,
+          "ap": 0.6205330366012103
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8837248317029798,
+          "ap": 0.6333691729306155
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9203104548429321,
+          "ap": 0.6483804620020703
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.818203032601259,
+          "ap": 0.43793766872715195
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8996622222222223,
+          "ap": 0.15582042464945384
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7075411236915188,
+          "ap": 0.25255514564297055
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.7851472933529926,
+          "ap": 0.3451423437560727
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.993316359007002,
+          "ap": 0.6254174991674991
+        }
+      }
+    },
+    "orig_mfg_s2026": {
+      "primary_macro_ap": 0.5122907719039806,
+      "primary_macro_auroc": 0.8912408510979715,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8886864288933856,
+          "ap": 0.5839424034128164
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8907190331957675,
+          "ap": 0.6452676506444834
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9311225185427574,
+          "ap": 0.7064168480599792
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8930422007838728,
+          "ap": 0.4814294666884829
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.852634074074074,
+          "ap": 0.14439749071414112
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7450331125827814,
+          "ap": 0.3990914181435644
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.7726195849507016,
+          "ap": 0.37674479310771475
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.978071292170592,
+          "ap": 0.6781522807667144
+        }
+      }
+    },
+    "selective_mfg_s42": {
+      "primary_macro_ap": 0.4987729508353308,
+      "primary_macro_auroc": 0.8849242719347294,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8922335280146028,
+          "ap": 0.6462067544165699
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8485903313476267,
+          "ap": 0.5788717356316159
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9352503272251309,
+          "ap": 0.6559909452029036
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8758479138270282,
+          "ap": 0.5004376996946638
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8726992592592593,
+          "ap": 0.11235761923090082
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.6999810107052149,
+          "ap": 0.28933245928087475
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8332741552071736,
+          "ap": 0.3529055879520613
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9938892425206876,
+          "ap": 0.3086116661116661
+        }
+      }
+    },
+    "selective_mfg_s1337": {
+      "primary_macro_ap": 0.47737600788715984,
+      "primary_macro_auroc": 0.8855777789660031,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8735537163663332,
+          "ap": 0.5760597862726343
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8706307592353656,
+          "ap": 0.6176728671386889
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9348174356457243,
+          "ap": 0.63724870292227
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8605788354344448,
+          "ap": 0.42424290590661845
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8883081481481481,
+          "ap": 0.13165577719558766
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7197019019813296,
+          "ap": 0.30538774320161666
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8099860580346844,
+          "ap": 0.3173216692309297
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9946212603437301,
+          "ap": 0.63275555251165
+        }
+      }
+    },
+    "selective_mfg_s2026": {
+      "primary_macro_ap": 0.49114311241992226,
+      "primary_macro_auroc": 0.8858504679623227,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8839961767028217,
+          "ap": 0.5900973258342062
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8579820218824256,
+          "ap": 0.6150287446995361
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9217216132198953,
+          "ap": 0.6768789844293706
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8921777131916563,
+          "ap": 0.4786554892010582
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8733748148148148,
+          "ap": 0.09505501793544015
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7373187115763489,
+          "ap": 0.3514758309925174
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8213322099519553,
+          "ap": 0.3708143108681267
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.985964353914704,
+          "ap": 0.6908043851630239
+        }
+      }
+    },
+    "selective_hybrid_s42": {
+      "primary_macro_ap": 0.49393209864937476,
+      "primary_macro_auroc": 0.8820711318582495,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8857383982430734,
+          "ap": 0.6898689207621369
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8617569995394136,
+          "ap": 0.6308309853399614
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9191788012652704,
+          "ap": 0.5927779321917872
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8660044232064534,
+          "ap": 0.45556927072867087
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8776770370370369,
+          "ap": 0.10061338422431712
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7368711067707009,
+          "ap": 0.3271354188532928
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.828501790389071,
+          "ap": 0.38261710142456246
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.99013367281986,
+          "ap": 0.5983509842130532
+        }
+      }
+    },
+    "selective_hybrid_s1337": {
+      "primary_macro_ap": 0.48597435991835986,
+      "primary_macro_auroc": 0.8751082999297957,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8890681192638554,
+          "ap": 0.6492622467486932
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8456151267527445,
+          "ap": 0.6157039897524257
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9308430137434556,
+          "ap": 0.6240071348508612
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8531856102592933,
+          "ap": 0.3849040470722985
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8568296296296296,
+          "ap": 0.15599438116752037
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7345762844053807,
+          "ap": 0.34666962438429433
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.820565903369141,
+          "ap": 0.32295774707797037
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.991884150222788,
+          "ap": 0.5972941025408622
+        }
+      }
+    },
+    "selective_hybrid_s2026": {
+      "primary_macro_ap": 0.5246462876883784,
+      "primary_macro_auroc": 0.8901861954214526,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8960114315306935,
+          "ap": 0.6949210672305792
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8720295995339232,
+          "ap": 0.656232285373651
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9219977094240838,
+          "ap": 0.6296911373932673
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8807855699518963,
+          "ap": 0.4679960080669534
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8801066666666667,
+          "ap": 0.17439094037744138
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7190516881822158,
+          "ap": 0.3441114207959189
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.7780659785955727,
+          "ap": 0.29548581329038903
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9928389560789306,
+          "ap": 0.7353010065814943
+        }
+      }
+    },
+    "ens_orig_convnext": {
+      "primary_macro_ap": 0.5080149115987054,
+      "primary_macro_auroc": 0.8866542007453599,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8817399198897766,
+          "ap": 0.5820040881063885
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8952016666514153,
+          "ap": 0.6577223832121446
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9317394742582896,
+          "ap": 0.6610371147308661
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8782610540384299,
+          "ap": 0.45575379846499225
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8463288888888889,
+          "ap": 0.18355717347913528
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7528043119262944,
+          "ap": 0.323406074132065
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8135387516424437,
+          "ap": 0.38604144795441936
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9802355187778484,
+          "ap": 0.5886357884853735
+        }
+      }
+    },
+    "ens_orig_mfg": {
+      "primary_macro_ap": 0.5320345842788589,
+      "primary_macro_auroc": 0.8994488052842401,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8946157362564293,
+          "ap": 0.6271287008235953
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8867927636094106,
+          "ap": 0.637154020567579
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9365592277486912,
+          "ap": 0.703752908808328
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8965266691770396,
+          "ap": 0.5337722260118819
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8827496296296296,
+          "ap": 0.15836506518290985
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7338684245328125,
+          "ap": 0.3465735744367191
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8264817099469403,
+          "ap": 0.44111416576628615
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9946530872056015,
+          "ap": 0.6465568360437361
+        }
+      }
+    },
+    "ens_selective_mfg": {
+      "primary_macro_ap": 0.5149253854725202,
+      "primary_macro_auroc": 0.895665063626665,
+      "per_category": {
+        "DR": {
+          "edid_class": "Diabetic Retinopathy",
+          "pos": 617,
+          "neg": 2535,
+          "prevalence": 0.19574873096446702,
+          "auroc": 0.8909906367579975,
+          "ap": 0.6020655138342517
+        },
+        "Healthy_Normal": {
+          "edid_class": "Healthy",
+          "pos": 657,
+          "neg": 2495,
+          "prevalence": 0.20843908629441624,
+          "auroc": 0.8709248024206708,
+          "ap": 0.6280379809911464
+        },
+        "ODE": {
+          "edid_class": "Disc Edema",
+          "pos": 96,
+          "neg": 3056,
+          "prevalence": 0.030456852791878174,
+          "auroc": 0.9402473276614312,
+          "ap": 0.6775409683556616
+        },
+        "CSR": {
+          "edid_class": "Central Serous Chorioretinopathy [Color Fundus]",
+          "pos": 61,
+          "neg": 3091,
+          "prevalence": 0.019352791878172588,
+          "auroc": 0.8869536624043363,
+          "ap": 0.5385902633498963
+        },
+        "MS": {
+          "edid_class": "Macular Scar",
+          "pos": 27,
+          "neg": 3125,
+          "prevalence": 0.008565989847715736,
+          "auroc": 0.8892088888888888,
+          "ap": 0.12839220083164524
+        },
+        "ODC": {
+          "edid_class": "Glaucoma",
+          "pos": 434,
+          "neg": 2718,
+          "prevalence": 0.13769035532994925,
+          "auroc": 0.7385029992912924,
+          "ap": 0.3320925839146627
+        },
+        "MYA": {
+          "edid_class": "Myopia",
+          "pos": 167,
+          "neg": 2985,
+          "prevalence": 0.05298223350253807,
+          "auroc": 0.8449212128506806,
+          "ap": 0.41661603982625356
+        },
+        "RP": {
+          "edid_class": "Retinitis Pigmentosa",
+          "pos": 10,
+          "neg": 3142,
+          "prevalence": 0.0031725888324873096,
+          "auroc": 0.9953532781667728,
+          "ap": 0.6809979976338787
+        }
+      }
+    }
+  },
+  "family_aggregates": {
+    "orig_convnext": {
+      "primary_macro_ap": {
+        "per_seed": [
+          0.5041403723395513,
+          0.41231609924013013,
+          0.48024331371991347
+        ],
+        "mean": 0.46556659509986503,
+        "sd": 0.04763904737343444
+      },
+      "primary_macro_auroc": {
+        "per_seed": [
+          0.8945458639988502,
+          0.8516187414839884,
+          0.8643386173804892
+        ],
+        "mean": 0.8701677409544426,
+        "sd": 0.02204922840105299
+      },
+      "per_category": {
+        "DR": {
+          "pos": 617,
+          "neg": 2535,
+          "ap_mean": 0.5885438409623086,
+          "ap_sd": 0.05070423465178299,
+          "auroc_mean": 0.8754856109550039,
+          "auroc_sd": 0.004244975939495581
+        },
+        "Healthy_Normal": {
+          "pos": 657,
+          "neg": 2495,
+          "ap_mean": 0.6315109311310753,
+          "ap_sd": 0.025328363143642067,
+          "auroc_mean": 0.895056068504335,
+          "auroc_sd": 0.006589833500191564
+        },
+        "ODE": {
+          "pos": 96,
+          "neg": 3056,
+          "ap_mean": 0.6319286923327948,
+          "ap_sd": 0.04582177577567131,
+          "auroc_mean": 0.9133194262652705,
+          "auroc_sd": 0.014884878240570333
+        },
+        "CSR": {
+          "pos": 61,
+          "neg": 3091,
+          "ap_mean": 0.3173313833084835,
+          "ap_sd": 0.16119319968433066,
+          "auroc_mean": 0.8119217965784676,
+          "auroc_sd": 0.0796030958722374
+        },
+        "MS": {
+          "pos": 27,
+          "neg": 3125,
+          "ap_mean": 0.15851812776466248,
+          "ap_sd": 0.0242141351664482,
+          "auroc_mean": 0.8550558024691357,
+          "auroc_sd": 0.019617812758102784
+        },
+        "ODC": {
+          "pos": 434,
+          "neg": 2718,
+          "ap_mean": 0.2893639864857028,
+          "ap_sd": 0.0036918709927522145,
+          "auroc_mean": 0.7330588362953242,
+          "auroc_sd": 0.007768674450802394
+        },
+        "MYA": {
+          "pos": 167,
+          "neg": 2985,
+          "ap_mean": 0.3396277609499316,
+          "ap_sd": 0.09734996595806752,
+          "auroc_mean": 0.7615001153471951,
+          "auroc_sd": 0.054057592404863034
+        },
+        "RP": {
+          "pos": 10,
+          "neg": 3142,
+          "ap_mean": 0.594741941277706,
+          "ap_sd": 0.07325075151033399,
+          "auroc_mean": 0.9779333757691492,
+          "auroc_sd": 0.011507086893899962
+        }
+      }
+    },
+    "orig_swin": {
+      "primary_macro_ap": {
+        "per_seed": [
+          0.4215405928574286,
+          0.45498252883094886,
+          0.5005226287345461
+        ],
+        "mean": 0.45901525014097455,
+        "sd": 0.03964514634475222
+      },
+      "primary_macro_auroc": {
+        "per_seed": [
+          0.8739020940009536,
+          0.8692712470158737,
+          0.8918815059635536
+        ],
+        "mean": 0.8783516156601271,
+        "sd": 0.011943811563603772
+      },
+      "per_category": {
+        "DR": {
+          "pos": 617,
+          "neg": 2535,
+          "ap_mean": 0.49325303246483715,
+          "ap_sd": 0.04308240237574849,
+          "auroc_mean": 0.8630765181569321,
+          "auroc_sd": 0.009991393742978152
+        },
+        "Healthy_Normal": {
+          "pos": 657,
+          "neg": 2495,
+          "ap_mean": 0.6576965350245825,
+          "ap_sd": 0.020774097167687074,
+          "auroc_mean": 0.8850059327177947,
+          "auroc_sd": 0.006258995808093718
+        },
+        "ODE": {
+          "pos": 96,
+          "neg": 3056,
+          "ap_mean": 0.6176484522156008,
+          "ap_sd": 0.018746414695936197,
+          "auroc_mean": 0.9194878472222223,
+          "auroc_sd": 0.01328559592715946
+        },
+        "CSR": {
+          "pos": 61,
+          "neg": 3091,
+          "ap_mean": 0.3919005392897265,
+          "ap_sd": 0.09233623530549165,
+          "auroc_mean": 0.8687092616851674,
+          "auroc_sd": 0.0397129374121954
+        },
+        "MS": {
+          "pos": 27,
+          "neg": 3125,
+          "ap_mean": 0.13457769171012587,
+          "ap_sd": 0.04053657857251295,
+          "auroc_mean": 0.8554785185185185,
+          "auroc_sd": 0.010118684668664639
+        },
+        "ODC": {
+          "pos": 434,
+          "neg": 2718,
+          "ap_mean": 0.28918451274978985,
+          "ap_sd": 0.021012324179792152,
+          "auroc_mean": 0.7322902219825954,
+          "auroc_sd": 0.014501335807801094
+        },
+        "MYA": {
+          "pos": 167,
+          "neg": 2985,
+          "ap_mean": 0.3250944125442236,
+          "ap_sd": 0.08415706333108432,
+          "auroc_mean": 0.7970009729285148,
+          "auroc_sd": 0.055481658862903085
+        },
+        "RP": {
+          "pos": 10,
+          "neg": 3142,
+          "ap_mean": 0.6581282246664515,
+          "ap_sd": 0.08995124550425038,
+          "auroc_mean": 0.9950137916401443,
+          "auroc_sd": 0.0010225953054191525
+        }
+      }
+    },
+    "orig_mfg": {
+      "primary_macro_ap": {
+        "per_seed": [
+          0.5012019655428374,
+          0.49920815298210036,
+          0.5122907719039806
+        ],
+        "mean": 0.5042336301429727,
+        "sd": 0.007048543973727535
+      },
+      "primary_macro_auroc": {
+        "per_seed": [
+          0.8840057300944272,
+          0.8804906386444763,
+          0.8912408510979715
+        ],
+        "mean": 0.885245739945625,
+        "sd": 0.005481330611459351
+      },
+      "per_category": {
+        "DR": {
+          "pos": 617,
+          "neg": 2535,
+          "ap_mean": 0.6026363548381591,
+          "ap_sd": 0.018308340680348537,
+          "auroc_mean": 0.8847567869385596,
+          "auroc_sd": 0.0040738301504656535
+        },
+        "Healthy_Normal": {
+          "pos": 657,
+          "neg": 2495,
+          "ap_mean": 0.624069991677361,
+          "ap_sd": 0.027072797981502618,
+          "auroc_mean": 0.882366051229806,
+          "auroc_sd": 0.009108702480928503
+        },
+        "ODE": {
+          "pos": 96,
+          "neg": 3056,
+          "ap_mean": 0.6764290590395953,
+          "ap_sd": 0.029066748628380285,
+          "auroc_mean": 0.9261732384380453,
+          "auroc_sd": 0.005463611153120428
+        },
+        "CSR": {
+          "pos": 61,
+          "neg": 3091,
+          "ap_mean": 0.475469366456891,
+          "ap_sd": 0.03493506045387733,
+          "auroc_mean": 0.8605770675661581,
+          "auroc_sd": 0.0383909497660959
+        },
+        "MS": {
+          "pos": 27,
+          "neg": 3125,
+          "ap_mean": 0.1425633787028575,
+          "ap_sd": 0.014262823749345425,
+          "auroc_mean": 0.8723555555555556,
+          "auroc_sd": 0.024414400571818474
+        },
+        "ODC": {
+          "pos": 434,
+          "neg": 2718,
+          "ap_mean": 0.30588251933047184,
+          "ap_sd": 0.08100075199866637,
+          "auroc_mean": 0.7235746443180752,
+          "auroc_sd": 0.019325756140786316
+        },
+        "MYA": {
+          "pos": 167,
+          "neg": 2985,
+          "ap_mean": 0.37415891968232257,
+          "ap_sd": 0.027813939441805182,
+          "auroc_mean": 0.7933914415724667,
+          "auroc_sd": 0.02589753409425894
+        },
+        "RP": {
+          "pos": 10,
+          "neg": 3142,
+          "ap_mean": 0.6102124185559773,
+          "ap_sd": 0.07668148691350973,
+          "auroc_mean": 0.9888818162529175,
+          "auroc_sd": 0.009412378505734393
+        }
+      }
+    },
+    "selective_mfg": {
+      "primary_macro_ap": {
+        "per_seed": [
+          0.4987729508353308,
+          0.47737600788715984,
+          0.49114311241992226
+        ],
+        "mean": 0.489097357047471,
+        "sd": 0.01084417484941827
+      },
+      "primary_macro_auroc": {
+        "per_seed": [
+          0.8849242719347294,
+          0.8855777789660031,
+          0.8858504679623227
+        ],
+        "mean": 0.8854508396210184,
+        "sd": 0.0004759674026246279
+      },
+      "per_category": {
+        "DR": {
+          "pos": 617,
+          "neg": 2535,
+          "ap_mean": 0.6041212888411368,
+          "ap_sd": 0.03711674741624593,
+          "auroc_mean": 0.8832611403612525,
+          "auroc_sd": 0.009361573031348826
+        },
+        "Healthy_Normal": {
+          "pos": 657,
+          "neg": 2495,
+          "ap_mean": 0.6038577824899468,
+          "ap_sd": 0.021678901011659802,
+          "auroc_mean": 0.8590677041551392,
+          "auroc_sd": 0.011060250669248768
+        },
+        "ODE": {
+          "pos": 96,
+          "neg": 3056,
+          "ap_mean": 0.6567062108515147,
+          "ap_sd": 0.019824820473186427,
+          "auroc_mean": 0.9305964586969168,
+          "auroc_sd": 0.007688888766306691
+        },
+        "CSR": {
+          "pos": 61,
+          "neg": 3091,
+          "ap_mean": 0.4677786982674468,
+          "ap_sd": 0.03924461855924716,
+          "auroc_mean": 0.8762014874843764,
+          "auroc_sd": 0.01580240581769677
+        },
+        "MS": {
+          "pos": 27,
+          "neg": 3125,
+          "ap_mean": 0.11302280478730954,
+          "ap_sd": 0.01830944424260768,
+          "auroc_mean": 0.8781274074074075,
+          "auroc_sd": 0.008823248004549868
+        },
+        "ODC": {
+          "pos": 434,
+          "neg": 2718,
+          "ap_mean": 0.3153986778250029,
+          "ap_sd": 0.032258545704171665,
+          "auroc_mean": 0.7190005414209644,
+          "auroc_sd": 0.01867872871911513
+        },
+        "MYA": {
+          "pos": 167,
+          "neg": 2985,
+          "ap_mean": 0.34701385601703927,
+          "ap_sd": 0.02722866240245773,
+          "auroc_mean": 0.8215308077312712,
+          "auroc_sd": 0.011645318728454252
+        },
+        "RP": {
+          "pos": 10,
+          "neg": 3142,
+          "ap_mean": 0.5440572012621133,
+          "ap_sd": 0.20595719642624086,
+          "auroc_mean": 0.9914916189263739,
+          "auroc_sd": 0.0048007245708575385
+        }
+      }
+    },
+    "selective_hybrid": {
+      "primary_macro_ap": {
+        "per_seed": [
+          0.49393209864937476,
+          0.48597435991835986,
+          0.5246462876883784
+        ],
+        "mean": 0.501517582085371,
+        "sd": 0.020421414460823052
+      },
+      "primary_macro_auroc": {
+        "per_seed": [
+          0.8820711318582495,
+          0.8751082999297957,
+          0.8901861954214526
+        ],
+        "mean": 0.8824552090698327,
+        "sd": 0.007546281838937325
+      },
+      "per_category": {
+        "DR": {
+          "pos": 617,
+          "neg": 2535,
+          "ap_mean": 0.6780174115804698,
+          "ap_sd": 0.025030494888468154,
+          "auroc_mean": 0.8902726496792074,
+          "auroc_sd": 0.0052413713256426195
+        },
+        "Healthy_Normal": {
+          "pos": 657,
+          "neg": 2495,
+          "ap_mean": 0.6342557534886794,
+          "ap_sd": 0.020480050394096005,
+          "auroc_mean": 0.8598005752753605,
+          "auroc_sd": 0.013315471828014193
+        },
+        "ODE": {
+          "pos": 96,
+          "neg": 3056,
+          "ap_mean": 0.6154920681453052,
+          "ap_sd": 0.019875259754571654,
+          "auroc_mean": 0.92400650814427,
+          "auroc_sd": 0.006086042836501298
+        },
+        "CSR": {
+          "pos": 61,
+          "neg": 3091,
+          "ap_mean": 0.43615644195597425,
+          "ap_sd": 0.044818656117769085,
+          "auroc_mean": 0.8666585344725477,
+          "auroc_sd": 0.013811601642085211
+        },
+        "MS": {
+          "pos": 27,
+          "neg": 3125,
+          "ap_mean": 0.1436662352564263,
+          "ap_sd": 0.038402725608812846,
+          "auroc_mean": 0.8715377777777777,
+          "auroc_sd": 0.012795428538943072
+        },
+        "ODC": {
+          "pos": 434,
+          "neg": 2718,
+          "ap_mean": 0.3393054880111686,
+          "ap_sd": 0.010616922288521548,
+          "auroc_mean": 0.7301663597860992,
+          "auroc_sd": 0.009693734887478697
+        },
+        "MYA": {
+          "pos": 167,
+          "neg": 2985,
+          "ap_mean": 0.3336868872643073,
+          "ap_sd": 0.04454549561777981,
+          "auroc_mean": 0.8090445574512616,
+          "auroc_sd": 0.027120081796279196
+        },
+        "RP": {
+          "pos": 10,
+          "neg": 3142,
+          "ap_mean": 0.6436486977784699,
+          "ap_sd": 0.07937498681203646,
+          "auroc_mean": 0.9916189263738596,
+          "auroc_sd": 0.001372004790619273
+        }
+      }
+    }
+  },
+  "predeclared_comparisons": [
+    {
+      "delta_primary_macro_ap": 0.03866703504310798,
+      "primary_macro_ap_95ci": [
+        0.01710542446726245,
+        0.05542633853455703
+      ],
+      "bootstrap_p_raw_ap": 0.001,
+      "delta_primary_macro_auroc": 0.01507799899118234,
+      "primary_macro_auroc_95ci": [
+        0.0031287780639675964,
+        0.02815607236444442
+      ],
+      "bootstrap_p_raw_auroc": 0.011,
+      "undefined_primary_resamples": 0,
+      "per_category": {
+        "DR": {
+          "delta_ap": 0.014092513875850532,
+          "ap_diff_95ci": [
+            0.0032086575365974034,
+            0.025851609831412443
+          ],
+          "delta_auroc": 0.009271175983555757,
+          "auroc_diff_95ci": [
+            0.004506558498623211,
+            0.01426200782154823
+          ],
+          "undefined_resamples": 0
+        },
+        "Healthy_Normal": {
+          "delta_ap": -0.007440939453714268,
+          "ap_diff_95ci": [
+            -0.022404639920410925,
+            0.0076442645092509864
+          ],
+          "delta_auroc": -0.012690017274528897,
+          "auroc_diff_95ci": [
+            -0.017379787051091826,
+            -0.008143159714825883
+          ],
+          "undefined_resamples": 0
+        },
+        "ODE": {
+          "delta_ap": 0.044500366706800465,
+          "ap_diff_95ci": [
+            0.005900869912861489,
+            0.07891058149799621
+          ],
+          "delta_auroc": 0.012853812172774814,
+          "auroc_diff_95ci": [
+            -0.003088309459902,
+            0.031132338779861626
+          ],
+          "undefined_resamples": 0
+        },
+        "CSR": {
+          "delta_ap": 0.1581379831484075,
+          "ap_diff_95ci": [
+            0.08557009851542234,
+            0.21642060286344683
+          ],
+          "delta_auroc": 0.04865527098769051,
+          "auroc_diff_95ci": [
+            0.02311958200361375,
+            0.07493525122940127
+          ],
+          "undefined_resamples": 0
+        },
+        "MS": {
+          "delta_ap": -0.015954749061804968,
+          "ap_diff_95ci": [
+            -0.08334197088188061,
+            0.034383805138955
+          ],
+          "delta_auroc": 0.017299753086419845,
+          "auroc_diff_95ci": [
+            -0.03336942656845538,
+            0.0766284437334535
+          ],
+          "undefined_resamples": 0
+        },
+        "ODC": {
+          "delta_ap": 0.016518532844769063,
+          "ap_diff_95ci": [
+            0.0003897480969273019,
+            0.030503672290942363
+          ],
+          "delta_auroc": -0.009484191977249035,
+          "auroc_diff_95ci": [
+            -0.017234990965494315,
+            -0.002404044094961047
+          ],
+          "undefined_resamples": 0
+        },
+        "MYA": {
+          "delta_ap": 0.03453115873239099,
+          "ap_diff_95ci": [
+            0.006084480900686763,
+            0.0641792415472826
+          ],
+          "delta_auroc": 0.03189132622527158,
+          "auroc_diff_95ci": [
+            0.014345284303058948,
+            0.050582585765167554
+          ],
+          "undefined_resamples": 0
+        },
+        "RP": {
+          "delta_ap": 0.015470477278271333,
+          "ap_diff_95ci": [
+            -0.09247005982022632,
+            0.12703158782054272
+          ],
+          "delta_auroc": 0.010948440483768307,
+          "auroc_diff_95ci": [
+            -3.5527340065996664e-05,
+            0.031692264674224535
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "id": "E1",
+      "tier": "primary",
+      "a": "orig_mfg",
+      "b": "orig_convnext",
+      "type": "3seed_mean",
+      "bootstrap_p_holm_ap": 0.005,
+      "bootstrap_p_holm_auroc": 0.05499999999999999
+    },
+    {
+      "delta_primary_macro_ap": 0.02401967268015348,
+      "primary_macro_ap_95ci": [
+        -0.00810106078871757,
+        0.050493563623816705
+      ],
+      "bootstrap_p_raw_ap": 0.152,
+      "delta_primary_macro_auroc": 0.01279460453888015,
+      "primary_macro_auroc_95ci": [
+        -0.00010181938671272587,
+        0.026849858235107136
+      ],
+      "bootstrap_p_raw_auroc": 0.054,
+      "undefined_primary_resamples": 0,
+      "per_category": {
+        "DR": {
+          "delta_ap": 0.0451246127172068,
+          "ap_diff_95ci": [
+            0.03000459830850332,
+            0.06107697622235784
+          ],
+          "delta_auroc": 0.012875816366652693,
+          "auroc_diff_95ci": [
+            0.00727692812254917,
+            0.018616731663061832
+          ],
+          "undefined_resamples": 0
+        },
+        "Healthy_Normal": {
+          "delta_ap": -0.02056836264456563,
+          "ap_diff_95ci": [
+            -0.038308777365181415,
+            -0.002442548586257178
+          ],
+          "delta_auroc": -0.0084089030420047,
+          "auroc_diff_95ci": [
+            -0.014228457062856664,
+            -0.0023858303846545055
+          ],
+          "undefined_resamples": 0
+        },
+        "ODE": {
+          "delta_ap": 0.042715794077461844,
+          "ap_diff_95ci": [
+            -0.009133716367492772,
+            0.09494940884806474
+          ],
+          "delta_auroc": 0.004819753490401535,
+          "auroc_diff_95ci": [
+            -0.012157030420235809,
+            0.024672353475740257
+          ],
+          "undefined_resamples": 0
+        },
+        "CSR": {
+          "delta_ap": 0.07801842754688965,
+          "ap_diff_95ci": [
+            0.0069960212665197445,
+            0.15514609491989284
+          ],
+          "delta_auroc": 0.018265615138609692,
+          "auroc_diff_95ci": [
+            -0.012811557197887902,
+            0.0545827725177598
+          ],
+          "undefined_resamples": 0
+        },
+        "MS": {
+          "delta_ap": -0.025192108296225424,
+          "ap_diff_95ci": [
+            -0.15360819189111086,
+            0.07105505209563949
+          ],
+          "delta_auroc": 0.03642074074074064,
+          "auroc_diff_95ci": [
+            -0.017829764740235395,
+            0.1000645654495491
+          ],
+          "undefined_resamples": 0
+        },
+        "ODC": {
+          "delta_ap": 0.023167500304654087,
+          "ap_diff_95ci": [
+            -0.0005156322786139684,
+            0.04926388638158449
+          ],
+          "delta_auroc": -0.018935887393481843,
+          "auroc_diff_95ci": [
+            -0.02875464679968622,
+            -0.010113187876675162
+          ],
+          "undefined_resamples": 0
+        },
+        "MYA": {
+          "delta_ap": 0.05507271781186679,
+          "ap_diff_95ci": [
+            0.016023807291064084,
+            0.09476943728330665
+          ],
+          "delta_auroc": 0.012942958304496543,
+          "auroc_diff_95ci": [
+            -0.009664339252843187,
+            0.03711063306425999
+          ],
+          "undefined_resamples": 0
+        },
+        "RP": {
+          "delta_ap": 0.05792104755836269,
+          "ap_diff_95ci": [
+            -0.0692218959911008,
+            0.19274908568740068
+          ],
+          "delta_auroc": 0.014417568427753102,
+          "auroc_diff_95ci": [
+            -5.334040710086306e-05,
+            0.03634725310869378
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "id": "E2",
+      "tier": "primary",
+      "a": "ens_orig_mfg",
+      "b": "ens_orig_convnext",
+      "type": "ensemble",
+      "bootstrap_p_holm_ap": 0.45599999999999996,
+      "bootstrap_p_holm_auroc": 0.216
+    },
+    {
+      "delta_primary_macro_ap": -0.015136273095501862,
+      "primary_macro_ap_95ci": [
+        -0.03364805392987363,
+        0.002704465013084353
+      ],
+      "bootstrap_p_raw_ap": 0.091,
+      "delta_primary_macro_auroc": 0.0002050996753937273,
+      "primary_macro_auroc_95ci": [
+        -0.008433639980995425,
+        0.009262406957218274
+      ],
+      "bootstrap_p_raw_auroc": 0.955,
+      "undefined_primary_resamples": 0,
+      "per_category": {
+        "DR": {
+          "delta_ap": 0.001484934002977667,
+          "ap_diff_95ci": [
+            -0.014307416961559585,
+            0.01774972071348275
+          ],
+          "delta_auroc": -0.0014956465773071637,
+          "auroc_diff_95ci": [
+            -0.005060940319943449,
+            0.0021038075361927444
+          ],
+          "undefined_resamples": 0
+        },
+        "Healthy_Normal": {
+          "delta_ap": -0.020212209187414176,
+          "ap_diff_95ci": [
+            -0.029738702845178353,
+            -0.011233280927754134
+          ],
+          "delta_auroc": -0.023298347074666825,
+          "auroc_diff_95ci": [
+            -0.027620889102292805,
+            -0.019206736206968507
+          ],
+          "undefined_resamples": 0
+        },
+        "ODE": {
+          "delta_ap": -0.019722848188080566,
+          "ap_diff_95ci": [
+            -0.06189517483702279,
+            0.02721454183308643
+          ],
+          "delta_auroc": 0.00442322025887143,
+          "auroc_diff_95ci": [
+            -0.011227145966251115,
+            0.020806632973799623
+          ],
+          "undefined_resamples": 0
+        },
+        "CSR": {
+          "delta_ap": -0.007690668189444194,
+          "ap_diff_95ci": [
+            -0.02975733650110612,
+            0.01446539491952669
+          ],
+          "delta_auroc": 0.01562441991821828,
+          "auroc_diff_95ci": [
+            -0.014676626618817154,
+            0.04720111430611668
+          ],
+          "undefined_resamples": 0
+        },
+        "MS": {
+          "delta_ap": -0.02954057391554797,
+          "ap_diff_95ci": [
+            -0.10710205609067494,
+            0.03685680252660433
+          ],
+          "delta_auroc": 0.005771851851851917,
+          "auroc_diff_95ci": [
+            -0.016801597406924447,
+            0.034967887199173216
+          ],
+          "undefined_resamples": 0
+        },
+        "ODC": {
+          "delta_ap": 0.00951615849453108,
+          "ap_diff_95ci": [
+            -0.0023748707110398714,
+            0.02406023105943593
+          ],
+          "delta_auroc": -0.004574102897110799,
+          "auroc_diff_95ci": [
+            -0.00944880280692945,
+            0.0002193697839424182
+          ],
+          "undefined_resamples": 0
+        },
+        "MYA": {
+          "delta_ap": -0.027145063665283298,
+          "ap_diff_95ci": [
+            -0.04930766782875635,
+            -0.004727006270596867
+          ],
+          "delta_auroc": 0.028139366158804524,
+          "auroc_diff_95ci": [
+            0.01748274248939803,
+            0.04039710338094392
+          ],
+          "undefined_resamples": 0
+        },
+        "RP": {
+          "delta_ap": -0.06615521729386398,
+          "ap_diff_95ci": [
+            -0.12197343381012818,
+            0.010484394989057259
+          ],
+          "delta_auroc": 0.0026098026734564517,
+          "auroc_diff_95ci": [
+            -0.003620301521773184,
+            0.011603829939391437
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "id": "E3",
+      "tier": "secondary",
+      "a": "selective_mfg",
+      "b": "orig_mfg",
+      "type": "3seed_mean",
+      "bootstrap_p_holm_ap": 0.364,
+      "bootstrap_p_holm_auroc": 1.0
+    },
+    {
+      "delta_primary_macro_ap": -0.017109198806338655,
+      "primary_macro_ap_95ci": [
+        -0.03825245300503462,
+        0.007323200666408432
+      ],
+      "bootstrap_p_raw_ap": 0.181,
+      "delta_primary_macro_auroc": -0.0037837416575751126,
+      "primary_macro_auroc_95ci": [
+        -0.01172111300000935,
+        0.004655857272287615
+      ],
+      "bootstrap_p_raw_auroc": 0.361,
+      "undefined_primary_resamples": 0,
+      "per_category": {
+        "DR": {
+          "delta_ap": -0.025063186989343622,
+          "ap_diff_95ci": [
+            -0.04232718929288628,
+            -0.008185318831786855
+          ],
+          "delta_auroc": -0.0036250994984318163,
+          "auroc_diff_95ci": [
+            -0.0072628854271229865,
+            7.845419743217876e-05
+          ],
+          "undefined_resamples": 0
+        },
+        "Healthy_Normal": {
+          "delta_ap": -0.009116039576432589,
+          "ap_diff_95ci": [
+            -0.021284728939055628,
+            0.001279962788384469
+          ],
+          "delta_auroc": -0.015867961188739788,
+          "auroc_diff_95ci": [
+            -0.020753750192354297,
+            -0.01128060542791102
+          ],
+          "undefined_resamples": 0
+        },
+        "ODE": {
+          "delta_ap": -0.026211940452666393,
+          "ap_diff_95ci": [
+            -0.06993255899426297,
+            0.02645802835706449
+          ],
+          "delta_auroc": 0.003688099912739995,
+          "auroc_diff_95ci": [
+            -0.010511135554198067,
+            0.017033369719776727
+          ],
+          "undefined_resamples": 0
+        },
+        "CSR": {
+          "delta_ap": 0.004818037338014447,
+          "ap_diff_95ci": [
+            -0.016285944408347755,
+            0.027430485461843408
+          ],
+          "delta_auroc": -0.00957300677270334,
+          "auroc_diff_95ci": [
+            -0.03557919237124586,
+            0.02063761325995136
+          ],
+          "undefined_resamples": 0
+        },
+        "MS": {
+          "delta_ap": -0.029972864351264616,
+          "ap_diff_95ci": [
+            -0.12920354050716398,
+            0.0752116216672437
+          ],
+          "delta_auroc": 0.006459259259259276,
+          "auroc_diff_95ci": [
+            -0.017196122567528303,
+            0.031610769751520766
+          ],
+          "undefined_resamples": 0
+        },
+        "ODC": {
+          "delta_ap": -0.014480990522056425,
+          "ap_diff_95ci": [
+            -0.03189652014165647,
+            0.0021383423638920004
+          ],
+          "delta_auroc": 0.004634574758479837,
+          "auroc_diff_95ci": [
+            -0.000890356168407494,
+            0.010152046241427005
+          ],
+          "undefined_resamples": 0
+        },
+        "MYA": {
+          "delta_ap": -0.02449812594003259,
+          "ap_diff_95ci": [
+            -0.043102264227069365,
+            -0.006167658766844506
+          ],
+          "delta_auroc": 0.0184395029037403,
+          "auroc_diff_95ci": [
+            0.0075811965645701165,
+            0.030955294806410082
+          ],
+          "undefined_resamples": 0
+        },
+        "RP": {
+          "delta_ap": 0.034441161590142544,
+          "ap_diff_95ci": [
+            -0.05327846147787475,
+            0.1663975155279504
+          ],
+          "delta_auroc": 0.0007001909611712431,
+          "auroc_diff_95ci": [
+            -0.0007072538261041289,
+            0.0023690021304261237
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "id": "E4",
+      "tier": "secondary",
+      "a": "ens_selective_mfg",
+      "b": "ens_orig_mfg",
+      "type": "ensemble",
+      "bootstrap_p_holm_ap": 0.45599999999999996,
+      "bootstrap_p_holm_auroc": 1.0
+    },
+    {
+      "delta_primary_macro_ap": -0.0027160480576018387,
+      "primary_macro_ap_95ci": [
+        -0.026562423920172808,
+        0.020696084483962075
+      ],
+      "bootstrap_p_raw_ap": 0.86,
+      "delta_primary_macro_auroc": -0.0027905308757922853,
+      "primary_macro_auroc_95ci": [
+        -0.014335464983184169,
+        0.008768973858482276
+      ],
+      "bootstrap_p_raw_auroc": 0.622,
+      "undefined_primary_resamples": 0,
+      "per_category": {
+        "DR": {
+          "delta_ap": 0.07538105674231066,
+          "ap_diff_95ci": [
+            0.05271835410812831,
+            0.09580146424503176
+          ],
+          "delta_auroc": 0.005515862740647748,
+          "auroc_diff_95ci": [
+            -8.244632711767445e-05,
+            0.011428818893449754
+          ],
+          "undefined_resamples": 0
+        },
+        "Healthy_Normal": {
+          "delta_ap": 0.010185761811318361,
+          "ap_diff_95ci": [
+            -0.006355335852304106,
+            0.024720838397670912
+          ],
+          "delta_auroc": -0.02256547595444558,
+          "auroc_diff_95ci": [
+            -0.029635562650750753,
+            -0.01539356072691122
+          ],
+          "undefined_resamples": 0
+        },
+        "ODE": {
+          "delta_ap": -0.060936990894290055,
+          "ap_diff_95ci": [
+            -0.10658608434852052,
+            -0.0038554114398891503
+          ],
+          "delta_auroc": -0.002166730293775343,
+          "auroc_diff_95ci": [
+            -0.018785110554881624,
+            0.014508818191708352
+          ],
+          "undefined_resamples": 0
+        },
+        "CSR": {
+          "delta_ap": -0.039312924500916724,
+          "ap_diff_95ci": [
+            -0.10567873244153485,
+            0.018770386343827473
+          ],
+          "delta_auroc": 0.006081466906389554,
+          "auroc_diff_95ci": [
+            -0.027858859963747366,
+            0.039004097050729235
+          ],
+          "undefined_resamples": 0
+        },
+        "MS": {
+          "delta_ap": 0.0011028565535687873,
+          "ap_diff_95ci": [
+            -0.07975865707101905,
+            0.09048456236440394
+          ],
+          "delta_auroc": -0.0008177777777778061,
+          "auroc_diff_95ci": [
+            -0.044678619641206875,
+            0.04010197009695705
+          ],
+          "undefined_resamples": 0
+        },
+        "ODC": {
+          "delta_ap": 0.033422968680696774,
+          "ap_diff_95ci": [
+            0.013054427602633785,
+            0.055788594127268734
+          ],
+          "delta_auroc": 0.006591715468024062,
+          "auroc_diff_95ci": [
+            -0.0011618743248473088,
+            0.014675762627637593
+          ],
+          "undefined_resamples": 0
+        },
+        "MYA": {
+          "delta_ap": -0.04047203241801528,
+          "ap_diff_95ci": [
+            -0.07388267406958396,
+            -0.006555873628297119
+          ],
+          "delta_auroc": 0.01565311587879492,
+          "auroc_diff_95ci": [
+            -0.0011348428095344948,
+            0.03295788029479901
+          ],
+          "undefined_resamples": 0
+        },
+        "RP": {
+          "delta_ap": 0.03343627922249259,
+          "ap_diff_95ci": [
+            -0.08460010789270705,
+            0.16184564692465017
+          ],
+          "delta_auroc": 0.0027371101209421322,
+          "auroc_diff_95ci": [
+            -6.382660915214277e-05,
+            0.006840203198024189
+          ],
+          "undefined_resamples": 0
+        }
+      },
+      "id": "E5",
+      "tier": "secondary",
+      "a": "selective_hybrid",
+      "b": "orig_mfg",
+      "type": "3seed_mean",
+      "bootstrap_p_holm_ap": 0.86,
+      "bootstrap_p_holm_auroc": 1.0
+    }
+  ]
+}

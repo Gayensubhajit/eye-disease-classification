@@ -1,0 +1,38 @@
+milestone,experiment_id,architecture_or_ensemble,eval_dataset,n_samples,seeds,primary_metric_name,primary_metric_value,primary_metric_sd,secondary_metric_name,secondary_metric_value,params_m,latency_ms,peak_vram_mib,source_artifact
+M2,B01_224,ConvNeXt-Small (224),EDID_Val,560,42,Macro-F1 (%),87.22,,Balanced Acc (%),87.51,49.46,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B02,EfficientNet-B3 (224),EDID_Val,560,42,Macro-F1 (%),85.59,,Balanced Acc (%),86.57,10.71,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B03,DenseNet-121 (224),EDID_Val,560,42,Macro-F1 (%),82.27,,Balanced Acc (%),83.41,,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B04,ResNet-50d (224),EDID_Val,560,42,Macro-F1 (%),84.09,,Balanced Acc (%),83.80,,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B05,Swin-Tiny (224),EDID_Val,560,42,Macro-F1 (%),87.22,,Balanced Acc (%),86.58,27.53,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B06,Swin-Base (384),EDID_Val,560,42,Macro-F1 (%),87.55,,Accuracy (%),90.00,86.89,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,ConvNeXt_384,ConvNeXt-Small (384),EDID_Val,560,42,Macro-F1 (%),87.81,,Accuracy (%),89.46,49.46,,,M2_COMPLETE_BACKBONE_SCOREBOARD.md
+M2,B07a,ViT-Large/16 ImageNet Frozen,EDID_Val,560,42,Macro-F1 (%),72.90,,Balanced Acc (%),70.69,303.31,,,V10_MODEL_PROVENANCE_CORRECTION.md
+M2,B07b,ViT-Large/16 ImageNet Partial FT,EDID_Val,560,42,Macro-F1 (%),85.90,,Balanced Acc (%),84.77,303.31,,,V10_MODEL_PROVENANCE_CORRECTION.md
+M3,M3_ConvNeXt,Orig ConvNeXt-Small (25 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),87.01,1.19,Balanced Acc (%),86.19,49.46,9.10,1546,M3_MULTISEED_RESULTS.md
+M3,M3_Swin,Orig Swin-Tiny (25 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),87.88,0.93,Balanced Acc (%),87.16,27.53,8.93,972,M3_MULTISEED_RESULTS.md
+M3,M3_EffNet,EfficientNet-B3 (25 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),83.91,0.56,Balanced Acc (%),87.33,10.71,,920,M3_MULTISEED_RESULTS.md
+M4-A,M4_CA,ConvNeXt + CA Stage 4,EDID_Val,560,42,Macro-F1 (%),87.72,,Balanced Acc (%),86.47,49.57,,,M4_PHASE_A_RESULTS.md
+M4-A,M4_DCNv2,ConvNeXt + DCNv2 Stage 4,EDID_Val,560,42,Macro-F1 (%),86.54,,Balanced Acc (%),84.90,49.72,,,M4_PHASE_A_RESULTS.md
+M4-B,M4_MFG,Orig ConvNeXt + MFG Stage 4,EDID_Val,560,42;1337;2026,Macro-F1 (%),88.84,0.20,Balanced Acc (%),88.54,49.62,9.30,1382,M4_MULTISEED_RESULTS.md
+M5-B,H04,Frozen ConvNeXt+Swin Concat,EDID_Val,560,42;1337;2026,Macro-F1 (%),88.54,1.48,Balanced Acc (%),87.93,77.39,18.34,,V10_M5_FINAL_REVIEW
+M5-B,H08,Frozen ConvNeXt+Swin Gated,EDID_Val,560,42;1337;2026,Macro-F1 (%),88.63,1.07,Balanced Acc (%),87.94,77.49,19.52,,V10_M5_FINAL_REVIEW
+M6,Selective_ConvNeXt,Selective ConvNeXt (10 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),88.13,1.55,,,,518,outputs/v10_m6_scoreboard.json
+M6,Selective_Swin,Selective Swin-Tiny (10 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),86.99,1.46,,,,444,outputs/v10_m6_scoreboard.json
+M6,Selective_MFG,Selective MFG (10 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),89.20,0.83,Balanced Acc (%),89.04,50.03,11.10,524,outputs/v10_m6_scoreboard.json
+M6,Selective_Hybrid,Selective Hybrid (10 ep),EDID_Val,560,42;1337;2026,Macro-F1 (%),88.82,1.24,, ,77.39,22.05,868,outputs/v10_m6_scoreboard.json
+M7-B,orig_convnext,Orig ConvNeXt (3-seed),EDID_Test,561,42;1337;2026,Macro-F1 (%),86.28,1.32,Accuracy (%),87.94,49.46,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,orig_swin,Orig Swin-Tiny (3-seed),EDID_Test,561,42;1337;2026,Macro-F1 (%),85.70,0.90,Accuracy (%),87.70,27.53,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,orig_mfg,Orig MFG (3-seed, Locked),EDID_Test,561,42;1337;2026,Macro-F1 (%),85.97,1.34,Accuracy (%),87.82,49.62,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,selective_mfg,Selective MFG (3-seed),EDID_Test,561,42;1337;2026,Macro-F1 (%),86.85,1.61,Accuracy (%),88.24,50.03,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,selective_hybrid,Selective Hybrid (3-seed),EDID_Test,561,42;1337;2026,Macro-F1 (%),87.64,1.67,Accuracy (%),88.53,77.39,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,ens_orig_convnext,Orig ConvNeXt Ensemble (x3),EDID_Test,561,42+1337+2026,Macro-F1 (%),88.74,,Accuracy (%),89.13,,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,ens_orig_mfg,Orig MFG Ensemble (x3, Locked),EDID_Test,561,42+1337+2026,Macro-F1 (%),88.46,,Accuracy (%),89.48,,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-B,ens_selective_mfg,Selective MFG Ensemble (x3),EDID_Test,561,42+1337+2026,Macro-F1 (%),88.76,,Accuracy (%),89.48,,,,outputs/m7_internal_test/v10_m7_analysis.json
+M7-C,orig_convnext,Orig ConvNeXt (3-seed),RFMiD_Screened,3152,42;1337;2026,Primary Macro-AP (%),46.56,4.76,Primary Macro-AUROC (%),87.02,49.46,,312,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,orig_swin,Orig Swin-Tiny (3-seed),RFMiD_Screened,3152,42;1337;2026,Primary Macro-AP (%),45.90,3.96,Primary Macro-AUROC (%),87.84,27.53,,216,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,orig_mfg,Orig MFG (3-seed, Locked),RFMiD_Screened,3152,42;1337;2026,Primary Macro-AP (%),50.42,0.70,Primary Macro-AUROC (%),88.52,49.62,,292,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,selective_mfg,Selective MFG (3-seed),RFMiD_Screened,3152,42;1337;2026,Primary Macro-AP (%),48.91,1.08,Primary Macro-AUROC (%),88.55,50.03,,292,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,selective_hybrid,Selective Hybrid (3-seed),RFMiD_Screened,3152,42;1337;2026,Primary Macro-AP (%),50.15,2.04,Primary Macro-AUROC (%),88.25,77.39,,406,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,ens_orig_convnext,Orig ConvNeXt Ensemble (x3),RFMiD_Screened,3152,42+1337+2026,Primary Macro-AP (%),50.80,,Primary Macro-AUROC (%),88.67,,,,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,ens_orig_mfg,Orig MFG Ensemble (x3, Locked),RFMiD_Screened,3152,42+1337+2026,Primary Macro-AP (%),53.20,,Primary Macro-AUROC (%),89.94,,,,outputs/m7_external_rfmid/v10_m7_external_analysis.json
+M7-C,ens_selective_mfg,Selective MFG Ensemble (x3),RFMiD_Screened,3152,42+1337+2026,Primary Macro-AP (%),51.49,,Primary Macro-AUROC (%),89.57,,,,outputs/m7_external_rfmid/v10_m7_external_analysis.json

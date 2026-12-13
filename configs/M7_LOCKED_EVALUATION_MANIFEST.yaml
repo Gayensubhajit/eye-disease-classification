@@ -1,0 +1,316 @@
+manifest_version: M7-A-1
+project: EDID V10 native nine-class
+branch: research/v10-native-9class
+status: LOCKED_BEFORE_TEST_INFERENCE
+rules:
+- No post-test model selection, checkpoint swapping, retraining, or architecture change.
+- No ensemble-weight optimization or checkpoint-subset search; ensembles use fixed equal weights.
+- No calibration parameters (temperature etc.) are fitted on test, RFMiD, or the repeatedly used validation set.
+- Exactly one inference pass per checkpoint on the internal test set; all ensembles and statistics derive from saved logits.
+- Test results must not be used to reopen architecture selection. Any later change is a new research version needing independent evaluation.
+- The M7 internal test set was historically accessed before V10 (see audit); it is not a virgin holdout.
+- Native nine-class Macro-F1 is the primary endpoint; the CSCR-excluded eight-class mean is a sensitivity analysis only.
+classes:
+- Central Serous Chorioretinopathy [Color Fundus]
+- Diabetic Retinopathy
+- Disc Edema
+- Glaucoma
+- Healthy
+- Macular Scar
+- Myopia
+- Retinal Detachment
+- Retinitis Pigmentosa
+dataset:
+  test_dir: data_clean/test
+  val_dir: data_clean/val
+  audited_split_manifest: outputs/audit/final_clean_split_manifest_v4.csv
+  audited_split_manifest_sha256: 08bdf021f222392bf915aaf3627a4acb0ff0134aeab0fdd63301debe70f81a2c
+  expected_native_nine_class_test_images: 561
+  excluded_class_folder: Pterygium (2 images on disk; not part of the nine-class label space)
+  expected_class_support:
+    Central Serous Chorioretinopathy [Color Fundus]: 11
+    Diabetic Retinopathy: 191
+    Disc Edema: 15
+    Glaucoma: 124
+    Healthy: 105
+    Macular Scar: 47
+    Myopia: 37
+    Retinal Detachment: 14
+    Retinitis Pigmentosa: 17
+preprocessing:
+  crop_fundus: true
+  apply_clahe: true
+  resize:
+  - 224
+  - 224
+  normalize_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  normalize_std:
+  - 0.229
+  - 0.224
+  - 0.225
+  augmentation: none
+  note: No lossless cache exists for the test split; crop+CLAHE are applied on the fly (identical function that produced the bit-exact val/train
+    cache; equivalence re-verified in the gate).
+inference:
+  precision: FP32
+  batch_size: 4
+  device: cuda
+  model_mode: eval
+  seed: 42
+  output_dir: outputs/m7_internal_test
+ensembles:
+- id: ens_orig_convnext
+  members:
+  - orig_convnext_s42
+  - orig_convnext_s1337
+  - orig_convnext_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+- id: ens_orig_mfg
+  members:
+  - orig_mfg_s42
+  - orig_mfg_s1337
+  - orig_mfg_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+- id: ens_selective_mfg
+  members:
+  - selective_mfg_s42
+  - selective_mfg_s1337
+  - selective_mfg_s2026
+  weights:
+  - 0.3333333333333333
+  - 0.3333333333333333
+  - 0.3333333333333333
+  method: arithmetic mean of softmax probabilities
+predetermined_deployment_checkpoint: orig_mfg_s42
+families:
+  orig_convnext:
+  - id: orig_convnext_s42
+    run_id: M3-01
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed42/best_model.pth
+    sha256: c16f2f11a74e5f4b32e0b5c52ed82895be151be50adcd9da20b5394cbed9c281
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed42/val_predictions.csv
+  - id: orig_convnext_s1337
+    run_id: M3-05
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/best_model.pth
+    sha256: bdbc21902ac2a6fc4ee2f831006af1add52735c5959d505de7db4f03a3911764
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed1337/val_predictions.csv
+  - id: orig_convnext_s2026
+    run_id: M3-09
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/best_model.pth
+    sha256: e43977ae491d4daeebc7660926331bb75054bbbd82403977ff1ba469f3f82029
+    config_resolved: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b01_convnext_small_224_seed2026/val_predictions.csv
+  orig_swin:
+  - id: orig_swin_s42
+    run_id: M3-02
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/best_model.pth
+    sha256: fba647bd02993a5c8fa393ddcd15abd977dc371dd92186bf712798beb8c847a0
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed42/val_predictions.csv
+  - id: orig_swin_s1337
+    run_id: M3-06
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/best_model.pth
+    sha256: 88c7171eccf0ef25f6c85c0b80310f145938d7145e1be44dfe956b89124c1041
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed1337/val_predictions.csv
+  - id: orig_swin_s2026
+    run_id: M3-10
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/best_model.pth
+    sha256: f8d53e31c22bd81a3b040b9cf135288960007e5b58bb1d951151c2f8ce711e74
+    config_resolved: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m3_clean_9class_b05_swin_tiny_224_seed2026/val_predictions.csv
+  orig_mfg:
+  - id: orig_mfg_s42
+    run_id: M4-03
+    seed: 42
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/best_model.pth
+    sha256: f43b4b761edfe18a977b4debc7bc30ca85b750ec379344538025af7414049acf
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed42/val_predictions.csv
+  - id: orig_mfg_s1337
+    run_id: M4-04
+    seed: 1337
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/best_model.pth
+    sha256: 063cf2b6f75725f6768be7e25c2d952b4b2b93c94d8e92f2814520746ad2c2bd
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed1337/val_predictions.csv
+  - id: orig_mfg_s2026
+    run_id: M4-05
+    seed: 2026
+    kind: e2e
+    checkpoint: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/best_model.pth
+    sha256: 27baedc88db319090cc94fdfba603aa8c7d6082edf579c619be7548452e344d4
+    config_resolved: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/config_resolved.yaml
+    val_predictions: outputs/m4_clean_9class_convnext_small_mfg_stage4_224_seed2026/val_predictions.csv
+  selective_mfg:
+  - id: selective_mfg_s42
+    run_id: M5C-03
+    seed: 42
+    kind: selective_m5c
+    checkpoint: outputs/m5c_03_convnext_mfg_stage4_seed42/best_model.pth
+    sha256: daa79d300e1dd0f77de3ef3c31f0fcb234f362d8a4886f474b38f2d0938beb39
+    builder_manifest: configs/m5c_manifest.yaml
+    builder_condition_id: M5C-03
+    mode: cnn_mfg
+    val_predictions: outputs/m5c_03_convnext_mfg_stage4_seed42/val_predictions.csv
+  - id: selective_mfg_s1337
+    run_id: M6-03
+    seed: 1337
+    kind: selective_m6
+    checkpoint: outputs/m6_03_convnext_mfg_stage4_seed1337/best_model.pth
+    sha256: 15ab767872e4aa39c52f465b8d393c004c85aaaab0ffb09fa84d34bdb133575f
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-03
+    mode: cnn_mfg
+    val_predictions: outputs/m6_03_convnext_mfg_stage4_seed1337/val_predictions.csv
+  - id: selective_mfg_s2026
+    run_id: M6-07
+    seed: 2026
+    kind: selective_m6
+    checkpoint: outputs/m6_07_convnext_mfg_stage4_seed2026/best_model.pth
+    sha256: 17c3ae005554ffba0aecf934c2c5ce91aca0f7443d0dba29416376467ea8eccc
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-07
+    mode: cnn_mfg
+    val_predictions: outputs/m6_07_convnext_mfg_stage4_seed2026/val_predictions.csv
+  selective_hybrid:
+  - id: selective_hybrid_s42
+    run_id: M5C-04
+    seed: 42
+    kind: selective_m5c
+    checkpoint: outputs/m5c_04_base_swin_concat_stage4_seed42/best_model.pth
+    sha256: 60d78e59416b13f65ce154d32c76d4f3b7e64698928a6d4d849bcf973ad86c18
+    builder_manifest: configs/m5c_manifest.yaml
+    builder_condition_id: M5C-04
+    mode: dual_concat
+    val_predictions: outputs/m5c_04_base_swin_concat_stage4_seed42/val_predictions.csv
+  - id: selective_hybrid_s1337
+    run_id: M6-04
+    seed: 1337
+    kind: selective_m6
+    checkpoint: outputs/m6_04_base_swin_concat_stage4_seed1337/best_model.pth
+    sha256: e23fa911acbf33252ddb53dcac63c95a2e0988e5d673070fa6cdff77e933d78f
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-04
+    mode: dual_concat
+    val_predictions: outputs/m6_04_base_swin_concat_stage4_seed1337/val_predictions.csv
+  - id: selective_hybrid_s2026
+    run_id: M6-08
+    seed: 2026
+    kind: selective_m6
+    checkpoint: outputs/m6_08_base_swin_concat_stage4_seed2026/best_model.pth
+    sha256: fb2d45a20c49e9d698db3770ea3c4b873f0295b09d4b874b6f6241027043c558
+    builder_manifest: configs/m6_manifest.yaml
+    builder_condition_id: M6-08
+    mode: dual_concat
+    val_predictions: outputs/m6_08_base_swin_concat_stage4_seed2026/val_predictions.csv
+metrics:
+  primary: native nine-class Macro-F1 (sklearn f1_score average=macro, zero_division=0)
+  reported:
+  - accuracy
+  - macro_f1
+  - weighted_f1
+  - balanced_accuracy
+  - macro_precision
+  - macro_recall
+  - macro_average_precision (sklearn average_precision_score, macro, one-vs-rest; NOT trapezoidal PR-AUC)
+  - macro_auroc (sklearn roc_auc_score ovr macro)
+  - nominal Cohen kappa
+  - per-class P/R/F1/support
+  - confusion matrix
+  - n_correct/n_incorrect
+  - multiclass NLL
+  - multiclass Brier (sum over classes, mean over samples)
+  - ECE (15 equal-width top-label bins)
+  - eight-class mean F1 excluding CSCR (sensitivity only)
+statistics:
+  bootstrap:
+    resamples: 2000
+    seed: 42
+    scheme: paired resampling of image indices, identical indices for every comparison
+  mcnemar: exact two-sided binomial test on discordant correctness (tests accuracy correctness, not Macro-F1)
+  multiplicity: Holm step-down over the predeclared confirmatory family below
+  predeclared_family:
+  - id: C1
+    a: orig_mfg_s42
+    b: orig_convnext_s42
+  - id: C2
+    a: orig_mfg_s1337
+    b: orig_convnext_s1337
+  - id: C3
+    a: orig_mfg_s2026
+    b: orig_convnext_s2026
+  - id: C4
+    a: ens_orig_mfg
+    b: ens_orig_convnext
+  - id: C5
+    a: selective_mfg_s42
+    b: orig_mfg_s42
+  - id: C6
+    a: selective_mfg_s1337
+    b: orig_mfg_s1337
+  - id: C7
+    a: selective_mfg_s2026
+    b: orig_mfg_s2026
+  - id: C8
+    a: ens_selective_mfg
+    b: ens_orig_mfg
+  - id: C9
+    a: selective_hybrid_s42
+    b: orig_mfg_s42
+  - id: C10
+    a: selective_hybrid_s1337
+    b: orig_mfg_s1337
+  - id: C11
+    a: selective_hybrid_s2026
+    b: orig_mfg_s2026
+  three_seed_mean_bootstrap: 'for MFG-vs-ConvNeXt, Selective-MFG-vs-MFG, Hybrid-vs-MFG: bootstrap of mean over seeds of Macro-F1 difference using
+    shared image indices'
+  caveats:
+  - Seeds are not independent test cohorts; all models are scored on the same test images.
+  - Bootstrap CIs capture image-sampling uncertainty only; training-seed variability is reported separately (per-seed deltas, SD).
+  - Patient identifiers are unavailable, so patient-level clustering cannot be verified.
+hypotheses:
+  primary_predeclared:
+  - id: P1
+    text: MFG improves Macro-F1 over the matched original ConvNeXt-Small baseline (C1-C3, three-seed mean).
+  - id: P2
+    text: The fixed three-checkpoint MFG ensemble improves Macro-F1 over the fixed three-checkpoint original ConvNeXt ensemble (C4).
+  secondary_predeclared:
+  - id: S1
+    text: Selective fine-tuning may improve MFG (C5-C8).
+  - id: S2
+    text: Hybrid complexity does not necessarily improve Macro-F1 over MFG (C9-C11).
+  - id: S3
+    text: Observed minority-class gains (CSCR, Myopia, Macular Scar) may or may not generalize (descriptive).
+  exploratory_from_M0_M6:
+  - Swin-Tiny comparisons, CSCR-concentration of MFG gains, 8-class sensitivity, validation-derived ranking of selective vs original MFG.
+references:
+  pretrained_weight_provenance: timm ImageNet weights (ConvNeXt-Small, Swin-Tiny) loaded offline; hashes recorded in the integrity audit.

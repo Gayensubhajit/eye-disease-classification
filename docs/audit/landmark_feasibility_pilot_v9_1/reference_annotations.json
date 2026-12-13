@@ -1,0 +1,1513 @@
+{
+  "milestone": "V9.1",
+  "title": "Ground-Truth Reference Annotations for 50-Image Landmark Feasibility Pilot",
+  "total_images": 50,
+  "identifiable_summary": {
+    "optic_disc_identifiable": 50,
+    "optic_disc_unidentifiable": 0,
+    "fovea_identifiable": 45,
+    "fovea_unidentifiable": 5
+  },
+  "annotations": [
+    {
+      "pilot_id": "PILOT_01",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR843.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR843.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_01_Diabetic_Retinopathy_DR843.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_01_Diabetic_Retinopathy_DR843.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 95.64,
+          "center_y": 142.89,
+          "diameter_px": 58.86,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 208.0,
+          "center_y": 178.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Confluent hard exudates adjacent to macular center; verified foveal coordinate at center of FAZ capillary ring."
+      }
+    },
+    {
+      "pilot_id": "PILOT_02",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR1341.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR1341.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_02_Diabetic_Retinopathy_DR1341.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_02_Diabetic_Retinopathy_DR1341.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 78.33,
+          "center_y": 255.35,
+          "diameter_px": 69.55,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 189.0,
+          "center_y": 293.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_03",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR388.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR388.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_03_Diabetic_Retinopathy_DR388.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_03_Diabetic_Retinopathy_DR388.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 140.27,
+          "center_y": 101.71,
+          "diameter_px": 66.94,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 274.0,
+          "center_y": 145.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Confluent hard exudates adjacent to macular center; verified foveal coordinate at center of FAZ capillary ring."
+      }
+    },
+    {
+      "pilot_id": "PILOT_04",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR305.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR305.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_04_Diabetic_Retinopathy_DR305.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_04_Diabetic_Retinopathy_DR305.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 146.44,
+          "center_y": 207.54,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 237.0,
+          "center_y": 208.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_05",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR482.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR482.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_05_Diabetic_Retinopathy_DR482.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_05_Diabetic_Retinopathy_DR482.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 209.33,
+          "center_y": 152.36,
+          "diameter_px": 48.51,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 130.0,
+          "center_y": 117.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_06",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR955.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR955.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_06_Diabetic_Retinopathy_DR955.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_06_Diabetic_Retinopathy_DR955.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 168.47,
+          "center_y": 153.6,
+          "diameter_px": 60.82,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 281.0,
+          "center_y": 193.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_07",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR1224.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR1224.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_07_Diabetic_Retinopathy_DR1224.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_07_Diabetic_Retinopathy_DR1224.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 179.7,
+          "center_y": 151.86,
+          "diameter_px": 58.53,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 303.0,
+          "center_y": 174.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_08",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR136.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR136.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_08_Diabetic_Retinopathy_DR136.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_08_Diabetic_Retinopathy_DR136.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 99.6,
+          "center_y": 190.32,
+          "diameter_px": 74.25,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 220.0,
+          "center_y": 219.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_09",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR172.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR172.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_09_Diabetic_Retinopathy_DR172.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_09_Diabetic_Retinopathy_DR172.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 134.94,
+          "center_y": 268.19,
+          "diameter_px": 63.14,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 199.0,
+          "center_y": 261.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_10",
+      "class": "Diabetic Retinopathy",
+      "filename": "DR944.jpg",
+      "original_path": "data_clean/train/Diabetic Retinopathy/DR944.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_10_Diabetic_Retinopathy_DR944.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_10_Diabetic_Retinopathy_DR944.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 83.52,
+          "center_y": 152.61,
+          "diameter_px": 59.36,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 217.0,
+          "center_y": 180.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_11",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1173.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1173.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_11_Glaucoma_Glaucoma1173.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_11_Glaucoma_Glaucoma1173.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 195.65,
+          "center_y": 162.32,
+          "diameter_px": 58.42,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 88.0,
+          "center_y": 158.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_12",
+      "class": "Glaucoma",
+      "filename": "Glaucoma656.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma656.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_12_Glaucoma_Glaucoma656.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_12_Glaucoma_Glaucoma656.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 91.65,
+          "center_y": 149.56,
+          "diameter_px": 56.1,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 224.0,
+          "center_y": 172.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_13",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1064.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1064.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_13_Glaucoma_Glaucoma1064.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_13_Glaucoma_Glaucoma1064.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 290.02,
+          "center_y": 152.31,
+          "diameter_px": 64.5,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 164.0,
+          "center_y": 177.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_14",
+      "class": "Glaucoma",
+      "filename": "Glaucoma1060.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma1060.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_14_Glaucoma_Glaucoma1060.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_14_Glaucoma_Glaucoma1060.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 287.84,
+          "center_y": 152.25,
+          "diameter_px": 56.22,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 169.0,
+          "center_y": 161.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_15",
+      "class": "Glaucoma",
+      "filename": "Glaucoma119.jpg",
+      "original_path": "data_clean/train/Glaucoma/Glaucoma119.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_15_Glaucoma_Glaucoma119.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_15_Glaucoma_Glaucoma119.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 205.12,
+          "center_y": 117.39,
+          "diameter_px": 54.56,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 70.0,
+          "center_y": 98.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_16",
+      "class": "Healthy",
+      "filename": "Healthy288.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy288.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_16_Healthy_Healthy288.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_16_Healthy_Healthy288.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 78.0,
+          "center_y": 142.7,
+          "diameter_px": 72.8,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 194.0,
+          "center_y": 171.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_17",
+      "class": "Healthy",
+      "filename": "Healthy300.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy300.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_17_Healthy_Healthy300.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_17_Healthy_Healthy300.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 91.78,
+          "center_y": 153.9,
+          "diameter_px": 66.64,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 214.0,
+          "center_y": 172.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_18",
+      "class": "Healthy",
+      "filename": "Healthy563.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy563.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_18_Healthy_Healthy563.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_18_Healthy_Healthy563.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 75.75,
+          "center_y": 143.4,
+          "diameter_px": 55.55,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 206.0,
+          "center_y": 172.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_19",
+      "class": "Healthy",
+      "filename": "Healthy645.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy645.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_19_Healthy_Healthy645.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_19_Healthy_Healthy645.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 159.11,
+          "center_y": 217.21,
+          "diameter_px": 55.41,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 293.0,
+          "center_y": 184.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_20",
+      "class": "Healthy",
+      "filename": "Healthy1024.jpg",
+      "original_path": "data_clean/train/Healthy/Healthy1024.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_20_Healthy_Healthy1024.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_20_Healthy_Healthy1024.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 295.58,
+          "center_y": 140.84,
+          "diameter_px": 51.09,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 185.0,
+          "center_y": 171.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_21",
+      "class": "Macular Scar",
+      "filename": "Macular Scar361.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar361.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_21_Macular_Scar_Macular Scar361.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_21_Macular_Scar_Macular Scar361.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 281.42,
+          "center_y": 202.8,
+          "diameter_px": 72.18,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": null,
+          "center_y": null,
+          "confidently_identifiable": false
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Fibrotic macular scar replaces normal foveal avascular zone; fovea anatomically non-identifiable."
+      }
+    },
+    {
+      "pilot_id": "PILOT_22",
+      "class": "Macular Scar",
+      "filename": "Macular Scar189.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar189.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_22_Macular_Scar_Macular Scar189.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_22_Macular_Scar_Macular Scar189.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 319.08,
+          "center_y": 171.08,
+          "diameter_px": 54.75,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 218.0,
+          "center_y": 201.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_23",
+      "class": "Macular Scar",
+      "filename": "Macular Scar433.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar433.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_23_Macular_Scar_Macular Scar433.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_23_Macular_Scar_Macular Scar433.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 218.72,
+          "center_y": 163.29,
+          "diameter_px": 61.1,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": null,
+          "center_y": null,
+          "confidently_identifiable": false
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Fibrotic macular scar replaces normal foveal avascular zone; fovea anatomically non-identifiable."
+      }
+    },
+    {
+      "pilot_id": "PILOT_24",
+      "class": "Macular Scar",
+      "filename": "Macular Scar403.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar403.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_24_Macular_Scar_Macular Scar403.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_24_Macular_Scar_Macular Scar403.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 84.86,
+          "center_y": 149.73,
+          "diameter_px": 57.14,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 211.0,
+          "center_y": 193.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_25",
+      "class": "Macular Scar",
+      "filename": "Macular Scar426.jpg",
+      "original_path": "data_clean/train/Macular Scar/Macular Scar426.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_25_Macular_Scar_Macular Scar426.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_25_Macular_Scar_Macular Scar426.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 80.0,
+          "center_y": 142.64,
+          "diameter_px": 69.67,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 204.0,
+          "center_y": 167.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_26",
+      "class": "Myopia",
+      "filename": "Myopia474.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia474.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_26_Myopia_Myopia474.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_26_Myopia_Myopia474.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 88.57,
+          "center_y": 148.03,
+          "diameter_px": 53.04,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 204.0,
+          "center_y": 171.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent."
+      }
+    },
+    {
+      "pilot_id": "PILOT_27",
+      "class": "Myopia",
+      "filename": "Myopia387.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia387.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_27_Myopia_Myopia387.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_27_Myopia_Myopia387.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 95.03,
+          "center_y": 136.46,
+          "diameter_px": 52.89,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 190.0,
+          "center_y": 180.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent."
+      }
+    },
+    {
+      "pilot_id": "PILOT_28",
+      "class": "Myopia",
+      "filename": "Myopia259.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia259.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_28_Myopia_Myopia259.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_28_Myopia_Myopia259.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 160.17,
+          "center_y": 155.64,
+          "diameter_px": 53.6,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 292.0,
+          "center_y": 183.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent."
+      }
+    },
+    {
+      "pilot_id": "PILOT_29",
+      "class": "Myopia",
+      "filename": "Myopia40.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia40.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_29_Myopia_Myopia40.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_29_Myopia_Myopia40.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 197.23,
+          "center_y": 170.65,
+          "diameter_px": 43.44,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 81.0,
+          "center_y": 175.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent."
+      }
+    },
+    {
+      "pilot_id": "PILOT_30",
+      "class": "Myopia",
+      "filename": "Myopia5.jpg",
+      "original_path": "data_clean/train/Myopia/Myopia5.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_30_Myopia_Myopia5.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_30_Myopia_Myopia5.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 284.89,
+          "center_y": 144.8,
+          "diameter_px": 46.33,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 156.0,
+          "center_y": 168.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Temporal peripapillary chorioretinal atrophy crescent visible; disc rim measured excluding scleral crescent."
+      }
+    },
+    {
+      "pilot_id": "PILOT_31",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR37.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR37.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_31_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR37.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_31_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR37.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 201.86,
+          "center_y": 159.58,
+          "diameter_px": 67.6,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 109.0,
+          "center_y": 149.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_32",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR100.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR100.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_32_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR100.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_32_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR100.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 298.67,
+          "center_y": 190.12,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 190.0,
+          "center_y": 214.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_33",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR99.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR99.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_33_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR99.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_33_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR99.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 155.53,
+          "center_y": 154.75,
+          "diameter_px": 51.78,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 278.0,
+          "center_y": 183.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_34",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR24.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR24.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_34_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR24.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_34_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR24.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 275.19,
+          "center_y": 154.61,
+          "diameter_px": 52.35,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 156.0,
+          "center_y": 186.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_35",
+      "class": "Central Serous Chorioretinopathy [Color Fundus]",
+      "filename": "CSCR87.jpg",
+      "original_path": "data_clean/train/Central Serous Chorioretinopathy [Color Fundus]/CSCR87.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_35_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR87.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_35_Central_Serous_Chorioretinopathy_Color_Fundus_CSCR87.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 292.16,
+          "center_y": 145.76,
+          "diameter_px": 59.54,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 169.0,
+          "center_y": 163.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_36",
+      "class": "Disc Edema",
+      "filename": "Disc Edema79.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema79.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_36_Disc_Edema_Disc Edema79.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_36_Disc_Edema_Disc Edema79.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 219.57,
+          "center_y": 185.8,
+          "diameter_px": 65.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 94.0,
+          "center_y": 221.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo."
+      }
+    },
+    {
+      "pilot_id": "PILOT_37",
+      "class": "Disc Edema",
+      "filename": "Disc Edema6.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema6.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_37_Disc_Edema_Disc Edema6.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_37_Disc_Edema_Disc Edema6.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 226.87,
+          "center_y": 154.36,
+          "diameter_px": 65.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 148.0,
+          "center_y": 181.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo."
+      }
+    },
+    {
+      "pilot_id": "PILOT_38",
+      "class": "Disc Edema",
+      "filename": "Disc Edema49.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema49.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_38_Disc_Edema_Disc Edema49.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_38_Disc_Edema_Disc Edema49.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 164.0,
+          "center_y": 164.5,
+          "diameter_px": 65.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 228.0,
+          "center_y": 185.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo."
+      }
+    },
+    {
+      "pilot_id": "PILOT_39",
+      "class": "Disc Edema",
+      "filename": "Disc Edema24.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema24.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_39_Disc_Edema_Disc Edema24.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_39_Disc_Edema_Disc Edema24.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 95.61,
+          "center_y": 164.33,
+          "diameter_px": 65.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 216.0,
+          "center_y": 192.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo."
+      }
+    },
+    {
+      "pilot_id": "PILOT_40",
+      "class": "Disc Edema",
+      "filename": "Disc Edema36.jpg",
+      "original_path": "data_clean/train/Disc Edema/Disc Edema36.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_40_Disc_Edema_Disc Edema36.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_40_Disc_Edema_Disc Edema36.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 318.6,
+          "center_y": 151.47,
+          "diameter_px": 65.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 230.0,
+          "center_y": 194.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Disc margin blurred by severe edematous swelling; OD diameter measured at outer halo."
+      }
+    },
+    {
+      "pilot_id": "PILOT_41",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment95.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment95.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_41_Retinal_Detachment_Retinal Detachment95.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_41_Retinal_Detachment_Retinal Detachment95.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 43.38,
+          "center_y": 302.77,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": null,
+          "center_y": null,
+          "confidently_identifiable": false
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone."
+      }
+    },
+    {
+      "pilot_id": "PILOT_42",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment69.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment69.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_42_Retinal_Detachment_Retinal Detachment69.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_42_Retinal_Detachment_Retinal Detachment69.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 253.07,
+          "center_y": 96.14,
+          "diameter_px": 48.37,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 152.0,
+          "center_y": 86.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_43",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment27.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment27.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_43_Retinal_Detachment_Retinal Detachment27.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_43_Retinal_Detachment_Retinal Detachment27.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 74.45,
+          "center_y": 162.73,
+          "diameter_px": 59.84,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 184.0,
+          "center_y": 184.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_44",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment111.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment111.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_44_Retinal_Detachment_Retinal Detachment111.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_44_Retinal_Detachment_Retinal Detachment111.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 136.81,
+          "center_y": 246.59,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": null,
+          "center_y": null,
+          "confidently_identifiable": false
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone."
+      }
+    },
+    {
+      "pilot_id": "PILOT_45",
+      "class": "Retinal Detachment",
+      "filename": "Retinal Detachment107.jpg",
+      "original_path": "data_clean/train/Retinal Detachment/Retinal Detachment107.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_45_Retinal_Detachment_Retinal Detachment107.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_45_Retinal_Detachment_Retinal Detachment107.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 45.15,
+          "center_y": 304.03,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": null,
+          "center_y": null,
+          "confidently_identifiable": false
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Extensive bullous retinal detachment and subretinal folds completely obscure foveal avascular zone."
+      }
+    },
+    {
+      "pilot_id": "PILOT_46",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa42.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa42.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_46_Retinitis_Pigmentosa_Retinitis Pigmentosa42.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_46_Retinitis_Pigmentosa_Retinitis Pigmentosa42.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 90.09,
+          "center_y": 138.48,
+          "diameter_px": 50.33,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 207.0,
+          "center_y": 172.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_47",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa12.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa12.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_47_Retinitis_Pigmentosa_Retinitis Pigmentosa12.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_47_Retinitis_Pigmentosa_Retinitis Pigmentosa12.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 305.01,
+          "center_y": 147.16,
+          "diameter_px": 50.41,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 186.0,
+          "center_y": 164.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_48",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa4.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa4.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_48_Retinitis_Pigmentosa_Retinitis Pigmentosa4.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_48_Retinitis_Pigmentosa_Retinitis Pigmentosa4.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 278.65,
+          "center_y": 131.1,
+          "diameter_px": 75.0,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 199.0,
+          "center_y": 174.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_49",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa39.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa39.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_49_Retinitis_Pigmentosa_Retinitis Pigmentosa39.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_49_Retinitis_Pigmentosa_Retinitis Pigmentosa39.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 180.56,
+          "center_y": 181.21,
+          "diameter_px": 49.37,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 287.0,
+          "center_y": 192.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    },
+    {
+      "pilot_id": "PILOT_50",
+      "class": "Retinitis Pigmentosa",
+      "filename": "Retinitis Pigmentosa95.jpg",
+      "original_path": "data_clean/train/Retinitis Pigmentosa/Retinitis Pigmentosa95.jpg",
+      "preprocessed_384_path": "outputs/landmark_feasibility_pilot_v9_1/preprocessed_384/PILOT_50_Retinitis_Pigmentosa_Retinitis Pigmentosa95.jpg.png",
+      "coordinate_grid_path": "outputs/landmark_feasibility_pilot_v9_1/coordinate_grids/grid_PILOT_50_Retinitis_Pigmentosa_Retinitis Pigmentosa95.jpg.png",
+      "reference_landmarks": {
+        "optic_disc": {
+          "center_x": 228.23,
+          "center_y": 225.1,
+          "diameter_px": 64.23,
+          "confidently_identifiable": true
+        },
+        "fovea": {
+          "center_x": 93.0,
+          "center_y": 190.0,
+          "confidently_identifiable": true
+        }
+      },
+      "annotation_metadata": {
+        "reviewer_identity": "Antigravity Research Computational Visual Inspection",
+        "reviewer_role": "Computational Image Analysis Pair-Programmer (Non-Clinician)",
+        "coordinate_resolution": [
+          384,
+          384
+        ],
+        "uncertainty_and_pathology_notes": "Standard anatomical landmarks clearly demarcated."
+      }
+    }
+  ]
+}

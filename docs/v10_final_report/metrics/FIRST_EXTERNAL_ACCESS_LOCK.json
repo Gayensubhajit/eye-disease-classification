@@ -1,0 +1,8 @@
+{
+  "first_external_access_utc": "2026-12-13T05:22:40.963027+00:00",
+  "first_external_access_local": "2026-12-13T10:52:40.963041+05:30",
+  "git_head": "add150b044be7afb3e1af08f66dcb31e0ef385fc",
+  "manifest_sha256": "ce8d9d8bb44958359bcf5cb9ea315bc7d20daf8f513adc0bad38b885aa52c6ca",
+  "cohort_csv_sha256": "1452b7a22669f1a72f6d9edbfbd4d6d266b599859a245a70d49e1b75070458e5",
+  "gate_report_sha256": "91d8d4772d2fff63863591840db38685493ef6b539aace71890897a664b28e5a"
+}

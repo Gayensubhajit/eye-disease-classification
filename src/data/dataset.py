@@ -50,6 +50,13 @@ class FundusDataset(Dataset):
         self.crop_fundus = crop_fundus
         self.apply_clahe_flag = apply_clahe_flag
 
+        # Automatic detection of bit-exact lossless deterministic preprocessing cache
+        self.cache_dir = None
+        if "data_clean" in str(self.root_path):
+            candidate_cache = Path(str(self.root_path).replace("data_clean", "data_clean_lossless_cache"))
+            if candidate_cache.exists():
+                self.cache_dir = candidate_cache
+
         # Collect (image_path, label) samples
         self.samples: List[Tuple[Path, int]] = []
         for class_name in self.class_names:
@@ -74,17 +81,31 @@ class FundusDataset(Dataset):
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
         image_path, label = self.samples[idx]
 
-        image = cv2.imread(str(image_path))
-        if image is None:
-            raise FileNotFoundError(f"Image not found or unreadable at path: {image_path}")
+        # 1. Check if verified lossless preprocessed image exists in cache
+        cached_file = None
+        if self.cache_dir is not None:
+            c_candidate = self.cache_dir / image_path.parent.name / f"{image_path.stem}.png"
+            if c_candidate.exists():
+                cached_file = c_candidate
 
-        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        if cached_file is not None:
+            image = cv2.imread(str(cached_file))
+            if image is None:
+                raise FileNotFoundError(f"Failed to load cached image: {cached_file}")
+            image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+            # Preprocessing (crop_fundus_area + apply_clahe) is already baked in losslessly
+        else:
+            image = cv2.imread(str(image_path))
+            if image is None:
+                raise FileNotFoundError(f"Image not found or unreadable at path: {image_path}")
 
-        if self.crop_fundus:
-            image = crop_fundus_area(image)
+            image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-        if self.apply_clahe_flag:
-            image = apply_clahe(image)
+            if self.crop_fundus:
+                image = crop_fundus_area(image)
+
+            if self.apply_clahe_flag:
+                image = apply_clahe(image)
 
         if self.transform:
             augmented = self.transform(image=image)
@@ -102,14 +123,18 @@ class FundusDataset(Dataset):
 
 def create_dataloaders(
     config: Dict[str, Any],
-) -> Tuple[DataLoader, DataLoader, DataLoader]:
-    """Create train, validation, and test PyTorch DataLoaders directly from folder paths.
+    load_test: Optional[bool] = None,
+) -> Tuple[DataLoader, DataLoader, Optional[DataLoader]]:
+    """Create train, validation, and (optionally) test PyTorch DataLoaders directly from folder paths.
 
     Args:
         config: Configuration dictionary loaded from config.yaml.
+        load_test: Explicit override for whether to construct the test DataLoader. If None,
+            reads config['training']['evaluate_test'] (defaulting to False when explicitly disabled).
 
     Returns:
-        Tuple of (train_loader, val_loader, test_loader).
+        Tuple of (train_loader, val_loader, test_loader). When evaluate_test is False,
+        test_loader is None and the test directory is never accessed on disk.
     """
     image_size = config["data"]["image_size"]
     crop_fundus = config["data"].get("crop_fundus", True)
@@ -141,13 +166,11 @@ def create_dataloaders(
         crop_fundus=crop_fundus,
         apply_clahe_flag=apply_clahe_flag,
     )
-    test_dataset = FundusDataset(
-        config["data"]["test_dir"],
-        class_names=class_names,
-        transform=val_transforms,
-        crop_fundus=crop_fundus,
-        apply_clahe_flag=apply_clahe_flag,
-    )
+
+    if load_test is None:
+        should_load_test = bool(config.get("training", {}).get("evaluate_test", True))
+    else:
+        should_load_test = bool(load_test)
 
     batch_size = config["training"]["batch_size"]
     num_workers = config["training"]["num_workers"]
@@ -178,12 +201,23 @@ def create_dataloaders(
         num_workers=num_workers,
         pin_memory=True,
     )
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-        pin_memory=True,
-    )
+
+    if should_load_test:
+        test_dataset = FundusDataset(
+            config["data"]["test_dir"],
+            class_names=class_names,
+            transform=val_transforms,
+            crop_fundus=crop_fundus,
+            apply_clahe_flag=apply_clahe_flag,
+        )
+        test_loader: Optional[DataLoader] = DataLoader(
+            test_dataset,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            pin_memory=True,
+        )
+    else:
+        test_loader = None
 
     return train_loader, val_loader, test_loader
