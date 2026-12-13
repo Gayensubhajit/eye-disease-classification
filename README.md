@@ -19,6 +19,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![V10 Internal Ensemble: 89.48% Acc / 88.46% F1](https://img.shields.io/badge/V10%20Internal%20Test-89.48%25%20Acc%20%7C%2088.46%25%20F1-1e3a8a.svg)](#v10-benchmark-summary-m0m7-c2)
 [![RFMiD External: 53.20% AP / 89.94% AUROC](https://img.shields.io/badge/RFMiD%20External-53.20%25%20AP%20%7C%2089.94%25%20AUROC-0f766e.svg)](#v10-benchmark-summary-m0m7-c2)
+[![Kaggle 4-Class: 95.74%](https://img.shields.io/badge/Kaggle%204--Class-95.74%25-10b981.svg)](#secondary--historical-benchmarks)
 
 **Department of Information Technology, Jadavpur University**  
 *Final-Year B.E. Research Project (Semester VII / VIII)*
@@ -64,6 +65,15 @@ All V10 models were trained under matched protocols (`224 × 224` RGB, FP32, Ada
 - [V10_MASTER_RESULTS_TABLE.csv](docs/v10_final_report/V10_MASTER_RESULTS_TABLE.csv) — Machine-readable M2–M7-C metrics
 - [V10_REPRODUCIBILITY_ARCHIVE_INDEX.md](docs/v10_final_report/V10_REPRODUCIBILITY_ARCHIVE_INDEX.md) — Commits, manifests, locks, and `30/30` passing unit tests
 - [docs/v10_final_report/metrics/](docs/v10_final_report/metrics/) — Locked JSON metrics & access lock (`v10_m7_analysis.json`, `v10_m7_external_analysis.json`, `FIRST_EXTERNAL_ACCESS_LOCK.json`, `inference_summary.json`)
+
+---
+
+## Secondary & Historical Benchmarks
+
+| Benchmark Dataset | Model / Ensemble | Test Accuracy | Macro-F1 | Macro ROC-AUC | Notes |
+|---|---|:---:|:---:|:---:|---|
+| **Kaggle 4-Class Benchmark**<br/>*(4,217 images; 423 test images: Cataract, DR, Glaucoma, Normal)* | **ResNet-Integrated Quad Ensemble**<br/>(BiomedCLIP + ConvNeXt + ResNet + EfficientNet) | **95.74%**<br/>(405/423) | **95.70%** | **0.9929** | Surpasses *Alsohemi & Dardouri (J. Imaging MDPI 2025, 95.12%)* by `+0.62 pp`; `100.0%` sensitivity, specificity, and F1 on Diabetic Retinopathy. |
+| **Legacy 10-Class EDID (Uncleaned Split)**<br/>*(4,000 pre-augmented images; 600 test images)* | **Unified Quad-Ensemble MS-TTA**<br/>(ConvNeXt + EffNet + ResNet + BiomedCLIP) | **91.83%**<br/>(551/600) | **91.78%** | **0.9923** | Retained strictly as a historical baseline prior to V10 forensic deduplication. |
 
 ---
 
